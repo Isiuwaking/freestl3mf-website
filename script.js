@@ -32,7 +32,31 @@ const cats = [
   ["Education", "Learning models for school and home.",
     ["Subject and what it teaches", "Size and colours", "Labels included", "Safe, strong shape", "STL / 3MF format"]],
   ["Seasonal & Gifts", "Holiday and gift prints for every occasion.",
-    ["Occasion and who it is for", "Size and colours", "Personalising: name or photo", "Ready-to-gift finish", "STL / 3MF format"]]
+    ["Occasion and who it is for", "Size and colours", "Personalising: name or photo", "Ready-to-gift finish", "STL / 3MF format"]],
+  ["Miniatures & Tabletop", "Small figures and terrain for tabletop games.",
+    ["Scale and base size", "Fine-detail layer height", "Supports needed", "Paint-after or printed colours", "STL / 3MF format"]],
+  ["Cosplay & Props", "Costume pieces and display props, sized to wear or show.",
+    ["Size and how it is worn / held", "Parts and how they join", "Strength for wearing", "Colours or paint-after", "STL / 3MF format and settings"]],
+  ["Articulated & Flexi", "Print-in-place moving models, no assembly.",
+    ["How it moves", "Clearance so joints stay free", "Size and colours", "First-layer and brim advice", "STL / 3MF format"]],
+  ["Gadgets & Electronics", "Holders, cases and mounts for electronics.",
+    ["Device it fits, exact size", "Cable and button openings", "Extra parts to buy, if any", "Heat and strength note", "STL / 3MF format"]],
+  ["Garden & Outdoor", "Planters, garden helpers and outdoor pieces.",
+    ["Size and what it holds / fits", "Sun and weather filament note", "Drainage where it matters", "Strength for outdoor use", "STL / 3MF format"]],
+  ["Office & Organizers", "Desk organisers, holders and tidy storage.",
+    ["Exact size and what it holds", "Stacking or joining parts", "Colours and filament", "Strong walls, clean finish", "STL / 3MF format"]],
+  ["Fashion & Jewelry", "Wearable prints, earrings, pendants and accessories.",
+    ["Size and how it is worn", "Fine-detail layer height", "Colours and finish", "Extra findings to buy, if any", "STL / 3MF format"]],
+  ["3D Printer Accessories", "Spool holders, tools and upgrades for your printer.",
+    ["Printer model it fits", "Exact fit sizes", "Strength and heat note", "Orientation for strongest print", "STL / 3MF format"]],
+  ["Vehicles", "Cars, boats, planes and machines to display or play.",
+    ["Scale and size", "Wheels / moving parts", "Number of parts and joins", "Colours printed in or paint-after", "STL / 3MF format"]],
+  ["Board Games & Puzzles", "Game pieces, inserts, puzzles and brain teasers.",
+    ["Game it fits / how it plays", "Piece size and count", "Storage box included or not", "Colours for each player", "STL / 3MF format"]],
+  ["Bathroom", "Bathroom holders, organisers and helpers.",
+    ["Exact size and what it fits", "Water-friendly shape and filament", "Wall-mount or stand", "Easy-clean finish", "STL / 3MF format"]],
+  ["Music", "Instrument helpers, stands and music gifts.",
+    ["Instrument it fits, exact size", "Strength for its load", "Soft-contact / felt note", "Colours and filament", "STL / 3MF format"]]
 ];
 
 const catsEl = document.getElementById('cats');
