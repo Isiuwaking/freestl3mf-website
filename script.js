@@ -88,6 +88,20 @@ searchEl.addEventListener('input', renderCats);
 sortEl.addEventListener('change', renderCats);
 renderCats();
 
+// ---- Home-page category tiles: same list as the library, tap to filter ----
+const homeCatsEl = document.getElementById('homeCats');
+if (homeCatsEl) {
+  homeCatsEl.innerHTML = cats.map(c =>
+    `<button type="button" class="home-cat" data-cat="${c[0]}"><strong>${c[0]}</strong><span>FREE · STL · 3MF</span></button>`).join('');
+  homeCatsEl.querySelectorAll('button[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      searchEl.value = btn.dataset.cat;
+      renderCats();
+      document.getElementById('free').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
 // ---- Lamp galleries: tap a thumbnail to change the main photo ----
 document.querySelectorAll('.thumbs[data-gallery]').forEach(group => {
   const main = document.getElementById(group.dataset.gallery);
