@@ -1,21 +1,120 @@
-const cats=[["Lamps & Lighting","Moon, tree, vase and sculpture lamps. Size, colours, light type, STL/3MF and print settings."],
-["Photo Lamps & Lithophanes","Your photos glowing in light. Photo count, size, shell thickness 0.8–2.8 mm, format and settings."],
-["City Maps & Architecture","Streets, rivers and labels. City, size, colours, parts and print settings."],
-["Home & Household","Useful things for the home. Size, fit, strength and format."],
-["Kitchen","Kitchen helpers and holders. Size, food-safe note, format and settings."],
-["Tools & Functional","Brackets, holders and fixes. Load/use, size, strength and format."],
-["Toys & Games","Fun prints and moving toys. Age note, parts, size and format."],
-["Art & Decor","Sculpture and wall decor. Size, colours and format."],
-["Animals","Real-looking and cute animals. Size, pose, colours and format."],
-["Human Figures","People, couples and gifts. Height, colours and format."],
-["Buildings","Houses, castles and city pieces. Scale, parts and format."],
-["Phone Cases & Accessories","Phone type/brand, phone model, product model, size/fit, buttons and camera holes, STL/3MF format."],
-["Inventions & Gadgets","New ideas you will not find everywhere. Use, size, parts and format."],
-["Education","Learning models for school and home. Subject, size and format."],
-["Seasonal & Gifts","Holiday and gift prints. Occasion, size, colours and format."]];
-document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat"><h3>${c[0]}</h3><p>${c[1]}</p><p><em>First free files coming</em></p></div>`).join('');
-function price(){let s=+q1.value+ +q2.value;let idea=document.getElementById('idea').value.toLowerCase();
-if(/photo|face|map|city|moving|motor|light|thread|exact|fit|detailed/.test(idea))s+=2;
-let hard=s>=3;let t=hard?'Hard design · CA$5':'Easy design · CA$3';
-priceBox.textContent=t+(hard?' — detailed work':' — simple work');priceField.value=t;}
-['q1','q2','idea'].forEach(id=>document.getElementById(id).addEventListener('input',price));price();
+// I&J STL3MF Studio — freestl3mf.com
+// Free-library categories, gallery switching, special-request pricing.
+
+// ---- Categories with details under each ----
+const cats = [
+  ["Lamps & Lighting", "Moon, tree, vase and sculpture lamps that glow.",
+    ["Size and height in millimetres", "Light type: puck, strip or rotating base", "Colours and filament used", "STL / 3MF format and number of parts", "Layer height, walls, infill, supports, brim"]],
+  ["Photo Lamps & Lithophanes", "Your photos glowing in light, thin shell 0.8–2.8 mm.",
+    ["How many photos it holds", "Photo size and shape", "Shell thickness for a clear glow", "Light in the base, lift out to charge", "STL / 3MF format and print settings"]],
+  ["City Maps & Architecture", "Streets, rivers, buildings and labels in 3D.",
+    ["City and area covered", "Plate size and number of parts", "Colours for water, parks and roads", "Label size — readable after printing", "STL / 3MF format and print settings"]],
+  ["Home & Household", "Useful things for the home that fit and last.",
+    ["Exact size and what it fits", "Strength for its load and use", "One piece or parts that join", "Colours and filament", "STL / 3MF format"]],
+  ["Kitchen", "Kitchen helpers, holders and organisers.",
+    ["Size and what it holds", "Food-contact note where it matters", "Easy-clean shape", "Colours and filament", "STL / 3MF format and settings"]],
+  ["Tools & Functional", "Brackets, holders, jigs and fixes that work.",
+    ["Load and use it is built for", "Screw / fit sizes", "Wall thickness and strength", "Orientation for strongest print", "STL / 3MF format"]],
+  ["Toys & Games", "Fun prints, moving toys and games.",
+    ["Age note and small-parts warning", "Moving parts and how they join", "Size and colours", "Print-in-place or assembly", "STL / 3MF format"]],
+  ["Art & Decor", "Sculpture and wall decor with real detail.",
+    ["Size and display style", "Colours or paint-after", "Fine-detail layer height", "Supports needed", "STL / 3MF format"]],
+  ["Animals", "Real-looking and cute animals.",
+    ["Species and pose", "Size and colours", "Paint-after or printed colours", "Supports needed", "STL / 3MF format"]],
+  ["Human Figures", "People, couples and gift figures.",
+    ["Height and pose", "Colours printed in, one job", "Face detail and layer height", "Base included", "STL / 3MF format"]],
+  ["Buildings", "Houses, castles and city pieces.",
+    ["Scale and footprint", "Number of parts and joins", "Roof / window detail", "Colours and filament", "STL / 3MF format"]],
+  ["Phone Cases & Accessories", "Cases and holders that fit your exact phone.",
+    ["Phone type / brand", "Phone model", "Product model and size / fit", "Buttons, camera holes and ports", "STL / 3MF format and flexible filament note"]],
+  ["Inventions & Gadgets", "New ideas you will not find everywhere.",
+    ["What it does and how it works", "Size, parts and moving pieces", "Strength for its use", "Extra parts to buy, if any", "STL / 3MF format"]],
+  ["Education", "Learning models for school and home.",
+    ["Subject and what it teaches", "Size and colours", "Labels included", "Safe, strong shape", "STL / 3MF format"]],
+  ["Seasonal & Gifts", "Holiday and gift prints for every occasion.",
+    ["Occasion and who it is for", "Size and colours", "Personalising: name or photo", "Ready-to-gift finish", "STL / 3MF format"]]
+];
+
+const catsEl = document.getElementById('cats');
+const searchEl = document.getElementById('catSearch');
+const sortEl = document.getElementById('catSort');
+const countEl = document.getElementById('catCount');
+const emptyEl = document.getElementById('catEmpty');
+
+function renderCats() {
+  const q = (searchEl.value || '').trim().toLowerCase();
+  let list = cats.filter(c =>
+    !q || (c[0] + ' ' + c[1] + ' ' + c[2].join(' ')).toLowerCase().includes(q));
+  if (sortEl.value === 'az') list = [...list].sort((a, b) => a[0].localeCompare(b[0]));
+  if (sortEl.value === 'za') list = [...list].sort((a, b) => b[0].localeCompare(a[0]));
+  catsEl.innerHTML = list.map(c =>
+    `<article class="cat"><div class="fmt"><span class="free">FREE</span><span>STL</span><span class="mf">3MF</span></div><h3>${c[0]}</h3><p class="cat-desc">${c[1]}</p>` +
+    `<ul>${c[2].map(d => `<li>${d}</li>`).join('')}</ul>` +
+    `<p class="coming">First free files coming</p></article>`).join('');
+  emptyEl.hidden = list.length > 0;
+  countEl.textContent = q
+    ? `${list.length} of ${cats.length} categories match “${searchEl.value.trim()}”`
+    : `${cats.length} categories — first free files coming to each`;
+}
+searchEl.addEventListener('input', renderCats);
+sortEl.addEventListener('change', renderCats);
+renderCats();
+
+// ---- Lamp galleries: tap a thumbnail to change the main photo ----
+document.querySelectorAll('.thumbs[data-gallery]').forEach(group => {
+  const main = document.getElementById(group.dataset.gallery);
+  const cap = group.dataset.caption ? document.getElementById(group.dataset.caption) : null;
+  if (!main) return;
+  const buttons = group.querySelectorAll('button[data-src]');
+  buttons.forEach((btn, i) => {
+    if (i === 0) btn.classList.add('active');
+    btn.addEventListener('click', () => {
+      main.src = btn.dataset.src;
+      if (cap && btn.dataset.cap) cap.textContent = btn.dataset.cap;
+      buttons.forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+});
+
+// ---- Special request: category hints + automatic easy/hard price ----
+const hints = {
+  'Phone case': 'For a phone case, please write: phone type/brand, phone model, product model, size/fit, and where the buttons and camera holes are.',
+  'Photo lamp': 'For a photo lamp, please write how many photos, the size you want, and the glow colour you like. You can email the photos after.',
+  'City map': 'For a city map, please write the city, the area, the size, and the colours you want for water, parks and roads.',
+  'Lamp': 'For a lamp, please write the size, the shape, the glow colour, and whether the light should lift out for charging.'
+};
+const reqCategory = document.getElementById('reqCategory');
+const reqHint = document.getElementById('reqHint');
+function showHint() { reqHint.textContent = hints[reqCategory.value] || ''; }
+reqCategory.addEventListener('change', showHint);
+showHint();
+
+const q1 = document.getElementById('q1');
+const q2 = document.getElementById('q2');
+const idea = document.getElementById('idea');
+const priceBox = document.getElementById('priceBox');
+const priceField = document.getElementById('priceField');
+
+function price() {
+  let s = (+q1.value) + (+q2.value);
+  const text = idea.value.toLowerCase();
+  if (/photo|face|map|city|moving|motor|light|thread|exact|fit|detailed|phone case|portrait/.test(text)) s += 2;
+  if (['Photo lamp', 'City map', 'Human figures'].includes(reqCategory.value)) s += 1;
+  const hard = s >= 3;
+  const t = hard ? 'Hard design · CA$5' : 'Easy design · CA$3';
+  priceBox.textContent = t + (hard
+    ? ' — detailed work. We confirm by email before building.'
+    : ' — simple work. We confirm by email before building.');
+  priceField.value = t;
+}
+[q1, q2, idea, reqCategory].forEach(el => el.addEventListener('input', price));
+price();
+
+// ---- Popular-search chips ----
+document.querySelectorAll('.chips button[data-search]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    searchEl.value = btn.dataset.search;
+    renderCats();
+    document.getElementById('cats').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});

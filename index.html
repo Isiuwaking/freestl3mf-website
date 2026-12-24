@@ -1,39 +1,379 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>I&amp;J STL3MF Studio — Get your free STL / 3MF</title><meta name="description" content="Free STL and 3MF files, beautiful 3D printed lamps, photo lamps and custom designs from I&J STL3MF Studio, Ottawa.">
-<link rel="stylesheet" href="styles.css"></head><body>
-<header><div class="logo">I&amp;J <span>STL</span><span class="mf">3MF</span> Studio</div><nav><a href="#free">Free STL / 3MF</a><a href="#lamps">Lamps</a><a href="#about">About</a></nav></header>
-<section class="hero"><img src="assets/moon-green.jpg" alt="Moon Village lamp glowing green">
-<div class="hero-text"><p class="small">I&amp;J STL3MF Studio · Ottawa, Canada</p><h1>Get your free<br>STL / 3MF</h1>
-<p>Beautiful free 3D printing files and glowing handmade lamps. Download, print, and enjoy.</p>
-<a class="cta" href="#free">Get your free STL / 3MF</a> <a class="ghost" href="#lamps">See the lamps</a></div></section>
-<section id="lamps"><h2>Our glowing lamps</h2><p class="sub">Handmade to order in Gloucester, Ottawa. Real photos of our printed lamps.</p><div class="grid">
-<article class="card"><img src="assets/moon-green.jpg" alt="Moon Village Lamp glowing green"><h3>Moon Village Lamp</h3><p>A whole village inside a glowing moon. Colour-changing light, remote and USB charger included.</p><p class="price">CA$280 · CA$50 deposit</p><p>Balance on pickup in Gloucester · Ottawa delivery +CA$15 · Ready 7–10 days after deposit</p><a href="mailto:requests@freestl3mf.com?subject=Moon%20Village%20Lamp%20order">Order by email</a></article>
-<article class="card"><img src="assets/lantern-gold.jpg" alt="Custom Photo Lantern Lamp in gold"><h3>Custom Photo Lantern Lamp</h3><p>Your 3 photos glow on a beautiful lantern. A personal gift for family, couples and pets.</p><p class="price">CA$85</p><p>$20 deposit · Balance on pickup · Ready 4–7 days after deposit and photos · Ottawa delivery +CA$15</p><a href="mailto:requests@freestl3mf.com?subject=Custom%20Photo%20Lantern%20order">Order by email</a></article>
-<article class="card"><img src="assets/kettle-blue.jpg" alt="Blue Kettle Photo Lamp glowing"><h3>Kettle Photo Lamp</h3><p>A kettle lamp glowing blue with your photo on it.</p><p class="price">CA$160</p><a href="mailto:requests@freestl3mf.com?subject=Kettle%20Photo%20Lamp%20order">Order by email</a></article>
-<article class="card"><img src="assets/white-tree.jpg" alt="White tree lamp"><h3>Tree Lamp</h3><p>Our white tree, waiting for its moon. A sculpture first, a lamp second.</p></article>
-<article class="card"><img src="assets/aurora-vase.jpg" alt="Aurora Vase Lamp with gold base"><h3>Aurora Vase Lamp with Gold Base</h3><p>A flowing vase of light on a gold base, glowing in soft aurora colours.</p></article>
-<article class="card"><video src="assets/moon-green.mp4" controls muted loop playsinline poster="assets/moon-green2.jpg"></video><h3>Glowing green</h3><p>Watch the Moon Village and King Court glow.</p><img src="assets/moon-green3.jpg" alt="King Court glowing green close-up"></article>
-</div></section>
-<section id="free"><h2>Free STL &amp; 3MF files</h2><p class="sub">Free to download and print for yourself. First free files coming soon — we are preparing them carefully so they print well.</p>
-<div class="cats" id="cats"></div>
-<p class="note">Every free file will show its category, STL / 3MF format, size, colours, print settings and licence before you download.</p>
-<div class="request" id="request"><h3>Make a special request</h3>
-<p>Want something of your own? Explain what you want in detail and we will build it for you and send you the STL / 3MF file. Email us: <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a></p>
-<p><strong>Easy design CA$3 · Hard design CA$5.</strong> Answer the short questions and the price shows automatically. We check every request before building, so nobody is charged wrongly.</p>
-<form id="reqForm" method="post" action="request.php">
-<label>Your name <input name="name" required></label>
-<label>Your email <input name="email" type="email" required></label>
-<label>Category <select name="category"><option>Lamp</option><option>Photo lamp</option><option>City map</option><option>Invention</option><option>Home</option><option>Phone case</option><option>My own idea</option></select></label>
-<label>File type <select name="format"><option>STL</option><option>3MF</option><option>Both STL and 3MF</option></select></label>
-<label>How detailed is it? <select id="q1"><option value="0">Simple shape, one piece</option><option value="2">Detailed, many parts</option><option value="3">Photo, face or very detailed</option></select></label>
-<label>Moving / light / exact-fit parts? <select id="q2"><option value="0">No, plain solid</option><option value="2">Yes</option></select></label>
-<label>Explain what you want <textarea name="idea" id="idea" rows="4" required placeholder="Size, colours, what it is for, any photo or example..."></textarea></label>
-<p class="pricebox" id="priceBox">Easy design · CA$3</p>
-<input type="hidden" name="price" id="priceField" value="Easy design CA$3">
-<button type="submit">Send my special request</button>
-<p class="note">If the form does not send, email <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a> with your idea.</p>
-</form></div></section>
-<section id="about"><h2>What we do</h2><p>We design and 3D print beautiful lamps, photo lamps, city maps and new inventions in Ottawa, and share free STL / 3MF files so everyone can print something beautiful.</p>
-<h2>Our goals</h2><p>To grow a happy community of makers, share good files for free, and make lamps people are proud to give as gifts.</p></section>
-<footer>I&amp;J STL3MF Studio · freestl3mf.com · <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a></footer>
-<script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I&amp;J STL3MF Studio — Get your free STL / 3MF</title>
+<meta name="description" content="Free STL and 3MF files, beautiful 3D printed lamps, photo lamps, city maps and custom designs from I&J STL3MF Studio in Ottawa, Canada.">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+
+<header>
+  <div class="brand">
+    <a class="logo" href="#top" aria-label="I and J STL3MF Studio home">I&amp;J <span class="badge stl">STL</span><span class="badge mf">3MF</span> Studio</a>
+    <a class="tiny-request" href="#request">special request</a>
+  </div>
+  <nav>
+    <a href="#free">Free STL / 3MF</a><a href="#lamps">Lamps</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO : popularity first -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">I&amp;J STL3MF Studio · Ottawa, Canada</p>
+    <h1>Get your free<br>STL / 3MF</h1>
+    <p class="lead">Beautiful free 3D printing files and glowing handmade lamps. Download, print, and enjoy — made with care in Ottawa.</p>
+    <div class="hero-actions">
+      <a class="cta" href="#free">Get your free STL / 3MF</a>
+      <a class="ghost" href="#lamps">See the lamps</a>
+    </div>
+    <ul class="hero-points">
+      <li><strong>Free files</strong><span>STL &amp; 3MF, with print settings</span></li>
+      <li><strong>Handmade lamps</strong><span>Printed to order, real photos</span></li>
+      <li><strong>Photo lamps</strong><span>Your photos, glowing in light</span></li>
+    </ul>
+  </div>
+  <figure class="hero-media">
+    <img id="heroImg" src="assets/moon-green.jpg" alt="Moon Village lamp glowing green">
+    <figcaption id="heroCap">Moon Village Lamp — glowing green</figcaption>
+    <div class="thumbs" data-gallery="heroImg" data-caption="heroCap">
+      <button type="button" data-src="assets/moon-green.jpg" data-cap="Moon Village Lamp — glowing green"><img src="assets/moon-green.jpg" alt="Moon Village green"></button>
+      <button type="button" data-src="assets/moon-blue.jpg" data-cap="Moon Village Lamp — glowing blue"><img src="assets/moon-blue.jpg" alt="Moon Village blue"></button>
+      <button type="button" data-src="assets/moon-warm.jpg" data-cap="Moon Village Lamp — warm light"><img src="assets/moon-warm.jpg" alt="Moon Village warm"></button>
+      <button type="button" data-src="assets/kettle-blue.jpg" data-cap="Kettle Photo Lamp — glowing blue"><img src="assets/kettle-blue.jpg" alt="Kettle lamp blue"></button>
+      <button type="button" data-src="assets/lantern-gold.jpg" data-cap="Custom Photo Lantern Lamp — gold"><img src="assets/lantern-gold.jpg" alt="Photo lantern gold"></button>
+    </div>
+  </figure>
+</section>
+
+<div class="strip">
+  <span>Free STL</span><span>Free 3MF</span><span>Print settings included</span><span>Photo lamps</span><span>City maps</span><span>Made in Ottawa</span>
+</div>
+
+<!-- LAMPS -->
+<section id="lamps">
+  <p class="eyebrow">Handmade to order · Gloucester, Ottawa</p>
+  <h2>Our glowing lamps</h2>
+  <p class="sub">Real printed lamps, photographed as they really glow. Tap a small photo to see each lamp in another colour. Order by email — we reply, confirm every detail with you, and only then start printing.</p>
+
+  <div class="grid lamps-grid">
+
+    <article class="card featured">
+      <div class="gallery">
+        <img id="moonImg" src="assets/moon-green.jpg" alt="Moon Village Lamp glowing green">
+        <div class="thumbs" data-gallery="moonImg">
+          <button type="button" data-src="assets/moon-green.jpg"><img src="assets/moon-green.jpg" alt="Moon Village green"></button>
+          <button type="button" data-src="assets/moon-blue.jpg"><img src="assets/moon-blue.jpg" alt="Moon Village blue"></button>
+          <button type="button" data-src="assets/moon-warm.jpg"><img src="assets/moon-warm.jpg" alt="Moon Village warm"></button>
+          <button type="button" data-src="assets/moon-green2.jpg"><img src="assets/moon-green2.jpg" alt="Moon Village wide view"></button>
+          <button type="button" data-src="assets/moon-green3.jpg"><img src="assets/moon-green3.jpg" alt="King Court close-up glowing green"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="tag">Featured · Real printed lamp</p>
+        <h3>Moon Village Lamp</h3>
+        <p>A whole village inside a glowing moon — houses, bridges, trees and a castle, with the light shining up from the rocky base. Change the colour with the remote and watch the village glow green, blue, warm white and more.</p>
+        <dl class="specs">
+          <div><dt>Size</dt><dd>About 20 cm tall</dd></div>
+          <div><dt>Light</dt><dd>Colour-changing, remote included</dd></div>
+          <div><dt>Charging</dt><dd>USB charger included, lift the moon to charge</dd></div>
+          <div><dt>Colour</dt><dd>White, glowing in your chosen colour</dd></div>
+          <div><dt>Ready</dt><dd>7–10 days after deposit</dd></div>
+          <div><dt>Pickup / delivery</dt><dd>Gloucester pickup · Ottawa delivery +CA$15</dd></div>
+        </dl>
+        <p class="price">CA$280 <span>· CA$50 deposit, balance on pickup</span></p>
+        <a class="order" href="mailto:requests@freestl3mf.com?subject=Moon%20Village%20Lamp%20order&body=Hello%20I%26J%20STL3MF%20Studio%2C%0A%0AI%20would%20like%20to%20order%20the%20Moon%20Village%20Lamp%20(CA%24280%2C%20CA%2450%20deposit).%0A%0AName%3A%0APickup%20in%20Gloucester%20or%20Ottawa%20delivery%3A%0A">Order by email</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="gallery">
+        <img id="lanternImg" src="assets/lantern-gold.jpg" alt="Custom Photo Lantern Lamp in gold">
+        <div class="thumbs" data-gallery="lanternImg">
+          <button type="button" data-src="assets/lantern-gold.jpg"><img src="assets/lantern-gold.jpg" alt="Photo lantern glowing"></button>
+          <button type="button" data-src="assets/lantern-unlit.jpg"><img src="assets/lantern-unlit.jpg" alt="Photo lantern unlit, gold lid and base"></button>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="tag">Custom · Your 3 photos</p>
+        <h3>Custom Photo Lantern Lamp</h3>
+        <p>Your 3 photos glow on a beautiful lantern — family, couples, pets, a wedding, a new baby. In daylight it is a clean white and gold lantern; at night your photos shine through. A personal gift people keep.</p>
+        <dl class="specs">
+          <div><dt>Photos</dt><dd>3 of your photos, wrapped around the lantern</dd></div>
+          <div><dt>Light</dt><dd>Small rechargeable light with remote</dd></div>
+          <div><dt>Ready</dt><dd>4–7 days after deposit and photos</dd></div>
+          <div><dt>Pickup / delivery</dt><dd>Gloucester pickup · Ottawa delivery +CA$15</dd></div>
+        </dl>
+        <p class="price">CA$85 <span>· $20 deposit, balance on pickup</span></p>
+        <a class="order" href="mailto:requests@freestl3mf.com?subject=Custom%20Photo%20Lantern%20order&body=Hello%20I%26J%20STL3MF%20Studio%2C%0A%0AI%20would%20like%20a%20Custom%20Photo%20Lantern%20Lamp%20(CA%2485%2C%20%2420%20deposit).%20I%20will%20send%20my%203%20photos.%0A%0AName%3A%0APickup%20in%20Gloucester%20or%20Ottawa%20delivery%3A%0A">Order by email</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="gallery"><img src="assets/kettle-blue.jpg" alt="Blue Kettle Photo Lamp glowing"></div>
+      <div class="card-body">
+        <p class="tag">Custom · Photo lamp</p>
+        <h3>Kettle Photo Lamp</h3>
+        <p>A kettle lamp glowing blue with your photo on it — a warm, surprising gift for the kitchen, a tea lover, or anyone who loves something different. Shown here in blue; ask us about other glow colours.</p>
+        <dl class="specs">
+          <div><dt>Photo</dt><dd>Your photo on the kettle body</dd></div>
+          <div><dt>Glow</dt><dd>Blue shown · ask for other colours</dd></div>
+          <div><dt>Order</dt><dd>Email us your photo and we confirm details</dd></div>
+        </dl>
+        <p class="price">CA$160</p>
+        <a class="order" href="mailto:requests@freestl3mf.com?subject=Kettle%20Photo%20Lamp%20order&body=Hello%20I%26J%20STL3MF%20Studio%2C%0A%0AI%20would%20like%20a%20Kettle%20Photo%20Lamp%20(CA%24160).%0A%0AName%3A%0A">Order by email</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="gallery"><img src="assets/white-tree.jpg" alt="White tree sculpture lamp design"></div>
+      <div class="card-body">
+        <p class="tag">Sculpture lamp · Design preview</p>
+        <h3>Tree Lamp</h3>
+        <p>Our white tree, waiting for its moon. A sculpture first and a lamp second — branches reaching up to hold a glowing moon above the leaves, so nothing blocks the view of the light.</p>
+        <dl class="specs">
+          <div><dt>Design</dt><dd>Tree with a flat seat for the moon</dd></div>
+          <div><dt>Finish</dt><dd>White tree, leaves can be painted green</dd></div>
+          <div><dt>Order</dt><dd>Email us to ask about this design</dd></div>
+        </dl>
+        <a class="order ghost-order" href="mailto:requests@freestl3mf.com?subject=Tree%20Lamp%20question">Ask by email</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="gallery"><img src="assets/aurora-vase.jpg" alt="Aurora Vase Lamp with gold base design"></div>
+      <div class="card-body">
+        <p class="tag">Vase lamp · Design preview</p>
+        <h3>Aurora Vase Lamp with Gold Base</h3>
+        <p>A flowing vase of light on a gold base, glowing in soft aurora colours. The light sits inside the base, so the whole vase glows evenly, like the northern lights in a flower vase.</p>
+        <dl class="specs">
+          <div><dt>Design</dt><dd>Flowing vase shade on a gold base</dd></div>
+          <div><dt>Glow</dt><dd>Soft aurora colours</dd></div>
+          <div><dt>Order</dt><dd>Email us to ask about this design</dd></div>
+        </dl>
+        <a class="order ghost-order" href="mailto:requests@freestl3mf.com?subject=Aurora%20Vase%20Lamp%20question">Ask by email</a>
+      </div>
+    </article>
+
+    <article class="card video-card">
+      <div class="gallery">
+        <video src="assets/moon-green.mp4" controls muted loop playsinline poster="assets/moon-green2.jpg"></video>
+      </div>
+      <div class="card-body">
+        <p class="tag">Watch · Real video</p>
+        <h3>Glowing green</h3>
+        <p>Watch the Moon Village and King Court glow green, exactly as printed. No filters — this is the real lamp in a dark room.</p>
+        <img class="inline-photo" src="assets/moon-green3.jpg" alt="King Court glowing green close-up">
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <p class="eyebrow">Simple and clear</p>
+  <h2>How ordering works</h2>
+  <div class="steps">
+    <div class="step"><span>1</span><h3>Email us</h3><p>Tap “Order by email” on any lamp, or write to <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a>. Tell us the lamp, your name, and pickup or Ottawa delivery.</p></div>
+    <div class="step"><span>2</span><h3>We confirm together</h3><p>We reply and confirm the price, deposit, colours and timing with you first. For photo lamps, you send your photos at this step. Nothing is printed before we agree.</p></div>
+    <div class="step"><span>3</span><h3>Deposit, then we print</h3><p>You pay the small deposit shown on the lamp. We print your lamp carefully, check it lit, and message you when it is ready.</p></div>
+    <div class="step"><span>4</span><h3>Pickup or delivery</h3><p>Pay the balance on pickup in Gloucester, Ottawa — or add Ottawa delivery for +CA$15 where shown.</p></div>
+  </div>
+  <p class="note">Every lamp is handmade to order. Small layer lines are part of real 3D printing; we check every piece lit before it leaves the studio, and we carry our lamps by the base so they arrive safe.</p>
+</section>
+
+<!-- FREE STL / 3MF -->
+<section id="free">
+  <p class="eyebrow">Free for everyone · Popularity first</p>
+  <h2>Free STL &amp; 3MF files</h2>
+  <p class="sub">Free to download and print for yourself. We are preparing the first free files carefully so they print well — every file will show its category, STL / 3MF format, file size, colours, print settings, licence and download count before you download, just like the big model libraries.</p>
+
+  <div class="library-tools">
+    <label class="search-box">Search categories
+      <input id="catSearch" type="search" placeholder="Try: lamp, phone, map, animal, kitchen…">
+    </label>
+    <label>Sort
+      <select id="catSort">
+        <option value="featured">Featured order</option>
+        <option value="az">Name A–Z</option>
+        <option value="za">Name Z–A</option>
+      </select>
+    </label>
+  </div>
+  <div class="chips" aria-label="Popular searches">
+    <span>Popular:</span>
+    <button type="button" data-search="lamp">Lamps</button>
+    <button type="button" data-search="photo">Photo lamps</button>
+    <button type="button" data-search="phone">Phone cases</button>
+    <button type="button" data-search="map">City maps</button>
+    <button type="button" data-search="animal">Animals</button>
+    <button type="button" data-search="kitchen">Kitchen</button>
+    <button type="button" data-search="">All categories</button>
+  </div>
+  <p class="note" id="catCount"></p>
+
+  <div class="cats" id="cats"></div>
+  <p class="empty" id="catEmpty" hidden>No category matches that search yet. Try “lamp”, “phone” or “map” — or make a special request below and explain what you want.</p>
+
+  <div class="file-anatomy">
+    <h3>What every free file page will show</h3>
+    <ul>
+      <li><strong>Photos</strong> — the model printed and lit, where it glows</li>
+      <li><strong>Format</strong> — STL, 3MF, or both (3MF keeps the colours)</li>
+      <li><strong>Size &amp; parts</strong> — exact millimetres and how many prints</li>
+      <li><strong>Print settings</strong> — layer height, walls, infill, supports, brim</li>
+      <li><strong>Filament &amp; colours</strong> — what we printed it with</li>
+      <li><strong>Licence</strong> — what you may do with the file</li>
+      <li><strong>Downloads</strong> — how many makers took it</li>
+    </ul>
+    <p class="note">First free files coming. We would rather publish a few files that print beautifully than many files that waste your filament.</p>
+  </div>
+
+  <div class="library-grid">
+    <div class="info-card designer">
+      <h3>Designer profile</h3>
+      <p><strong>I&amp;J STL3MF Studio</strong> · Ottawa, Canada</p>
+      <ul>
+        <li>Original lamps, photo lamps, maps and inventions</li>
+        <li>Every design printed and checked lit in our studio first</li>
+        <li>Free files with tested print settings</li>
+        <li>Questions: <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a></li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Real makes, real proof</h3>
+      <p>Like the best model libraries, we show real printed photos — not only renders. Design previews are labelled as previews, and a lamp is only offered for order after it has been printed and photographed lit.</p>
+      <p>When you print one of our free files, email us a photo of your make. With your permission, we will show it here so other makers can see it really prints.</p>
+    </div>
+    <div class="info-card">
+      <h3>Before you print — checklist</h3>
+      <ul>
+        <li>Check the size in your slicer (millimetres)</li>
+        <li>Use the layer height, walls and infill shown</li>
+        <li>Turn supports and brim on where the page says</li>
+        <li>For colours in one job, print the 3MF, not the STL</li>
+        <li>Watch the first layer — it decides the print</li>
+        <li>Follow the licence shown on the file page</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SPECIAL REQUEST : small, inside the free section -->
+  <div class="request" id="request">
+    <p class="eyebrow small-eyebrow">Inside the free library</p>
+    <h3>Make a special request</h3>
+    <p>Want something of your own? Explain what you want in detail and we will build it for you and send you the STL / 3MF file. Email us: <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a></p>
+    <p><strong>Easy design CA$3 · Hard design CA$5.</strong> Answer the short questions and the price shows automatically. We check every request by email before building, so nobody is charged wrongly — no payment is taken on this page.</p>
+    <form id="reqForm" method="post" action="request.php">
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Category
+        <select name="category" id="reqCategory">
+          <option>Lamp</option><option>Photo lamp</option><option>City map</option><option>Home</option>
+          <option>Kitchen</option><option>Tools</option><option>Toys</option><option>Art</option>
+          <option>Animals</option><option>Human figures</option><option>Buildings</option>
+          <option>Phone case</option><option>Invention</option><option>Education</option>
+          <option>Seasonal gift</option><option>My own idea</option>
+        </select>
+      </label>
+      <p class="note" id="reqHint"></p>
+      <label>File type
+        <select name="format"><option>STL</option><option>3MF</option><option>Both STL and 3MF</option></select>
+      </label>
+      <label>How detailed is it?
+        <select id="q1">
+          <option value="0">Simple shape, one piece</option>
+          <option value="2">Detailed, many parts</option>
+          <option value="3">Photo, face or very detailed</option>
+        </select>
+      </label>
+      <label>Moving / light / exact-fit parts?
+        <select id="q2"><option value="0">No, plain solid</option><option value="2">Yes</option></select>
+      </label>
+      <label>Explain what you want
+        <textarea name="idea" id="idea" rows="5" required placeholder="Size, colours, what it is for, any photo or example… For a phone case: phone type/brand, phone model, size/fit, buttons and camera holes."></textarea>
+      </label>
+      <p class="pricebox" id="priceBox">Easy design · CA$3</p>
+      <input type="hidden" name="price" id="priceField" value="Easy design CA$3">
+      <button type="submit">Send my special request</button>
+      <p class="note">If the form does not send, email <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a> with your idea.</p>
+    </form>
+  </div>
+</section>
+
+<!-- WHAT WE DO / GOALS / ABOUT -->
+<section id="about">
+  <p class="eyebrow">I&amp;J STL3MF Studio · Ottawa, Canada</p>
+  <h2>About us</h2>
+  <div class="about-grid">
+    <div class="about-main">
+      <p>I&amp;J STL3MF Studio is a small 3D-printing studio in Ottawa, Canada. We design and print beautiful lamps, photo lamps, city maps and new inventions — and we share free STL / 3MF files so everyone can print something beautiful at home.</p>
+      <p>Our lamps are not plain lights. A village glows inside a moon. Your family photos shine through a gold lantern. A tree reaches up to hold the moon in its branches. We believe a lamp should be a sculpture first — something you are proud to give as a gift and happy to look at every night.</p>
+      <p>Everything is designed, printed and checked by hand in our studio. We print a design, light it, look at it from every side, and fix what is not right before anyone can order it. If a wall is too thick for the light to shine through, we make it thinner. If a cap does not fit well, we rebuild it until it seats clean and strong. We would rather take our time than waste filament — yours or ours.</p>
+      <p>That is also why our free files come with real print settings: layer height, walls, infill, supports and colours, tested on our own printer. A free file should print well the first time, not fail after ten hours.</p>
+      <p>We are growing step by step: first the free library, so makers everywhere can find us; then more lamps, maps and inventions, each one printed and photographed before it is offered. Thank you for visiting — download something free, and enjoy.</p>
+    </div>
+    <aside class="about-side">
+      <div class="info-card"><h3>What we do</h3>
+        <ul>
+          <li>Free STL / 3MF files with print settings</li>
+          <li>Glowing sculpture lamps, handmade to order</li>
+          <li>Custom photo lamps from your photos</li>
+          <li>3D city maps with streets and labels</li>
+          <li>Special requests — your idea, designed for you</li>
+        </ul>
+      </div>
+      <div class="info-card"><h3>Our goals</h3>
+        <ul>
+          <li>Grow a happy community of makers</li>
+          <li>Share good files for free, popularity first</li>
+          <li>Make lamps people are proud to give</li>
+          <li>Never waste a maker's filament</li>
+          <li>Keep upgrading, one beautiful design at a time</li>
+        </ul>
+      </div>
+      <div class="info-card"><h3>Good to know</h3>
+        <ul>
+          <li>Pickup in Gloucester, Ottawa</li>
+          <li>Ottawa delivery +CA$15 where shown</li>
+          <li>Small deposit, balance on pickup</li>
+          <li>Order and questions: <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="values">
+    <div><h3>Beautiful and clean</h3><p>Every design is checked lit, from every side, before it is shown. If it is not beautiful, it goes back to the bench.</p></div>
+    <div><h3>Strong and honest</h3><p>Thick bases, fused parts, light in the base where you can lift it out to charge. Real photos, real prices, no surprises.</p></div>
+    <div><h3>Free first</h3><p>The free library leads this website because we want makers to find us, print, and come back. Special requests stay small and fair.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <p class="eyebrow">Questions</p>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details><summary>Are the STL / 3MF files really free?</summary><p>Yes. The free library is free to download and print for yourself. The first free files are being prepared carefully; each one will show its format, size, print settings and licence before you download.</p></details>
+    <details><summary>What is the difference between STL and 3MF?</summary><p>STL carries the shape only — no colours. 3MF can carry the colours and print settings with the model, so a multi-colour design prints in colour in one job. Where a design has colours, we offer the 3MF.</p></details>
+    <details><summary>How do I order a lamp?</summary><p>Email <a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a> or tap “Order by email” on the lamp. We confirm price, deposit and timing with you, you pay the small deposit, we print, and you pay the balance on pickup in Gloucester. Ottawa delivery is +CA$15 where shown.</p></details>
+    <details><summary>How do photo lamps work?</summary><p>You send us your photos by email. We build them into the lantern or kettle so the light shines through your pictures. The Custom Photo Lantern uses 3 photos and is ready 4–7 days after deposit and photos.</p></details>
+    <details><summary>What is a special request, and what does it cost?</summary><p>Tell us your idea inside the free library section and we design the STL / 3MF file for you. Easy design CA$3, hard design CA$5 — the page shows the price automatically, and we confirm by email before building. No payment is taken on this page.</p></details>
+    <details><summary>Can I sell prints from the free files?</summary><p>Each free file will state its licence on its page. Please follow the licence shown for that file; if you are not sure, email us and ask.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="logo">I&amp;J <span class="badge stl">STL</span><span class="badge mf">3MF</span> Studio</p>
+  <p>Free STL / 3MF files and glowing handmade lamps · Ottawa, Canada</p>
+  <p><a href="mailto:requests@freestl3mf.com">requests@freestl3mf.com</a> · <a href="#free">Free files</a> · <a href="#lamps">Lamps</a> · <a href="#about">About</a></p>
+  <p class="fine">© I&amp;J STL3MF Studio · freestl3mf.com</p>
+</footer>
+
+<script src="script.js"></script>
+</body></html>
