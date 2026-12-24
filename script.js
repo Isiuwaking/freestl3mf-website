@@ -88,18 +88,33 @@ searchEl.addEventListener('input', renderCats);
 sortEl.addEventListener('change', renderCats);
 renderCats();
 
-// ---- Home-page category tiles: same list as the library, tap to filter ----
-const homeCatsEl = document.getElementById('homeCats');
-if (homeCatsEl) {
-  homeCatsEl.innerHTML = cats.map(c =>
-    `<button type="button" class="home-cat" data-cat="${c[0]}"><strong>${c[0]}</strong><span>FREE · STL · 3MF</span></button>`).join('');
-  homeCatsEl.querySelectorAll('button[data-cat]').forEach(btn => {
+// ---- Category tiles: same list as the library, tap to filter ----
+function wireCatTiles(el) {
+  if (!el) return;
+  el.querySelectorAll('button[data-cat]').forEach(btn => {
     btn.addEventListener('click', () => {
       searchEl.value = btn.dataset.cat;
       renderCats();
       document.getElementById('free').scrollIntoView({behavior:'smooth', block:'start'});
     });
   });
+}
+
+// Hero headline categories: first categories + see-all, part of the headline area
+const heroCatsEl = document.getElementById('heroCats');
+if (heroCatsEl) {
+  heroCatsEl.innerHTML = cats.slice(0, 8).map(c =>
+    `<button type="button" class="hero-cat" data-cat="${c[0]}">${c[0]}</button>`).join('') +
+    `<a class="hero-cat see-all" href="#categories">See all ${cats.length} categories →</a>`;
+  wireCatTiles(heroCatsEl);
+}
+
+// Home-page category tiles: all categories, right under the hero
+const homeCatsEl = document.getElementById('homeCats');
+if (homeCatsEl) {
+  homeCatsEl.innerHTML = cats.map(c =>
+    `<button type="button" class="home-cat" data-cat="${c[0]}"><strong>${c[0]}</strong><span>FREE · STL · 3MF</span></button>`).join('');
+  wireCatTiles(homeCatsEl);
 }
 
 // ---- Lamp galleries: tap a thumbnail to change the main photo ----
