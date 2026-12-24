@@ -220,3 +220,5 @@ section[id]{scroll-margin-top:112px}
   .hero-cats{gap:8px}
   .hero-cat{font-size:13.5px;padding:8px 12px}
 }
+.categories-title{font-size:clamp(30px,6vw,48px);line-height:1.1}
+.home-categories{border-top:2px solid rgba(255,201,71,.35);border-bottom:2px solid rgba(255,201,71,.35)}
