@@ -175,3 +175,85 @@ document.querySelectorAll('.chips button[data-search]').forEach(btn => {
     document.getElementById('cats').scrollIntoView({behavior:'smooth', block:'start'});
   });
 });
+
+// ---- Lamp photos: side-by-side duo, click for bold/big lightbox view ----
+(function () {
+  const duoImgs = document.querySelectorAll('.photo-duo img');
+  if (!duoImgs.length) return;
+
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-hidden', 'true');
+  box.setAttribute('aria-label', 'Big lamp photo view');
+  box.innerHTML =
+    '<button type="button" class="lightbox-close" aria-label="Close big photo">&times;</button>' +
+    '<div class="lightbox-inner">' +
+      '<img class="lightbox-img" alt="">' +
+      '<p class="lightbox-caption"></p>' +
+      '<div class="lightbox-actions"><a class="lightbox-download" href="#" download>Download STL + 3MF — FREE</a></div>' +
+    '</div>';
+  document.body.appendChild(box);
+
+  const bigImg = box.querySelector('.lightbox-img');
+  const caption = box.querySelector('.lightbox-caption');
+  const download = box.querySelector('.lightbox-download');
+  const closeBtn = box.querySelector('.lightbox-close');
+  let lastFocus = null;
+
+  function closeBox() {
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    bigImg.removeAttribute('src');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function openBox(img) {
+    const card = img.closest('.model-card');
+    const fig = img.closest('figure');
+    const figCap = fig ? fig.querySelector('figcaption') : null;
+    const tag = card ? card.querySelector('.tag') : null;
+    const order = card ? card.querySelector('a.order[href]') : null;
+
+    lastFocus = img;
+    bigImg.src = img.currentSrc || img.src;
+    bigImg.alt = img.alt || '';
+    caption.textContent = '';
+    caption.append(document.createTextNode(tag ? tag.textContent.trim() : (img.alt || 'Lamp photo')));
+    const sub = document.createElement('span');
+    sub.textContent = figCap ? figCap.textContent.trim() : '';
+    caption.append(sub);
+
+    if (order) {
+      download.href = order.getAttribute('href');
+      download.textContent = order.textContent.trim();
+      download.setAttribute('download', '');
+      download.style.display = '';
+    } else {
+      download.style.display = 'none';
+    }
+
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+
+  duoImgs.forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.title = 'Click for big view';
+    img.addEventListener('click', () => openBox(img));
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(img); }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeBox);
+  box.addEventListener('click', e => { if (e.target === box) closeBox(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
+  });
+})();
