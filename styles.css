@@ -222,3 +222,5 @@ section[id]{scroll-margin-top:112px}
 }
 .categories-title{font-size:clamp(30px,6vw,48px);line-height:1.1}
 .home-categories{border-top:2px solid rgba(255,201,71,.35);border-bottom:2px solid rgba(255,201,71,.35)}
+
+.photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.photo-duo figure{margin:0}.photo-duo img{width:100%;height:220px;object-fit:cover;border-radius:12px}.photo-duo figcaption{font-size:.78rem;text-align:center;opacity:.85;margin-top:4px}@media(max-width:480px){.photo-duo img{height:160px}}
