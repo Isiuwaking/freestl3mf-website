@@ -365,13 +365,66 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 @media(max-width:760px){.nav-links button{flex:1;padding:6px 1px;font-size:11.5px}.app-top img{height:190px}.app-shell{padding-top:14px}}
 
 
-.app-tabs{position:sticky;top:71px;z-index:49;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.app-tabs{position:sticky;top:71px;z-index:49;display:grid;grid-template-columns:repeat(11,1fr);gap:6px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
 .app-tabs button{min-height:74px;border:2px solid transparent;background:var(--surface2);color:var(--ink);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:900;font-size:13px;padding:7px 2px;line-height:1.15}
 .app-tabs button .ic{width:30px;height:30px;color:var(--brand2)}
 .app-tabs button.on{background:var(--brand);color:#fff;border-color:var(--gold)}
 .app-tabs button.on .ic{color:var(--gold)}
-@media(max-width:900px){.app-tabs{grid-template-columns:repeat(5,1fr);top:67px}.app-tabs button{min-height:66px;font-size:11.5px}.app-tabs button .ic{width:26px;height:26px}}
+@media(max-width:900px){.app-tabs{grid-template-columns:repeat(6,1fr);top:67px}.app-tabs button{min-height:66px;font-size:11.5px}.app-tabs button .ic{width:26px;height:26px}}
 @media(max-width:760px){body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+
+/* ---------- owners community: chat, friends, meetings, AI ---------- */
+.comm-view[hidden],.form-grid[hidden]{display:none!important}
+.app-tabs button{min-width:0}
+.app-tabs button span{overflow-wrap:anywhere}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
+.avatar.gold{background:var(--gold);color:#241a00}
+.avatar.soft{background:var(--green-bg);color:var(--green)}
+.conv-list{display:grid;gap:9px}
+.conv{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--surface2);border:2px solid transparent;border-radius:17px;padding:12px;color:var(--ink);min-height:76px}
+.conv.on{border-color:var(--brand2);background:var(--green-bg)}
+.conv .grow{flex:1;min-width:0}
+.conv b{display:block;font-size:16.5px}
+.conv small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.chat-log{display:grid;gap:10px;max-height:460px;overflow:auto;padding:4px 2px;margin-bottom:14px;align-content:start}
+.msg{max-width:88%;padding:11px 15px;border-radius:18px;background:var(--surface2);justify-self:start}
+.msg.me{background:var(--brand);color:#fff;justify-self:end}
+.msg small{display:block;font-weight:900;opacity:.75;margin-bottom:2px;font-size:13px}
+.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-form{display:flex;gap:9px}
+.chat-form input{flex:1;min-width:0}
+.chat-form .btn{flex:none}
+.owner-grid,.watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.owner-card,.watch-card,.meeting-card{border:2px solid var(--line);border-radius:19px;padding:16px;background:var(--surface2)}
+.owner-card .top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.owner-card h4,.watch-card h4,.meeting-card h4{margin:0;font-size:18px;line-height:1.25}
+.owner-card p,.watch-card p,.meeting-card p{margin:4px 0;color:var(--muted);font-weight:700}
+.meeting-list{display:grid;gap:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:48px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.chip:hover{border-color:var(--brand2)}
+.comm-status{font-weight:800;color:var(--green);margin-top:12px}
+.comm-status:empty{display:none}
+@media(max-width:620px){.msg{max-width:94%}.chat-form .btn{padding:13px 16px}}
+.health-strip{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid var(--gold);border-radius:24px;padding:18px;margin-bottom:16px;flex-wrap:wrap}
+.score-ring{width:84px;height:84px;border-radius:50%;border:7px solid var(--gold);display:grid;place-items:center;text-align:center;flex:none;background:var(--surface2)}
+.score-ring b{font-size:30px;line-height:1;display:block}
+.score-ring small{color:var(--muted);font-weight:800;font-size:11px}
+.health-strip .grow{flex:1;min-width:200px}
+.health-strip h3{margin:0 0 3px;font-size:21px}
+.health-strip p{margin:0;color:var(--muted);font-weight:700}
+.bar-row{display:grid;grid-template-columns:110px 1fr 86px;gap:11px;align-items:center;margin:9px 0;font-weight:800}
+.bar{height:13px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand2);border-radius:999px}
+.bar i.low{background:var(--red)}
+.bar i.mid{background:var(--gold)}
+.bar-row .val{text-align:end}
+@media(max-width:520px){.bar-row{grid-template-columns:86px 1fr 70px;font-size:14px}}
+.day-chart{display:flex;align-items:flex-end;gap:4px;height:150px;margin:8px 0 16px}
+.day-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.day-bar i{width:100%;max-width:34px;background:var(--brand2);border-radius:6px 6px 0 0;min-height:3px;display:block}
+.day-bar.best i{background:var(--gold)}
+.day-bar small{color:var(--muted);font-weight:800;font-size:10.5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -405,6 +458,12 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.2v1.6M12 17.2h.01"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M12 6 6 7m6-1 6 1"/><path d="m3.5 13 2.5-6 2.5 6a3.4 3.4 0 0 1-5 0ZM15.5 13 18 7l2.5 6a3.4 3.4 0 0 1-5 0Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></symbol>
+<symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M4 20c.6-3.4 3-5.2 6-5.2 1.6 0 3 .5 4 1.5M18.5 14v6M15.5 17h6"/></symbol>
 </defs></svg>
 
 <!-- 1. COUNTRY, THEN ITS LANGUAGES, THEN CURRENCY -->
@@ -497,7 +556,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 </header>
 <nav class="app-tabs" aria-label="Business tabs">
 <button type="button" data-app-tab="today" class="on"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="tabToday">Today</span></button>
-<button type="button" data-app-tab="yesterday" class=""><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="tabYesterday">Yesterday</span></button>
+<button type="button" data-app-tab="yesterday" class=""><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="tabReports">Reports</span></button>
 <button type="button" data-app-tab="sell" class=""><svg class="ic"><use href="#i-shop"/></svg><span data-i18n="tabSell">Sell</span></button>
 <button type="button" data-app-tab="enter" class=""><svg class="ic"><use href="#i-box"/></svg><span data-i18n="tabEnter">New Goods</span></button>
 <button type="button" data-app-tab="stock" class=""><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="tabStock">Stock</span></button>
@@ -505,6 +564,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 <button type="button" data-app-tab="debts" class=""><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="tabDebts">Debts</span></button>
 <button type="button" data-app-tab="damage" class=""><svg class="ic"><use href="#i-damage"/></svg><span data-i18n="tabDamage">Damage</span></button>
 <button type="button" data-app-tab="hotel" class=""><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="navHotel">Hotel</span></button>
+<button type="button" data-app-tab="owners" class=""><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="tabCommunity">Community</span></button>
 <button type="button" data-app-tab="more" class=""><svg class="ic"><use href="#i-help"/></svg><span data-i18n="tabAbout">About us</span></button>
 </nav>
 
@@ -531,6 +591,12 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     <div class="truth-card"><div class="q-ic c4"><svg class="ic"><use href="#i-alert"/></svg></div><small data-i18n="q4h">4. What does not match?</small><b id="tMismatch">—</b><p id="tMismatchSub"></p></div>
   </div>
 
+  <div class="health-strip">
+    <div class="score-ring"><div><b id="todayHealthScore">—</b><small>/ 100</small></div></div>
+    <div class="grow"><h3 id="todayHealthTitle">AI Business Health</h3><p id="todayHealthText"></p></div>
+    <button class="btn btn-gold" type="button" data-health-link="1"><svg class="ic"><use href="#i-spark"/></svg>See health &amp; next actions</button>
+  </div>
+
   <div class="app-card">
     <h2><svg class="ic"><use href="#i-shop"/></svg><span data-i18n="startBusiness">Start entering your business</span></h2>
     <p class="hint" data-i18n="startBusinessSub">Tap a tab below, or use these big buttons. Add goods, sell, check guests in — the numbers above update at once.</p>
@@ -538,7 +604,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <button class="quick-btn" type="button" data-goto="sell"><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="tabSell">Sell</span><small data-i18n="quickSell">Tap goods to sell them</small></button>
       <button class="quick-btn" type="button" data-goto="enter"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="tabEnter">Enter New Goods</span><small data-i18n="quickGoods">Add goods, cost &amp; price</small></button>
       <button class="quick-btn" type="button" data-goto="hotel"><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="navHotel">Hotel</span><small data-i18n="quickHotel">Rooms, guests, keys, payments</small></button>
-      <button class="quick-btn" type="button" data-goto="more"><svg class="ic"><use href="#i-help"/></svg><span data-i18n="tabAbout">About us</span><small data-i18n="quickAbout">Understand how the app works</small></button>
+      <button class="quick-btn" type="button" data-goto="owners"><svg class="ic"><use href="#i-chat"/></svg><span>Community</span><small>Chat owners, meetings, AI prices</small></button>
     </div>
   </div>
 
@@ -571,22 +637,41 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 </div>
 
 
-<!-- YESTERDAY REPORT -->
+<!-- REPORTS / DAYS: yesterday, last 7, last 30, choose date, compare -->
 <div class="app-panel" id="panel-yesterday">
   <div class="app-card">
-    <h2><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="yesterdayReport">Yesterday's report</span></h2>
-    <p class="hint" data-i18n="yesterdaySub">What happened yesterday — sales, cash closing, hotel, debt and damage. When you start a new day, today becomes yesterday here.</p>
+    <h2><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="reportsDays">Reports / Days</span></h2>
+    <p class="hint">Yesterday, last 7 days, last 30 days, any date you choose — and compare two days. Sales, profit, stock and debt for every day you close.</p>
     <span class="demo-badge" style="display:inline-block;margin-bottom:14px" data-i18n="demoBadge">Demo business — edit everything</span>
-    <div class="report-lines" id="yesterdayLines"></div>
+    <div class="seg" role="group" aria-label="Report period">
+      <button type="button" data-report-view="yesterday" class="on"><span data-i18n="repYesterday">Yesterday</span></button>
+      <button type="button" data-report-view="week"><span data-i18n="repWeek">Last 7 days</span></button>
+      <button type="button" data-report-view="month"><span data-i18n="repMonth">Last 30 days</span></button>
+      <button type="button" data-report-view="choose"><span data-i18n="repChoose">Choose date</span></button>
+      <button type="button" data-report-view="compare"><span data-i18n="repCompare">Compare days</span></button>
+    </div>
+    <div class="form-grid" id="chooseRow" hidden>
+      <div class="field"><label for="reportDate">Choose a date</label><input id="reportDate" type="date"></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-brand" type="button" id="reportDateBtn" style="width:100%;justify-content:center">Show this day</button></div>
+    </div>
+    <div class="form-grid" id="compareRow" hidden>
+      <div class="field"><label for="cmpA">First day</label><select id="cmpA"></select></div>
+      <div class="field"><label for="cmpB">Second day</label><select id="cmpB"></select></div>
+    </div>
+    <h3 id="reportTitle" style="margin-top:18px"></h3>
+    <p class="hint" id="reportSub"></p>
+    <div class="truth-grid" id="reportSummary"></div>
+    <div id="reportChartWrap"><h3 style="font-size:18px">Sales by day</h3><div class="day-chart" id="reportChart"></div></div>
+    <div class="report-lines" id="reportDayLines"></div>
     <div class="app-actions">
-      <button class="btn btn-gold" id="yesterdayVoice" type="button"><svg class="ic"><use href="#i-voice"/></svg><span data-i18n="yesterdayVoiceBtn">Play yesterday's voice report</span></button>
-      <button class="btn btn-ghost" id="yesterdayDownload" type="button"><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="yesterdayDownloadBtn">Download yesterday's report</span></button>
+      <button class="btn btn-gold" id="yesterdayVoice" type="button"><svg class="ic"><use href="#i-voice"/></svg><span>Play this report</span></button>
+      <button class="btn btn-ghost" id="yesterdayDownload" type="button"><svg class="ic"><use href="#i-debt"/></svg><span>Download this report</span></button>
     </div>
   </div>
   <div class="app-grid">
-    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="yesterdayVsToday">Yesterday vs today</span></h3>
+    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span>Compared with today</span></h3>
       <div class="report-lines" id="yesterdayCompare"></div></div>
-    <div class="app-card"><h3><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="yesterdayAlerts">Yesterday's checks</span></h3>
+    <div class="app-card"><h3><svg class="ic"><use href="#i-alert"/></svg><span>Checks for this period</span></h3>
       <ul class="attn-list" id="yesterdayAlerts"></ul></div>
   </div>
 </div>
@@ -736,6 +821,145 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
   </div>
 </div>
 
+
+<!-- OWNERS COMMUNITY: chat, friends, meetings, AI price help -->
+<div class="app-panel" id="panel-owners">
+  <div class="app-card">
+    <h2><svg class="ic"><use href="#i-chat"/></svg><span>Owners Community</span></h2>
+    <p class="hint">Chat with business owners like you, add friends, organise meetings — and ask the AI assistant about price increases and the best plan for your business.</p>
+    <span class="demo-badge" style="display:inline-block">Demo community — sample owners</span>
+    <p class="hint" id="commPlace" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="seg" role="group" aria-label="Community sections">
+    <button type="button" data-comm-view="chats" class="on"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="commChats">Chats</span></button>
+    <button type="button" data-comm-view="find"><svg class="ic"><use href="#i-userplus"/></svg><span data-i18n="commFind">Find owners</span></button>
+    <button type="button" data-comm-view="meetings"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="commMeetings">Meetings</span></button>
+    <button type="button" data-comm-view="ai"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="commAskAi">Ask AI</span></button>
+  </div>
+
+  <!-- CHATS -->
+  <div class="comm-view" id="comm-chats">
+    <div class="app-grid">
+      <div class="app-card">
+        <h3><svg class="ic"><use href="#i-people"/></svg>Your chats</h3>
+        <p class="hint">Owners Circle is for all owners together. Add friends in Find owners to chat one-to-one. Notes to myself is your private notebook.</p>
+        <div class="conv-list" id="convList"></div>
+      </div>
+      <div class="app-card" id="threadCard">
+        <h3><svg class="ic"><use href="#i-chat"/></svg><span id="threadTitle">Owners Circle</span></h3>
+        <p class="hint" id="threadSub"></p>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="Write a message…" aria-label="Write a message">
+          <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-send"/></svg>Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIND OWNERS -->
+  <div class="comm-view" id="comm-find" hidden>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-userplus"/></svg>Find owners like you</h3>
+      <p class="hint" id="findHint">Shop owners, hotel owners and suppliers in your country. Tap Add friend, then chat with them in Chats.</p>
+      <div class="field" style="margin-bottom:16px"><label for="ownerSearch">Search owners</label>
+      <input id="ownerSearch" type="text" autocomplete="off" placeholder="Search name, shop, hotel, supplier…"></div>
+      <div class="owner-grid" id="ownerGrid"></div>
+    </div>
+  </div>
+
+  <!-- MEETINGS -->
+  <div class="comm-view" id="comm-meetings" hidden>
+    <div class="app-grid">
+      <div class="app-card">
+        <h3><svg class="ic"><use href="#i-calendar"/></svg>Organise a meeting</h3>
+        <p class="hint">Invite owners to talk prices, suppliers or hotel business. Your meeting is announced in Owners Circle, and you can download a calendar file or copy the invite to share.</p>
+        <form id="meetingForm"><div class="form-grid">
+          <div class="field full"><label for="mTitle">Meeting title</label><input id="mTitle" type="text" required placeholder="e.g. Owners price-watch meeting"></div>
+          <div class="field"><label for="mDate">Date</label><input id="mDate" type="date" required></div>
+          <div class="field"><label for="mTime">Time</label><input id="mTime" type="time" value="17:00" required></div>
+          <div class="field full"><label for="mPlace">Place or online link</label><input id="mPlace" type="text" placeholder="e.g. My shop, Market Road — or online voice call"></div>
+          <div class="field full"><label for="mInvite">Who to invite</label>
+            <select id="mInvite"><option>All owners</option><option>My friends</option><option>Shop owners</option><option>Hotel owners</option><option>Suppliers</option></select></div>
+          <div class="field full"><label for="mNotes">What will you discuss?</label><input id="mNotes" type="text" placeholder="e.g. Rice and oil prices, best supplier this week"></div>
+        </div>
+        <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-calendar"/></svg>Create meeting</button></div></form>
+        <p class="comm-status" id="meetingStatus" role="status"></p>
+      </div>
+      <div class="app-card">
+        <h3><svg class="ic"><use href="#i-people"/></svg>Upcoming meetings</h3>
+        <div class="meeting-list" id="meetingList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASK AI / MARKET TRENDS -->
+  <div class="comm-view" id="comm-ai" hidden>
+    <div class="app-card" id="healthCard">
+      <h3><svg class="ic"><use href="#i-spark"/></svg><span id="healthTitle">AI Business Health</span></h3>
+      <p class="hint" id="healthSub"></p>
+      <div class="health-strip" style="border:0;padding:0;margin-bottom:8px">
+        <div class="score-ring"><div><b id="healthScore">—</b><small id="healthScoreOf">out of 100</small></div></div>
+        <div class="grow"><h3 id="healthVerdict"></h3><p id="healthCompare"></p></div>
+        <button class="btn btn-gold" type="button" id="healthVoice"><svg class="ic"><use href="#i-voice"/></svg><span id="healthListen">Listen</span></button>
+      </div>
+      <div id="healthBars"></div>
+      <div class="app-grid" style="margin-top:14px">
+        <div><h3 id="healthBestH" style="font-size:18px"></h3><ul class="plain-list" id="healthBest"></ul></div>
+        <div><h3 id="healthWarnH" style="font-size:18px"></h3><ul class="attn-list" id="healthWarnings"></ul></div>
+      </div>
+      <h3 id="healthNextH" style="font-size:18px;margin-top:16px"></h3>
+      <ul class="plain-list" id="healthNext"></ul>
+    </div>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-profit"/></svg><span data-i18n="marketTrends">Market Trends</span></h3>
+      <p class="hint">Price-increase watch, goods that usually rise first, seasonal demand and supplier comparison — so you buy before prices move, not after.</p>
+      <span class="pill warn">Advice, not a guarantee — always check supplier prices before you buy</span>
+      <div class="watch-grid" id="trendBoard" style="margin-top:14px"></div>
+    </div>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-scale"/></svg>Compare supplier prices</h3>
+      <p class="hint">Enter the same good from up to three suppliers. The AI shows the cheapest, what you save, and what else to check — transport, quality, expiry date and credit terms can change the true price.</p>
+      <form id="supplierForm"><div class="form-grid">
+        <div class="field full"><label for="supGood">Good</label><input id="supGood" type="text" required placeholder="e.g. Rice 5kg"></div>
+        <div class="field"><label for="supA">Supplier A price</label><input id="supA" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supB">Supplier B price</label><input id="supB" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supC">Supplier C price (optional)</label><input id="supC" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="supQty">Quantity you will buy</label><input id="supQty" type="number" inputmode="numeric" min="1" value="20" required></div>
+      </div>
+      <div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-scale"/></svg>Compare prices</button></div></form>
+      <div class="result" id="supplierResult" role="status"></div>
+    </div>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-profit"/></svg>Price watch — your goods</h3>
+      <p class="hint">The AI checks your own stock: thin profit margin, low quantity and goods that usually move when fuel or exchange rates move are most exposed if prices increase.</p>
+      <div class="watch-grid" id="priceWatch"></div>
+    </div>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-spark"/></svg>AI assistant — prices &amp; best business plan</h3>
+      <p class="hint">Search price information, or ask anything: which goods may increase, what to stock, how to raise profit, or the best plan for your shop and hotel. Answers use the goods, sales and rooms you entered.</p>
+      <div class="chip-row">
+        <button type="button" class="chip" data-ai-q="How is my business doing?">How is my business doing?</button>
+        <button type="button" class="chip" data-ai-q="Which goods might likely increase in price?">Goods likely to increase</button>
+        <button type="button" class="chip" data-ai-q="What is the best plan for my business?">Best business plan</button>
+        <button type="button" class="chip" data-ai-q="What should I stock now?">What should I stock?</button>
+        <button type="button" class="chip" data-ai-q="How can I increase my profit?">Increase my profit</button>
+        <button type="button" class="chip" data-ai-q="Rice price increase — what should I watch?">Rice price watch</button>
+        <button type="button" class="chip" data-ai-q="Best plan for my hotel">Hotel plan</button>
+        <button type="button" class="chip" data-ai-q="What is the seasonal demand now and what should I prepare?">Seasonal demand</button>
+        <button type="button" class="chip" data-ai-q="How do I compare supplier prices well?">Compare supplier prices</button>
+        <button type="button" class="chip" data-ai-q="Market trend — what should I watch this month?">Market trend this month</button>
+      </div>
+      <div class="chat-log" id="aiLog" aria-live="polite"></div>
+      <form class="chat-form" id="aiForm">
+        <input id="aiInput" type="text" autocomplete="off" placeholder="Search price information or ask the AI…" aria-label="Search price information or ask the AI">
+        <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-search"/></svg>Ask</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 </div></div>
 
 <!-- ABOUT US / HOW THE APP WORKS: all explanation lives here -->
@@ -743,7 +967,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 <div class="wrap" style="padding-top:26px">
   <div class="sec-head" style="margin-bottom:0">
     <h2 data-i18n="aboutH">About us — understand how the app works</h2>
-    <p data-i18n="aboutP">Everything about Sales Monitor AI is here: photos, video explanation, shop and hotel details, comparison, settings and questions. Your business tabs are Today, Yesterday, Sell, New Goods, Stock, Cash Close, Debts, Damage and Hotel.</p>
+    <p data-i18n="aboutP">Everything about Sales Monitor AI is here: photos, video explanation, shop and hotel details, comparison, settings and questions. Your business tabs are Today, Reports / Days, Sell, New Goods, Stock, Cash Close, Debts, Damage, Hotel and Community — where owners chat, add friends, organise meetings, check Market Trends and AI Business Health, and ask the AI about price increases and the best business plan.</p>
   </div>
 </div>
 
@@ -1046,20 +1270,20 @@ zh:{navBack:"返回",brandSub:"店主真相 · 商店 + 酒店",navHome:"首页"
 };
 /* Inside-app labels. Other languages fall back to the English label. */
 var APP_T={
-en:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop"},
-fr:{tabToday:"Aujourd'hui",tabGoods:"Marchandises",tabAbout:"À propos",tabYesterday:"Hier",tabEnter:"Nouveaux produits",tabStock:"Stock",tabDebts:"Dettes",tabDamage:"Dommages",demoBadge:"Entreprise de démonstration — tout est modifiable",startBusiness:"Commencez à saisir votre entreprise",needsAttention:"Attention requise",todayActivity:"Activité du jour",todayReport:"Rapport du jour",addGoods:"Ajouter les marchandises entrées",stockNow:"Stock actuel",debts:"Dettes — qui doit",checkInGuest:"Enregistrer un client",rooms:"Chambres",aboutH:"À propos — comprendre comment l'application fonctionne"},
-ar:{tabToday:"اليوم",tabGoods:"البضائع",tabAbout:"من نحن",needsAttention:"يحتاج إلى انتباه",todayReport:"تقرير اليوم",stockNow:"المخزون الآن",rooms:"الغرف"},
-yo:{tabToday:"Lónìí",tabGoods:"Ọjà",tabAbout:"Nípa wa",needsAttention:"Ó nílò àfiyèsí",todayReport:"Ìròyìn lónìí",stockNow:"Ọjà tó wà báyìí",rooms:"Yàrá"},
-ha:{tabToday:"Yau",tabGoods:"Kaya",tabAbout:"Game da mu",needsAttention:"Yana bukatar kulawa",todayReport:"Rahoton yau",stockNow:"Kaya yanzu",rooms:"Dakuna"},
-pcm:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debt",tabDamage:"Damage",demoBadge:"Demo business — you fit change everything",startBusiness:"Start to enter your business",needsAttention:"Check these ones",todayActivity:"Wetin happen today",todayReport:"Today report",addGoods:"Add goods wey enter",stockNow:"Stock wey remain",debts:"Debt — who owe",checkInGuest:"Check in guest",rooms:"Rooms",aboutH:"About us — understand how di app dey work"},
-ig:{tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ"},
-edo:{tabToday:"Ẹrẹna",tabGoods:"Eki",tabAbout:"Vbe ima"},
-es:{tabToday:"Hoy",tabGoods:"Mercancías",tabAbout:"Nosotros",needsAttention:"Necesita atención",todayReport:"Informe de hoy",stockNow:"Stock actual",rooms:"Habitaciones"},
-pt:{tabToday:"Hoje",tabGoods:"Mercadorias",tabAbout:"Sobre nós",needsAttention:"Precisa de atenção",todayReport:"Relatório de hoje",stockNow:"Stock atual",rooms:"Quartos"},
-sw:{tabToday:"Leo",tabGoods:"Bidhaa",tabAbout:"Kuhusu sisi",needsAttention:"Inahitaji uangalizi",todayReport:"Ripoti ya leo",stockNow:"Bidhaa sasa",rooms:"Vyumba"},
-ur:{tabToday:"آج",tabGoods:"سامان",tabAbout:"ہمارے بارے میں",needsAttention:"توجہ درکار ہے",todayReport:"آج کی رپورٹ",stockNow:"موجودہ اسٹاک",rooms:"کمرے"},
-hi:{tabToday:"आज",tabGoods:"सामान",tabAbout:"हमारे बारे में",needsAttention:"ध्यान चाहिए",todayReport:"आज की रिपोर्ट",stockNow:"अभी का स्टॉक",rooms:"कमरे"},
-zh:{tabToday:"今天",tabGoods:"商品",tabAbout:"关于我们",needsAttention:"需要注意",todayReport:"今日报告",stockNow:"当前库存",rooms:"房间"}
+en:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
+fr:{tabToday:"Aujourd'hui",tabGoods:"Marchandises",tabAbout:"À propos",tabYesterday:"Hier",tabEnter:"Nouveaux produits",tabStock:"Stock",tabDebts:"Dettes",tabDamage:"Dommages",demoBadge:"Entreprise de démonstration — tout est modifiable",startBusiness:"Commencez à saisir votre entreprise",needsAttention:"Attention requise",todayActivity:"Activité du jour",todayReport:"Rapport du jour",addGoods:"Ajouter les marchandises entrées",stockNow:"Stock actuel",debts:"Dettes — qui doit",checkInGuest:"Enregistrer un client",rooms:"Chambres",aboutH:"À propos — comprendre comment l'application fonctionne",tabReports:"Rapports",tabCommunity:"Communauté",commChats:"Discussions",commFind:"Trouver des propriétaires",commMeetings:"Réunions",commAskAi:"Demander à l'IA",marketTrends:"Tendances du marché",repYesterday:"Hier",repWeek:"7 derniers jours",repMonth:"30 derniers jours",repChoose:"Choisir une date",repCompare:"Comparer les jours",reportsDays:"Rapports / Jours"},
+ar:{tabToday:"اليوم",tabGoods:"البضائع",tabAbout:"من نحن",needsAttention:"يحتاج إلى انتباه",todayReport:"تقرير اليوم",stockNow:"المخزون الآن",rooms:"الغرف",tabReports:"التقارير",tabCommunity:"المجتمع",commChats:"المحادثات",commFind:"ابحث عن مالكين",commMeetings:"الاجتماعات",commAskAi:"اسأل الذكاء الاصطناعي",marketTrends:"اتجاهات السوق",repYesterday:"أمس",repWeek:"آخر 7 أيام",repMonth:"آخر 30 يومًا",repChoose:"اختر تاريخًا",repCompare:"قارن الأيام",reportsDays:"التقارير / الأيام"},
+yo:{tabToday:"Lónìí",tabGoods:"Ọjà",tabAbout:"Nípa wa",needsAttention:"Ó nílò àfiyèsí",todayReport:"Ìròyìn lónìí",stockNow:"Ọjà tó wà báyìí",rooms:"Yàrá",tabReports:"Ìròyìn",tabCommunity:"Àwùjọ",commChats:"Ìjíròrò",commFind:"Wá àwọn olóòtọ́",commMeetings:"Ìpàdé",commAskAi:"Béèrè lọ́wọ́ AI",marketTrends:"Ìtẹ̀síwájú ọjà",repYesterday:"Àná",repWeek:"Ọjọ́ 7 tó kọjá",repMonth:"Ọjọ́ 30 tó kọjá",repChoose:"Yan ọjọ́",repCompare:"Fi ọjọ́ wé ara wọn",reportsDays:"Ìròyìn / Ọjọ́"},
+ha:{tabToday:"Yau",tabGoods:"Kaya",tabAbout:"Game da mu",needsAttention:"Yana bukatar kulawa",todayReport:"Rahoton yau",stockNow:"Kaya yanzu",rooms:"Dakuna",tabReports:"Rahotanni",tabCommunity:"Al'umma",commChats:"Hira",commFind:"Nemo masu kasuwanci",commMeetings:"Taro",commAskAi:"Tambayi AI",marketTrends:"Halin kasuwa",repYesterday:"Jiya",repWeek:"Kwanaki 7 da suka gabata",repMonth:"Kwanaki 30 da suka gabata",repChoose:"Zaɓi rana",repCompare:"Kwatanta ranaku",reportsDays:"Rahotanni / Ranaku"},
+pcm:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debt",tabDamage:"Damage",demoBadge:"Demo business — you fit change everything",startBusiness:"Start to enter your business",needsAttention:"Check these ones",todayActivity:"Wetin happen today",todayReport:"Today report",addGoods:"Add goods wey enter",stockNow:"Stock wey remain",debts:"Debt — who owe",checkInGuest:"Check in guest",rooms:"Rooms",aboutH:"About us — understand how di app dey work",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
+ig:{tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ",tabReports:"Akụkọ",tabCommunity:"Obodo",commChats:"Mkparịta ụka",commFind:"Chọọ ndị nwe azụmahịa",commMeetings:"Nzukọ",commAskAi:"Jụọ AI",marketTrends:"Ọnọdụ ahịa",repYesterday:"Ụnyaahụ",repWeek:"Ụbọchị 7 gara aga",repMonth:"Ụbọchị 30 gara aga",repChoose:"Họrọ ụbọchị",repCompare:"Tụnyere ụbọchị",reportsDays:"Akụkọ / Ụbọchị"},
+edo:{tabToday:"Ẹrẹna",tabGoods:"Eki",tabAbout:"Vbe ima",tabReports:"Ọta",tabCommunity:"Ẹbu",commChats:"Ẹvba",commFind:"Gualọ emwa ẹki",commMeetings:"Ẹvba",commAskAi:"Nọ AI",marketTrends:"Ẹvba ẹki",repYesterday:"Nọkpẹn",repWeek:"Ẹdẹ 7 nọ gberra",repMonth:"Ẹdẹ 30 nọ gberra",repChoose:"Zẹ ẹdẹ",repCompare:"Gba ẹdẹ",reportsDays:"Ọta / Ẹdẹ"},
+es:{tabToday:"Hoy",tabGoods:"Mercancías",tabAbout:"Nosotros",needsAttention:"Necesita atención",todayReport:"Informe de hoy",stockNow:"Stock actual",rooms:"Habitaciones",tabReports:"Informes",tabCommunity:"Comunidad",commChats:"Chats",commFind:"Buscar propietarios",commMeetings:"Reuniones",commAskAi:"Preguntar a la IA",marketTrends:"Tendencias del mercado",repYesterday:"Ayer",repWeek:"Últimos 7 días",repMonth:"Últimos 30 días",repChoose:"Elegir fecha",repCompare:"Comparar días",reportsDays:"Informes / Días"},
+pt:{tabToday:"Hoje",tabGoods:"Mercadorias",tabAbout:"Sobre nós",needsAttention:"Precisa de atenção",todayReport:"Relatório de hoje",stockNow:"Stock atual",rooms:"Quartos",tabReports:"Relatórios",tabCommunity:"Comunidade",commChats:"Conversas",commFind:"Encontrar proprietários",commMeetings:"Reuniões",commAskAi:"Perguntar à IA",marketTrends:"Tendências do mercado",repYesterday:"Ontem",repWeek:"Últimos 7 dias",repMonth:"Últimos 30 dias",repChoose:"Escolher data",repCompare:"Comparar dias",reportsDays:"Relatórios / Dias"},
+sw:{tabToday:"Leo",tabGoods:"Bidhaa",tabAbout:"Kuhusu sisi",needsAttention:"Inahitaji uangalizi",todayReport:"Ripoti ya leo",stockNow:"Bidhaa sasa",rooms:"Vyumba",tabReports:"Ripoti",tabCommunity:"Jamii",commChats:"Mazungumzo",commFind:"Tafuta wamiliki",commMeetings:"Mikutano",commAskAi:"Uliza AI",marketTrends:"Mwenendo wa soko",repYesterday:"Jana",repWeek:"Siku 7 zilizopita",repMonth:"Siku 30 zilizopita",repChoose:"Chagua tarehe",repCompare:"Linganisha siku",reportsDays:"Ripoti / Siku"},
+ur:{tabToday:"آج",tabGoods:"سامان",tabAbout:"ہمارے بارے میں",needsAttention:"توجہ درکار ہے",todayReport:"آج کی رپورٹ",stockNow:"موجودہ اسٹاک",rooms:"کمرے",tabReports:"رپورٹس",tabCommunity:"کمیونٹی",commChats:"چیٹس",commFind:"مالکان تلاش کریں",commMeetings:"ملاقاتیں",commAskAi:"AI سے پوچھیں",marketTrends:"مارکیٹ کے رجحانات",repYesterday:"کل",repWeek:"پچھلے 7 دن",repMonth:"پچھلے 30 دن",repChoose:"تاریخ منتخب کریں",repCompare:"دنوں کا موازنہ",reportsDays:"رپورٹس / دن"},
+hi:{tabToday:"आज",tabGoods:"सामान",tabAbout:"हमारे बारे में",needsAttention:"ध्यान चाहिए",todayReport:"आज की रिपोर्ट",stockNow:"अभी का स्टॉक",rooms:"कमरे",tabReports:"रिपोर्ट",tabCommunity:"समुदाय",commChats:"चैट",commFind:"मालिक खोजें",commMeetings:"बैठकें",commAskAi:"AI से पूछें",marketTrends:"बाज़ार रुझान",repYesterday:"कल",repWeek:"पिछले 7 दिन",repMonth:"पिछले 30 दिन",repChoose:"तारीख चुनें",repCompare:"दिनों की तुलना",reportsDays:"रिपोर्ट / दिन"},
+zh:{tabToday:"今天",tabGoods:"商品",tabAbout:"关于我们",needsAttention:"需要注意",todayReport:"今日报告",stockNow:"当前库存",rooms:"房间",tabReports:"报告",tabCommunity:"社区",commChats:"聊天",commFind:"查找店主",commMeetings:"会议",commAskAi:"问 AI",marketTrends:"市场趋势",repYesterday:"昨天",repWeek:"最近 7 天",repMonth:"最近 30 天",repChoose:"选择日期",repCompare:"比较日期",reportsDays:"报告 / 天数"}
 };
 var CUR_T={
 en:{stepCountry:"Country",stepLanguage:"Language",stepCurrency:"Currency",chooseCountry:"Choose your country",chooseCountrySub:"Your country suggests your languages, currency and timezone. You can change each one.",searchCountryPh:"Search country — United States, Canada, United Kingdom, Nigeria…",popularCountries:"Popular countries",allCountries:"All countries of the world (A–Z)",backToApp:"Back to app",searchAllLanguages:"Search all languages",searchLanguagePh:"Search language — Fulani, Edo, Yoruba, French, Arabic, Tiv…",otherWorldLanguages:"Other world languages",nigerianLanguages:"Other Nigerian languages A–Z — search yours",nigerianNote:"Buttons marked “Reads whole app” change every caption. Buttons marked “Voice report” set your voice-report language — captions stay in English until you pick a “Reads whole app” language. This list is A–Z.",changeCountry:"Change country",chooseCurrency:"Confirm your currency",searchCurrency:"Search currency",searchCurrencyPh:"Search currency — CAD, dollar, euro, cedi, shilling…",popularCurrencies:"Popular currencies",allCurrencies:"All world currencies",timezone:"Timezone",searchTimezonePh:"Search timezone — Africa/Lagos, America/Toronto…",changeLanguage:"Change language",gateSub:"First choose your country. Then your language. Then confirm your currency.",gateNote:"Country first, then that country’s languages in front, then currency. Change any of them later in Settings / Help.",countryLanguages:"Languages of {country} — in front",chooseLanguageFor:"Choose your language — {country}",chooseLanguageSub:"{country} languages are the big buttons in front. Other world languages are below, or search.",fullApp:"Reads whole app",voiceReport:"Voice report",suggestedFor:"Suggested for {country}. Tap another currency below to change it.",suggestedCurrency:"Suggested currency",enterWith:"Use {code} — enter app",timezoneSuggested:"suggested for {country}",currentTime:"Time there now: {time} · {zone}",settingsH:"Settings: country, language, currency, timezone",settingsP:"Change each one separately, any time. Your country suggests the others — you decide.",country:"Country",language:"Language",currency:"Currency",changeCurrency:"Change currency",demoCurrencyHint:"All demo money uses this currency",barcodePrice:"Selling price on the label",cmp11w:"Country + currency",cmp11t:"Naira only, fixed for everybody",cmp11u:"Choose country first: Nigeria NGN, Canada CAD, France EUR, Ghana GHS, Kenya KES, Saudi SAR, UAE AED + all world currencies",faq6q:"Must I use naira? Can I choose my country and currency?",faq6a:"No — not naira alone. Choose your country first, then that country’s languages in front, then confirm the suggested currency or search and change it. Change country, language, currency or timezone later in Settings / Help.",voiceOnlyNote:"Voice report language: {lang}. Captions will read in English — pick a big-button language above any time for full captions in that language.",noResults:"Nothing found. Try another spelling.",nextPage:"Next ›",prevPage:"‹ Previous",pageOf:"Page {n} of {total}",langH:"Country first, its languages in front",langP:"Choose your country, then that country’s languages are the big buttons in front — Nigeria: Igbo, Hausa, Yoruba, Fulani, then English and Pidgin; every other Nigerian language, Edo included, follows A–Z. Then confirm your currency and timezone.",st1h:"Choose country, language, currency",st1p:"Country first, its languages in front, then suggested currency — change any of them.",faq4q:"Which countries, languages and currencies can I choose?",faq4a:"Every country, searchable. That country’s languages come first as big buttons, other world languages below or by search, plus 100+ Nigerian languages for voice report. Currency is suggested by country and can be changed.",cmp2w:"Country + language first",cmp2t:"English only, buried in settings",cmp2u:"Country first, its languages in front as big buttons, others below/search",selected:"Selected"},
@@ -1230,6 +1454,7 @@ function refreshPlace(){
   $("#gateReturn1").hidden=!hasEntered;
   $("#gateReturn2").hidden=!hasEntered;
   refreshMoneyText();
+  if(typeof renderCommunity==="function")renderCommunity();
 }
 function renderPaged(key,container,pager,items,pageSize,makeBtn){
   var total=Math.max(1,Math.ceil(items.length/pageSize));
@@ -1700,9 +1925,10 @@ function demoState(){
       {id:uid(),no:"106",type:"Standard",price:25000,guest:"",paid:0,key:false}
     ],hotelPays:[],recordedGuests:2,peopleEntered:3,
     yesterday:{sales:142300,salesCount:31,profit:28900,cashExpected:98400,cashCounted:98400,transfer:27500,debt:16400,damage:1500,hotelRooms:"4 / 6",hotelMoney:130000,recorded:7,entered:7,top:"Indomie carton × 9"}};
+  st.history=makeDemoHistory();st.yesterday=st.history[st.history.length-1];
   return st;
 }
-function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null}}
+function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[]}}
 function logAct(icon,text,amount){APP_STATE.activity.unshift({icon:icon,text:text,amount:amount||null});APP_STATE.activity=APP_STATE.activity.slice(0,14)}
 function saleTotal(){return APP_STATE.sales.reduce(function(a,s){return a+s.price},0)}
 function saleProfit(){return APP_STATE.sales.reduce(function(a,s){return a+(s.price-s.cost)},0)}
@@ -1726,7 +1952,7 @@ function appAlerts(){
 }
 function showAppTab(name){
   appTab=name;
-  ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
+  ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
   $$("[data-app-tab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-app-tab")===name)});
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1762,30 +1988,8 @@ function renderApp(){
     ["Cash closing",cashLine],["Transfer sales",fmt(APP_STATE.sales.filter(function(s){return s.pay==="transfer"}).reduce(function(a,s){return a+s.price},0))],
     ["Debt owed to you",fmt(debtOwed())],["Damage at cost",fmt(damageValue())],["Stock value at cost",fmt(stockValue())],
     ["Hotel",occupied()+"/"+APP_STATE.rooms.length+" rooms · "+fmt(hotelMoney())],["Needs attention",alerts.length+" item(s)"]];
-  $("#reportLines").innerHTML=lines.map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
-  /* Yesterday */
-  var y=APP_STATE.yesterday;
-  if(y){
-    var yl=[["Sold yesterday",fmt(y.sales)+" ("+y.salesCount+" sales)"],["Best seller",y.top||"—"],["Owner profit",fmt(y.profit)],
-      ["Cash closing",fmt(y.cashCounted)+" counted / "+fmt(y.cashExpected)+" expected"+(y.cashCounted===y.cashExpected?" — perfect match":" — difference "+fmt(Math.abs(y.cashCounted-y.cashExpected)))],
-      ["Transfer sales",fmt(y.transfer)],["Debt given",fmt(y.debt)],["Damage at cost",fmt(y.damage)],
-      ["Hotel",y.hotelRooms+" rooms · "+fmt(y.hotelMoney)],["Guests",y.recorded+" recorded · "+y.entered+" people entered"]];
-    $("#yesterdayLines").innerHTML=yl.map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
-    var diff=saleTotal()-y.sales;
-    $("#yesterdayCompare").innerHTML=[["Sales",fmt(y.sales)+" → "+fmt(saleTotal())+" ("+(diff>=0?"+":"")+fmt(diff)+")"],
-      ["Profit",fmt(y.profit)+" → "+fmt(saleProfit())],["Hotel money",fmt(y.hotelMoney)+" → "+fmt(hotelMoney())]]
-      .map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
-    var ya=[];
-    if(y.cashCounted<y.cashExpected)ya.push("Cash was short by "+fmt(y.cashExpected-y.cashCounted)+" yesterday.");
-    if(y.entered>y.recorded)ya.push((y.entered-y.recorded)+" possible unrecorded guest(s) yesterday.");
-    if(y.debt>0)ya.push("Debt given yesterday: "+fmt(y.debt)+".");
-    if(y.damage>0)ya.push("Damage yesterday: "+fmt(y.damage)+" at cost.");
-    $("#yesterdayAlerts").innerHTML=ya.length?ya.map(function(a){return'<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(a)+"</span></li>"}).join("")
-      :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>Yesterday matched: cash, guests and records agreed.</span></li>';
-  }else{
-    $("#yesterdayLines").innerHTML="<div><span>No yesterday yet</span><b>Start a new day and today will appear here</b></div>";
-    $("#yesterdayCompare").innerHTML="";$("#yesterdayAlerts").innerHTML="";
-  }
+  $("#reportDayLines").innerHTML=lines.map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  if(typeof renderReports==="function")renderReports();
   $("#cashLines").innerHTML=[["Cash sales (should be in hand)",fmt(cashExpected())],
     ["Transfer sales",fmt(APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0))],
     ["Debt sales (not yet paid)",fmt(APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0))],
@@ -1854,6 +2058,8 @@ function renderApp(){
     '<div class="app-actions">'+(r.guest?'<button class="mini-btn" type="button" data-checkout="'+r.id+'">Check out</button>':"")+
     '<button class="mini-btn danger" type="button" data-del-room="'+r.id+'">Delete</button></div></div>'}).join("")
     :'<p class="hint">No rooms yet — add your first room above.</p>';
+  if(typeof renderHealth==="function")renderHealth();
+  if(typeof renderPriceWatch==="function")renderPriceWatch();
 }
 function appReportText(){
   var biz=$("#bizName").value||"My business";
@@ -1970,12 +2176,9 @@ $("#addRoomForm").addEventListener("submit",function(e){
 $("#sensorEnter").addEventListener("click",function(){APP_STATE.peopleEntered++;logAct("#i-sensor","Sensor: person entered",null);renderApp()});
 $("#sensorReset").addEventListener("click",function(){APP_STATE.peopleEntered=0;APP_STATE.recordedGuests=occupied();renderApp()});
 $("#resetToday").addEventListener("click",function(){
-  APP_STATE.yesterday={sales:saleTotal(),salesCount:APP_STATE.sales.length,profit:saleProfit(),
-    cashExpected:cashExpected(),cashCounted:APP_STATE.cash?APP_STATE.cash.counted:cashExpected(),
-    transfer:APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0),
-    debt:APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0),
-    damage:damageValue(),hotelRooms:occupied()+" / "+APP_STATE.rooms.length,hotelMoney:hotelMoney(),
-    recorded:APP_STATE.recordedGuests,entered:APP_STATE.peopleEntered,top:APP_STATE.sales.length?APP_STATE.sales[0].name:"—"};
+  var entry=todayEntry();delete entry.label;
+  APP_STATE.history=APP_STATE.history||[];APP_STATE.history.push(entry);APP_STATE.history=APP_STATE.history.slice(-90);
+  APP_STATE.yesterday=entry;
   APP_STATE.sales=[];APP_STATE.damages=[];APP_STATE.cash=null;APP_STATE.hotelPays=[];
   APP_STATE.rooms.forEach(function(r){if(r.guest)r.paid=0});
   APP_STATE.peopleEntered=occupied();APP_STATE.recordedGuests=occupied();
@@ -1994,18 +2197,719 @@ $("#downloadReport").addEventListener("click",function(){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sales-monitor-report.txt";
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
-function yesterdayText(){var y=APP_STATE.yesterday;if(!y)return "No yesterday report yet.";
-  return "Yesterday report. Sold "+fmt(y.sales)+" in "+y.salesCount+" sales. Profit "+fmt(y.profit)+
-  ". Cash counted "+fmt(y.cashCounted)+", expected "+fmt(y.cashExpected)+". Debt given "+fmt(y.debt)+
-  ". Damage "+fmt(y.damage)+". Hotel "+y.hotelRooms+" rooms, "+fmt(y.hotelMoney)+" received."}
+function yesterdayText(){return reportText()}
 $("#yesterdayVoice").addEventListener("click",function(){
   if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(yesterdayText());u.lang=current.speech;u.rate=.95;window.speechSynthesis.speak(u);});
 $("#yesterdayDownload").addEventListener("click",function(){
   var blob=new Blob([yesterdayText()],{type:"text/plain;charset=utf-8"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sales-monitor-yesterday.txt";
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sales-monitor-report-days.txt";
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);});
-seedDemo();renderApp();
+
+/* ---------- owners community: chat, friends, meetings, AI, market trends, health ---------- */
+var OWNER_NAMES={
+ NG:[["Adaeze O.","Adaeze Provisions","Shop owner"],["Chidi E.","Chidi Wholesale Drinks","Supplier"],["Fatima B.","Fatima Guest House","Hotel owner"],["Tunde A.","Tunde Building Materials","Shop owner"],["Ngozi M.","Ngozi Supermarket","Shop owner"],["Ibrahim S.","Ibrahim Rice & Grains","Supplier"]],
+ GH:[["Ama S.","Ama Provisions","Shop owner"],["Kwame M.","Kwame Wholesale","Supplier"],["Efua A.","Efua Guest House","Hotel owner"],["Yaw O.","Yaw Building Supplies","Shop owner"],["Akosua D.","Akosua Supermarket","Shop owner"],["Kofi B.","Kofi Drinks Depot","Supplier"]],
+ KE:[["Wanjiku N.","Wanjiku General Shop","Shop owner"],["Otieno O.","Otieno Wholesale","Supplier"],["Achieng A.","Achieng Guest House","Hotel owner"],["Kamau K.","Kamau Hardware","Shop owner"],["Njeri W.","Njeri Supermarket","Shop owner"],["Mutua M.","Mutua Grains Depot","Supplier"]],
+ WA:[["Fatou D.","Fatou Boutique","Shop owner"],["Moussa T.","Moussa Wholesale","Supplier"],["Aicha B.","Aicha Guest House","Hotel owner"],["Ibrahim K.","Ibrahim Building Supplies","Shop owner"],["Mariama S.","Mariama Supermarket","Shop owner"],["Sekou C.","Sekou Drinks Depot","Supplier"]],
+ CA:[["Sarah M.","Sarah Convenience Store","Shop owner"],["James L.","James Motel","Hotel owner"],["Emily R.","Emily Grocery","Shop owner"],["Michael T.","Michael Hardware","Shop owner"],["Jessica P.","Jessica Bakery & Cafe","Shop owner"],["David K.","David Wholesale Foods","Supplier"]],
+ US:[["Sarah M.","Sarah Convenience Store","Shop owner"],["James L.","James Motel","Hotel owner"],["Emily R.","Emily Grocery","Shop owner"],["Michael T.","Michael Hardware","Shop owner"],["Jessica P.","Jessica Bakery & Cafe","Shop owner"],["David K.","David Wholesale Foods","Supplier"]],
+ GB:[["Emma W.","Emma Corner Shop","Shop owner"],["Oliver H.","Oliver Guest House","Hotel owner"],["Priya S.","Priya Grocery","Shop owner"],["George B.","George Hardware","Shop owner"],["Aisha K.","Aisha Supermarket","Shop owner"],["Harry D.","Harry Wholesale Foods","Supplier"]],
+ EU:[["Marie D.","Marie Grocery","Shop owner"],["Lukas S.","Lukas Guest House","Hotel owner"],["Sofia R.","Sofia Supermarket","Shop owner"],["Jan K.","Jan Hardware","Shop owner"],["Elena P.","Elena Bakery","Shop owner"],["Pierre L.","Pierre Wholesale Foods","Supplier"]],
+ AR:[["Layla H.","Layla Grocery","Shop owner"],["Omar F.","Omar Wholesale","Supplier"],["Yasmin A.","Yasmin Guest House","Hotel owner"],["Khalid M.","Khalid Building Supplies","Shop owner"],["Noor S.","Noor Supermarket","Shop owner"],["Ahmed R.","Ahmed Grains Depot","Supplier"]],
+ IN:[["Priya S.","Priya Kirana Store","Shop owner"],["Arjun M.","Arjun Wholesale","Supplier"],["Kavita R.","Kavita Guest House","Hotel owner"],["Rohit K.","Rohit Hardware","Shop owner"],["Ananya D.","Ananya Supermarket","Shop owner"],["Vikram P.","Vikram Grains Depot","Supplier"]],
+ EA:[["Mei L.","Mei Grocery","Shop owner"],["Kenji T.","Kenji Guest House","Hotel owner"],["Ji-Woo P.","Ji-Woo Supermarket","Shop owner"],["Linh N.","Linh Convenience Store","Shop owner"],["Budi S.","Budi Wholesale","Supplier"],["Maria C.","Maria Bakery","Shop owner"]],
+ LA:[["Lucia F.","Lucia Grocery","Shop owner"],["Diego M.","Diego Wholesale","Supplier"],["Camila R.","Camila Guest House","Hotel owner"],["Rafael S.","Rafael Hardware","Shop owner"],["Valentina G.","Valentina Supermarket","Shop owner"],["Mateo P.","Mateo Drinks Depot","Supplier"]]
+};
+var COMM={view:"chats",thread:"circle",friends:{},owners:[],country:"",threads:{},meetings:null,ai:null,joined:{},replyIdx:0};
+function regionKey(){var set=photoSetFor(selectedCountry);for(var k in PHOTO_SETS){if(PHOTO_SETS[k]===set)return k}return "US"}
+function initials(name){return name.split(/\s+/).map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase()}
+function buildOwners(){
+  var names=OWNER_NAMES[regionKey()]||OWNER_NAMES.US;
+  COMM.owners=names.map(function(n,i){return{id:"o"+(i+1),name:n[0],biz:n[1],type:n[2]}});
+  COMM.country=selectedCountry.code;
+  COMM.threads.circle=[
+    {from:COMM.owners[0].name,text:"Good morning owners. My supplier raised cooking oil again. How are you handling it?"},
+    {from:COMM.owners[2].name,text:"I compare three suppliers every Monday now, and I buy small-small before festive season."},
+    {from:COMM.owners[1].name,text:"Ask me for wholesale drink prices before Friday — bulk price is better this week."}
+  ];
+  if(!COMM.threads.self)COMM.threads.self=[{from:"me",text:"Note to myself: check rice and oil prices before Friday."}];
+}
+function ownerById(id){return COMM.owners.filter(function(o){return o.id===id})[0]}
+function threadTitle(id){
+  if(id==="circle")return "Owners Circle";
+  if(id==="self")return "Notes to myself";
+  var o=ownerById(id);return o?o.name+" · "+o.biz:id;
+}
+function lastMsg(id){var t=COMM.threads[id]||[];return t.length?t[t.length-1].text:"Say hello"}
+function renderConvList(){
+  var el=$("#convList");if(!el)return;
+  var html='<button type="button" class="conv" data-conv="ai"><span class="avatar gold"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>AI Assistant</b><small>Price increases, market trends, best business plan</small></span></button>';
+  html+='<button type="button" class="conv'+(COMM.thread==="circle"?" on":"")+'" data-conv="circle"><span class="avatar"><svg class="ic"><use href="#i-people"/></svg></span><span class="grow"><b>Owners Circle</b><small>'+esc(lastMsg("circle"))+'</small></span></button>';
+  html+='<button type="button" class="conv'+(COMM.thread==="self"?" on":"")+'" data-conv="self"><span class="avatar soft"><svg class="ic"><use href="#i-debt"/></svg></span><span class="grow"><b>Notes to myself</b><small>'+esc(lastMsg("self"))+'</small></span></button>';
+  var friends=COMM.owners.filter(function(o){return COMM.friends[o.id]});
+  if(friends.length){
+    friends.forEach(function(o){
+      html+='<button type="button" class="conv'+(COMM.thread===o.id?" on":"")+'" data-conv="'+o.id+'"><span class="avatar">'+esc(initials(o.name))+'</span><span class="grow"><b>'+esc(o.name)+'</b><small>'+esc(lastMsg(o.id))+'</small></span></button>';
+    });
+  }else{
+    html+='<p class="hint" style="margin:4px 0 0">No friends yet. Tap <b>Find owners</b> above and add owners like you.</p>';
+  }
+  el.innerHTML=html;
+}
+function msgHtml(m){
+  var me=m.from==="me";
+  return '<div class="msg'+(me?" me":"")+'">'+(me?"":'<small>'+esc(m.from)+'</small>')+'<p>'+esc(m.text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+'</p></div>';
+}
+function renderThread(){
+  var log=$("#chatLog");if(!log)return;
+  $("#threadTitle").textContent=threadTitle(COMM.thread);
+  $("#threadSub").textContent=COMM.thread==="circle"
+    ?"All owners in "+countryName(selectedCountry.code)+" together — prices, suppliers, meetings."
+    :COMM.thread==="self"?"Your private notebook. Write prices, plans and reminders to yourself."
+    :"One-to-one chat with your friend.";
+  log.innerHTML=(COMM.threads[COMM.thread]||[]).map(msgHtml).join("");
+  log.scrollTop=log.scrollHeight;
+}
+function openThread(id){
+  COMM.thread=id;
+  if(id!=="circle"&&id!=="self"&&!COMM.threads[id]){
+    var o=ownerById(id);
+    COMM.threads[id]=o?[{from:o.name,text:"Hello! I run "+o.biz+". Happy to share prices and ideas with you."}]:[];
+  }
+  renderConvList();renderThread();
+}
+var OWNER_REPLIES=[
+ "Good point. I check three suppliers before I buy now — the difference can be big.",
+ "Same here. When fuel goes up, transport pushes every price. I stock a little extra of fast goods.",
+ "Let us meet this week and compare supplier prices together. Create a meeting in the Meetings tab.",
+ "I raised my selling price small-small, not at once, so customers did not run away.",
+ "Check your profit margin in Ask AI — it shows which goods are too thin."
+];
+function ownerReply(threadId,userText){
+  var q=userText.toLowerCase(),text;
+  if(/price|increase|rise|cost|supplier/.test(q))text="Prices are moving. Compare at least three suppliers, include transport, then buy fast-selling goods before the next rise. The AI Price Watch shows your exposed goods.";
+  else if(/meet|meeting/.test(q))text="Yes, let us meet. Organise it in the Meetings tab and invite us — I will join.";
+  else if(/hotel|guest|room/.test(q))text="For hotel, weekends fill first. I record every check-in, key and payment, and the entrance sensor guards the rest.";
+  else if(/hello|hi|good/.test(q))text="Hello owner! How is business today — sales, stock and cash matching?";
+  else{text=OWNER_REPLIES[COMM.replyIdx%OWNER_REPLIES.length];COMM.replyIdx++}
+  var from;
+  if(threadId==="circle"){var others=COMM.owners;from=others[COMM.replyIdx%others.length].name;COMM.replyIdx++}
+  else{var o=ownerById(threadId);from=o?o.name:"Owner"}
+  setTimeout(function(){
+    if(!COMM.threads[threadId])COMM.threads[threadId]=[];
+    COMM.threads[threadId].push({from:from,text:text});
+    renderConvList();if(COMM.thread===threadId)renderThread();
+  },900);
+}
+function renderOwners(){
+  var grid=$("#ownerGrid");if(!grid)return;
+  var q=($("#ownerSearch").value||"").toLowerCase();
+  var list=COMM.owners.filter(function(o){return !q||(o.name+" "+o.biz+" "+o.type).toLowerCase().indexOf(q)>-1});
+  grid.innerHTML=list.length?list.map(function(o){
+    var friend=!!COMM.friends[o.id];
+    return '<div class="owner-card"><div class="top"><span class="avatar">'+esc(initials(o.name))+'</span><div><h4>'+esc(o.name)+'</h4><p>'+esc(o.biz)+'</p></div></div>'
+      +'<p>'+flagEmoji(selectedCountry.code)+' '+esc(countryName(selectedCountry.code))+' · '+esc(o.type)+'</p>'
+      +'<div class="app-actions"><button type="button" class="mini-btn" data-add-friend="'+o.id+'">'+(friend?"Friends ✓ — tap to remove":"Add friend")+'</button>'
+      +(friend?'<button type="button" class="mini-btn" data-msg-friend="'+o.id+'">Message</button>':"")+'</div></div>';
+  }).join(""):'<p class="hint">No owner found. Try another search.</p>';
+}
+function fmtDate(d){return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function seedMeetings(){
+  var a=new Date();a.setDate(a.getDate()+3);
+  var b=new Date();b.setDate(b.getDate()+7);
+  COMM.meetings=[
+    {id:"m1",title:"Owners price-watch meeting",date:a.toISOString().slice(0,10),time:"17:00",place:"Online voice call",invite:"All owners",notes:"Rice, oil and fuel prices — best supplier this week",going:12},
+    {id:"m2",title:"Hotel owners meetup",date:b.toISOString().slice(0,10),time:"16:00",place:"Online voice call",invite:"Hotel owners",notes:"Weekend occupancy and guest guard tips",going:6}
+  ];
+}
+function meetingWhen(m){
+  var d=new Date(m.date+"T"+(m.time||"17:00")+":00");
+  return isNaN(d)?m.date+" "+m.time:fmtDate(d)+" · "+m.time;
+}
+function renderMeetings(){
+  var el=$("#meetingList");if(!el)return;
+  if(!COMM.meetings)seedMeetings();
+  el.innerHTML=COMM.meetings.map(function(m){
+    var joined=!!COMM.joined[m.id];
+    return '<div class="meeting-card"><h4>'+esc(m.title)+'</h4>'
+      +'<p>'+esc(meetingWhen(m))+'</p><p>'+esc(m.place||"Place to confirm")+' · Invite: '+esc(m.invite)+'</p>'
+      +(m.notes?'<p>'+esc(m.notes)+'</p>':"")
+      +'<span class="pill">'+m.going+' going</span>'+(joined?'<span class="pill gold">You are going</span>':"")
+      +'<div class="app-actions"><button type="button" class="mini-btn" data-join-meeting="'+m.id+'">'+(joined?"Joined ✓ — tap to leave":"Join meeting")+'</button>'
+      +'<button type="button" class="mini-btn" data-ics-meeting="'+m.id+'">Download calendar file</button>'
+      +'<button type="button" class="mini-btn" data-copy-meeting="'+m.id+'">Copy invite</button></div></div>';
+  }).join("");
+}
+function meetingInviteText(m){
+  return "Meeting: "+m.title+"\nWhen: "+meetingWhen(m)+"\nWhere: "+(m.place||"To confirm")+"\nInvited: "+m.invite+(m.notes?"\nDiscuss: "+m.notes:"")+"\nOrganised with Sales Monitor AI Owners Community";
+}
+function downloadIcs(m){
+  function stamp(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+"00"}
+  var start=new Date(m.date+"T"+(m.time||"17:00")+":00");if(isNaN(start))start=new Date();
+  var end=new Date(start.getTime()+3600000);
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sales Monitor AI//Owners Community//EN","BEGIN:VEVENT",
+    "UID:"+m.id+"-"+Date.now()+"@salesmonitor","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),
+    "SUMMARY:"+m.title.replace(/\n/g," "),"LOCATION:"+(m.place||"").replace(/\n/g," "),
+    "DESCRIPTION:"+meetingInviteText(m).replace(/\n/g,"\\n"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="owners-meeting.ics";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function copyText(text,done){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done(true)}catch(e){done(false)}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true)},fallback)}
+  else fallback();
+}
+
+/* ---------- price knowledge, market trends, seasonal demand ---------- */
+var PRICE_KB=[
+ {keys:["rice","grain","maize","corn","wheat","beans","garri","yam"],name:"Rice & grains",drivers:"harvest season, fuel and transport cost, exchange rate for imported rice, and festive demand",signs:"suppliers shortening credit, smaller bags at same price, transport fares rising",action:"buy before festive season, compare millers and wholesalers, and keep two weeks of fast stock"},
+ {keys:["oil","cooking oil","groundnut","palm","vegetable oil"],name:"Cooking oil",drivers:"palm and seed harvests, fuel, exchange rate and festive cooking demand",signs:"bottle sizes shrinking, depot prices changing weekly",action:"stock before festive months and check the true litre price, not just bottle price"},
+ {keys:["sugar","salt"],name:"Sugar & salt",drivers:"import cost, exchange rate, fuel and factory supply",signs:"wholesale bag price moving while retail lags",action:"buy bags with other owners together for bulk price"},
+ {keys:["flour","bread","baking","cake"],name:"Flour & bread",drivers:"wheat import price, exchange rate, fuel and electricity",signs:"bakers reducing loaf size",action:"agree a monthly flour price with your supplier if you bake"},
+ {keys:["fuel","petrol","diesel","gas","kerosene","transport"],name:"Fuel & transport",drivers:"world oil price, exchange rate, government policy and distance from depot",signs:"transport fares and generator costs rising together",action:"when fuel rises, expect food and building goods to follow — review prices early"},
+ {keys:["cement","building","block","iron","rod","roofing","paint"],name:"Cement & building materials",drivers:"fuel, factory energy cost, exchange rate and dry-season building demand",signs:"dry season queues at depots",action:"buy before peak building season and store dry"},
+ {keys:["drink","soda","beverage","water","juice","beer"],name:"Drinks & beverages",drivers:"sugar, bottles and cans, fuel for distribution, festive and hot-season demand",signs:"crate deposits and distributor prices rising",action:"stock crates before festive and hot months; return empties fast"},
+ {keys:["milk","dairy","egg","poultry","chicken","meat","fish"],name:"Milk, eggs, meat & fish",drivers:"animal feed price, fuel, cold storage cost and festive demand",signs:"feed price rising first, then egg and chicken prices",action:"watch feed prices — they warn you weeks ahead; mind expiry dates"},
+ {keys:["soap","detergent","toilet","tissue","cleaning"],name:"Soap & household goods",drivers:"chemical and packaging import cost, exchange rate and fuel",signs:"bars and packs getting smaller",action:"compare price per gram, and buy cartons on promotion"},
+ {keys:["phone","electronic","charger","battery","solar"],name:"Phones & electronics",drivers:"exchange rate, import duty and new model releases",signs:"exchange rate moving fast",action:"price in your currency daily when the exchange rate moves"},
+ {keys:["hotel","room","linen","towel","guest"],name:"Hotel supplies & rooms",drivers:"festive and holiday travel, fuel, laundry and food costs",signs:"weekend bookings filling earlier",action:"raise weekend room price a little when demand is high, and stock linen and toiletries before holidays"},
+ {keys:["fertilizer","farm","seed","pesticide"],name:"Fertilizer & farm inputs",drivers:"import cost, exchange rate, fuel and planting season demand",signs:"planting season approaching",action:"buy inputs before planting season rush"}
+];
+var SEASONAL=[
+ "School resumption and New Year: provisions, stationery, drinks and basic foods move fast. Hotel rooms are quieter after holidays — offer weekday prices.",
+ "Valentine and dry season: drinks, gifts, hotel weekend rooms and cold drinks sell well. Watch water and ice costs.",
+ "Hot season: cold drinks, water, fans and ice move fast. Food spoils quicker — check expiry and storage.",
+ "Planting season in many places: fertilizer, seeds and tools rise in demand. Food prices can tighten before harvest.",
+ "Early rains: roofing, umbrellas, rain boots and transport costs rise. Keep goods dry and off the floor.",
+ "Rainy season: transport is slower and dearer, so delivered goods cost more. Stock fast goods early.",
+ "Mid-year: grains can be tight before harvest. Compare suppliers carefully and protect your margin.",
+ "Harvest begins in many places: grains often ease after harvest — a good time to stock rice and maize if storage is dry.",
+ "School resumption: stationery, provisions, uniforms and drinks move fast. Parents buy in bulk.",
+ "Festive stocking begins: smart owners buy rice, oil, drinks and hotel supplies now, before prices climb.",
+ "Festive build-up: rice, oil, drinks, chicken and hotel rooms rise in demand and price. Stock early, sell steady.",
+ "Festive peak: drinks, rice, oil, meat and hotel rooms are at their busiest. Guard cash closing and guest records carefully."
+];
+function kbFor(q){for(var i=0;i<PRICE_KB.length;i++){var e=PRICE_KB[i];for(var j=0;j<e.keys.length;j++){if(q.indexOf(e.keys[j])>-1)return e}}return null}
+function marginPct(g){return g.price>0?Math.round((g.price-g.cost)/g.price*100):0}
+function exposure(g){
+  var score=0,reasons=[];
+  var m=marginPct(g);
+  if(m<15){score+=2;reasons.push("thin margin "+m+"%")}else if(m<25){score+=1;reasons.push("margin "+m+"%")}
+  if(g.qty<=5){score+=2;reasons.push("only "+g.qty+" left")}else if(g.qty<=12){score+=1;reasons.push(g.qty+" left")}
+  if(kbFor(g.name.toLowerCase())){score+=1;reasons.push("price-sensitive good")}
+  return{score:score,level:score>=4?"High watch":score>=2?"Watch":"Steady",reasons:reasons.join(" · ")||"healthy margin and stock"};
+}
+function renderPriceWatch(){
+  var el=$("#priceWatch");if(!el||!APP_STATE)return;
+  if(!APP_STATE.goods.length){el.innerHTML='<p class="hint">Add goods in New Goods and the AI will watch their prices here.</p>';return}
+  el.innerHTML=APP_STATE.goods.slice().sort(function(a,b){return exposure(b).score-exposure(a).score}).map(function(g){
+    var e=exposure(g);
+    var pill=e.level==="High watch"?"warn":e.level==="Watch"?"gold":"";
+    return '<div class="watch-card"><h4>'+esc(g.name)+'</h4><p>Cost '+fmt(g.cost)+' · Sell '+fmt(g.price)+' · Margin '+marginPct(g)+'%</p>'
+      +'<p>'+esc(e.reasons)+'</p><span class="pill '+pill+'">'+e.level+'</span></div>';
+  }).join("");
+}
+function renderTrends(){
+  var el=$("#trendBoard");if(!el)return;
+  var now=new Date(),month=now.getMonth();
+  var monthName=now.toLocaleDateString(undefined,{month:"long"});
+  var nextName=new Date(now.getFullYear(),month+1,1).toLocaleDateString(undefined,{month:"long"});
+  el.innerHTML=
+    '<div class="watch-card"><h4>Goods that usually rise first</h4><p>Imported food, cooking oil, rice &amp; grains, cement and anything carried far by road. When fuel or the exchange rate moves, these follow first.</p><span class="pill warn">Watch weekly</span></div>'
+    +'<div class="watch-card"><h4>Seasonal demand — '+esc(monthName)+'</h4><p>'+esc(SEASONAL[month])+'</p><p>Check your local season and calendar — timing differs by country.</p></div>'
+    +'<div class="watch-card"><h4>Prepare for '+esc(nextName)+'</h4><p>'+esc(SEASONAL[(month+1)%12])+'</p><span class="pill gold">Buy before the rush</span></div>'
+    +'<div class="watch-card"><h4>Supplier comparison idea</h4><p>Compare the landed price: goods + transport + loading. Ask bulk discount, credit days, expiry dates and return of damaged goods — cheapest shelf price is not always cheapest.</p></div>';
+}
+
+/* ---------- AI business health, in the chosen language ---------- */
+var HEALTH_T={
+en:{title:"AI Business Health",sub:"How well your business is doing today — sales, profit, stock, debt and cash.",of:"out of 100",strong:"Strong business",good:"Doing well",watch:"Needs attention",risk:"At risk — act now",sales:"Sales",profit:"Profit",stock:"Stock",debt:"Debt",cash:"Cash",vsY:"vs yesterday",vsW:"vs last week average",best:"Best & weakest goods",warn:"Warnings",none:"No warning. Everything matches.",next:"Next actions",listen:"Listen",up:"up",down:"down",same:"same",noWeek:"No last-week record yet — it builds as you close each day.",notClosed:"Cash not closed yet",matches:"Cash matches expected money",short:"Cash short by {x}",low:"{name} is low — {n} left",owed:"Customers owe you {x}",damage:"Damage today: {x} at cost",hotel:"{n} possible unrecorded guest(s)",aReorder:"Reorder {name} before it finishes",aCollect:"Collect debt of {x} — remind customers today",aClose:"Close cash blind tonight and compare",aPrice:"Raise price of {name} a little — margin is only {m}%",aRooms:"{n} room(s) empty — offer a weekday price",aPush:"Push {name} — your best profit good",aGoods:"Add your goods in New Goods so the AI can watch them",margin:"margin",sold:"sold",left:"left"},
+fr:{title:"Santé de l'entreprise (IA)",sub:"Comment va votre entreprise aujourd'hui — ventes, profit, stock, dettes et caisse.",of:"sur 100",strong:"Entreprise forte",good:"Va bien",watch:"Attention requise",risk:"En danger — agissez",sales:"Ventes",profit:"Profit",stock:"Stock",debt:"Dettes",cash:"Caisse",vsY:"vs hier",vsW:"vs moyenne semaine passée",best:"Meilleurs et plus faibles produits",warn:"Alertes",none:"Aucune alerte. Tout correspond.",next:"Prochaines actions",listen:"Écouter",up:"en hausse",down:"en baisse",same:"pareil",noWeek:"Pas encore de semaine passée — elle se construit chaque jour.",notClosed:"Caisse pas encore fermée",matches:"La caisse correspond",short:"Caisse courte de {x}",low:"{name} est bas — {n} restants",owed:"Les clients vous doivent {x}",damage:"Dommages aujourd'hui : {x}",hotel:"{n} client(s) possible(s) non enregistré(s)",aReorder:"Réapprovisionnez {name}",aCollect:"Récupérez la dette de {x} aujourd'hui",aClose:"Fermez la caisse à l'aveugle ce soir",aPrice:"Augmentez un peu le prix de {name} — marge {m}%",aRooms:"{n} chambre(s) vide(s) — prix de semaine",aPush:"Poussez {name} — votre meilleur profit",aGoods:"Ajoutez vos produits dans Nouveaux produits",margin:"marge",sold:"vendus",left:"restants"},
+ar:{title:"صحة العمل بالذكاء الاصطناعي",sub:"كيف يسير عملك اليوم — المبيعات والربح والمخزون والديون والنقد.",of:"من 100",strong:"عمل قوي",good:"يسير جيدًا",watch:"يحتاج إلى انتباه",risk:"في خطر — تصرف الآن",sales:"المبيعات",profit:"الربح",stock:"المخزون",debt:"الديون",cash:"النقد",vsY:"مقابل أمس",vsW:"مقابل متوسط الأسبوع الماضي",best:"أفضل وأضعف البضائع",warn:"تحذيرات",none:"لا تحذير. كل شيء متطابق.",next:"الخطوات التالية",listen:"استمع",up:"ارتفع",down:"انخفض",same:"نفسه",noWeek:"لا سجل للأسبوع الماضي بعد.",notClosed:"النقد لم يُغلق بعد",matches:"النقد مطابق للمتوقع",short:"النقد ناقص {x}",low:"{name} منخفض — تبقى {n}",owed:"الزبائن يدينون لك {x}",damage:"تلف اليوم: {x}",hotel:"{n} نزيل محتمل غير مسجل",aReorder:"أعد طلب {name} قبل نفاده",aCollect:"اجمع دين {x} اليوم",aClose:"أغلق النقد بشكل أعمى الليلة",aPrice:"ارفع سعر {name} قليلًا — الهامش {m}%",aRooms:"{n} غرفة فارغة — اعرض سعر أيام الأسبوع",aPush:"ادفع {name} — أفضل ربح لديك",aGoods:"أضف بضائعك في البضائع الجديدة",margin:"هامش",sold:"بيعت",left:"متبقية"},
+yo:{title:"Ìlera Iṣẹ́ (AI)",sub:"Bí iṣẹ́ rẹ ṣe ń lọ lónìí — títà, èrè, ọjà, gbèsè àti owó.",of:"nínú 100",strong:"Iṣẹ́ tó lágbára",good:"Ó ń lọ dáadáa",watch:"Ó nílò àfiyèsí",risk:"Ewu wà — ṣe nǹkan báyìí",sales:"Títà",profit:"Èrè",stock:"Ọjà",debt:"Gbèsè",cash:"Owó",vsY:"sí àná",vsW:"sí ìwọ̀n ọ̀sẹ̀ tó kọjá",best:"Ọjà tó dára jù àti tó kéré jù",warn:"Ìkìlọ̀",none:"Kò sí ìkìlọ̀. Gbogbo rẹ̀ bá ara wọn mu.",next:"Ìgbésẹ̀ tó tẹ̀lé",listen:"Gbọ́",up:"ó pọ̀ sí i",down:"ó dín kù",same:"ó dọ́gba",noWeek:"Kò tíì sí àkọsílẹ̀ ọ̀sẹ̀ tó kọjá.",notClosed:"A kò tíì ti owó pa",matches:"Owó bá èyí tí a retí mu",short:"Owó kù {x}",low:"{name} kéré — {n} ló kù",owed:"Àwọn oníbàárà jẹ ọ́ ní gbèsè {x}",damage:"Ìbàjẹ́ lónìí: {x}",hotel:"Àlejò {n} tí kò sí àkọsílẹ̀",aReorder:"Ra {name} sí i kí ó tó tán",aCollect:"Gba gbèsè {x} lónìí",aClose:"Ti owó pa láìwoye lálẹ́ yìí",aPrice:"Fi owó {name} kún díẹ̀ — èrè {m}% nìkan",aRooms:"Yàrá {n} ṣófo — fi owó ọjọ́ iṣẹ́ sílẹ̀",aPush:"Tẹ̀ {name} síwájú — èrè rẹ tó dára jù",aGoods:"Fi ọjà rẹ kún ní Ọjà Tuntun",margin:"èrè",sold:"tí a tà",left:"tó kù"},
+ha:{title:"Lafiyar Kasuwanci (AI)",sub:"Yadda kasuwancinka yake yau — tallace-tallace, riba, kaya, bashi da kuɗi.",of:"daga 100",strong:"Kasuwanci mai ƙarfi",good:"Yana tafiya da kyau",watch:"Yana bukatar kulawa",risk:"Akwai haɗari — yi wani abu yanzu",sales:"Tallace-tallace",profit:"Riba",stock:"Kaya",debt:"Bashi",cash:"Kuɗi",vsY:"idan aka kwatanta da jiya",vsW:"idan aka kwatanta da makon jiya",best:"Kaya mafi kyau da mafi rauni",warn:"Gargaɗi",none:"Babu gargaɗi. Komai ya dace.",next:"Matakai na gaba",listen:"Saurara",up:"ya ƙaru",down:"ya ragu",same:"daidai",noWeek:"Babu tarihin makon jiya tukuna.",notClosed:"Ba a rufe kuɗi ba tukuna",matches:"Kuɗi ya dace da abin da ake tsammani",short:"Kuɗi ya gaza {x}",low:"{name} ya yi kaɗan — {n} ya rage",owed:"Abokan ciniki suna bin ka {x}",damage:"Lalacewa yau: {x}",hotel:"Baƙo {n} mai yiwuwa ba a rubuta ba",aReorder:"Sake sayen {name} kafin ya ƙare",aCollect:"Karɓi bashin {x} yau",aClose:"Rufe kuɗi ba tare da gani ba yau da dare",aPrice:"Ƙara farashin {name} kaɗan — riba {m}% kawai",aRooms:"Ɗaki {n} babu kowa — ba da farashin ranar aiki",aPush:"Tura {name} — ribarka mafi kyau",aGoods:"Ƙara kayanka a Sabbin Kaya",margin:"riba",sold:"an sayar",left:"ya rage"},
+pcm:{title:"AI Business Health",sub:"How your business dey do today — sales, profit, stock, debt and cash.",of:"out of 100",strong:"Business strong",good:"E dey do well",watch:"Check these ones",risk:"Danger — act now",sales:"Sales",profit:"Profit",stock:"Stock",debt:"Debt",cash:"Cash",vsY:"compare yesterday",vsW:"compare last week average",best:"Best & weakest goods",warn:"Warnings",none:"No warning. Everything match.",next:"Next actions",listen:"Listen",up:"e go up",down:"e go down",same:"same",noWeek:"No last week record yet — e go build as you close each day.",notClosed:"Cash never close yet",matches:"Cash match expected money",short:"Cash short by {x}",low:"{name} don low — {n} remain",owed:"Customers owe you {x}",damage:"Damage today: {x}",hotel:"{n} guest fit no dey record",aReorder:"Buy {name} again before e finish",aCollect:"Collect debt of {x} today",aClose:"Close cash blind tonight",aPrice:"Raise {name} price small — margin na {m}%",aRooms:"{n} room empty — give weekday price",aPush:"Push {name} — your best profit good",aGoods:"Add your goods for New Goods",margin:"margin",sold:"sold",left:"remain"},
+ig:{title:"Ahụike Azụmahịa (AI)",sub:"Ka azụmahịa gị dị taa — ire, uru, ngwa, ụgwọ na ego.",of:"n'ime 100",strong:"Azụmahịa siri ike",good:"Ọ na-aga nke ọma",watch:"Chọrọ nlebara anya",risk:"Ihe ize ndụ — mee ihe ugbu a",sales:"Ire",profit:"Uru",stock:"Ngwa",debt:"Ụgwọ",cash:"Ego",vsY:"tụnyere ụnyaahụ",vsW:"tụnyere nkezi izu gara aga",best:"Ngwa kacha mma na nke kacha nta",warn:"Ịdọ aka ná ntị",none:"Enweghị ịdọ aka ná ntị. Ihe niile dabara.",next:"Nzọụkwụ ọzọ",listen:"Gee ntị",up:"ọ rịrị elu",down:"ọ gbadara",same:"otu",noWeek:"Enwebeghị ndekọ izu gara aga.",notClosed:"Emechibeghị ego",matches:"Ego dabara na nke a tụrụ anya",short:"Ego dị mkpụmkpụ {x}",low:"{name} dị ala — {n} fọdụrụ",owed:"Ndị ahịa ji gị {x}",damage:"Mmebi taa: {x}",hotel:"Ọbịa {n} nwere ike edeghị ya",aReorder:"Zụọ {name} ọzọ tupu ọ gwụ",aCollect:"Nakọta ụgwọ {x} taa",aClose:"Mechie ego n'abalị a n'achọghị ịhụ",aPrice:"Bulie ọnụ ahịa {name} ntakịrị — uru {m}%",aRooms:"Ụlọ {n} tọgbọ chakoo — nye ọnụ ahịa ụbọchị ọrụ",aPush:"Kwado {name} — uru gị kacha mma",aGoods:"Tinye ngwa gị na Ngwa Ọhụrụ",margin:"uru",sold:"erere",left:"fọdụrụ"},
+edo:{title:"AI Business Health",sub:"Vbe ẹki ruẹ ye ẹrẹna — ẹki, erere, eki, osa kevbe igho.",of:"vbe 100",strong:"Ẹki nọ wegbe",good:"Ọ ye ẹse",watch:"Ọ gha ghee ẹre",risk:"Ọ khọ — ru emwi na",sales:"Ẹki",profit:"Erere",stock:"Eki",debt:"Osa",cash:"Igho",vsY:"vbene ọ ye nọkpẹn",vsW:"vbene ọ ye izu nọ gberra",best:"Eki nọ mose kevbe nọ kherhe",warn:"Ikporhu",none:"Ikporhu i rrọ. Emwi hia keghi gba.",next:"Emwi nọ gha ru",listen:"Họn",up:"ọ rhie",down:"ọ dee",same:"ọ gba",noWeek:"A i mwẹ ọta izu nọ gberra na.",notClosed:"A i ru igho na",matches:"Igho gba vbene a gha",short:"Igho kherhe {x}",low:"{name} kherhe — {n} ọkpa",owed:"Emwa osa ruẹ {x}",damage:"Emwi nọ rhia ẹrẹna: {x}",hotel:"Ọrhọ {n} nọ i mwẹ ọta",aReorder:"Dẹ {name} vbene ọ i na fo",aCollect:"Mu osa {x} ẹrẹna",aClose:"Ru igho asọn na vbene a i na ghee",aPrice:"Rhie igho {name} kherhe — erere {m}%",aRooms:"Uwa {n} i mwẹ ọmwa — rhie igho ẹdẹ iwinna",aPush:"Rhie {name} — erere ruẹ nọ mose",aGoods:"Rhie eki ruẹ vbe Eki Ọghe",margin:"erere",sold:"a dẹ",left:"ọkpa"},
+es:{title:"Salud del negocio (IA)",sub:"Cómo va tu negocio hoy — ventas, beneficio, stock, deudas y caja.",of:"de 100",strong:"Negocio fuerte",good:"Va bien",watch:"Necesita atención",risk:"En riesgo — actúa ahora",sales:"Ventas",profit:"Beneficio",stock:"Stock",debt:"Deudas",cash:"Caja",vsY:"vs ayer",vsW:"vs promedio semana pasada",best:"Mejores y peores productos",warn:"Avisos",none:"Sin avisos. Todo coincide.",next:"Próximas acciones",listen:"Escuchar",up:"subió",down:"bajó",same:"igual",noWeek:"Aún no hay semana pasada registrada.",notClosed:"Caja aún no cerrada",matches:"La caja coincide",short:"Faltan {x} en caja",low:"{name} está bajo — quedan {n}",owed:"Los clientes te deben {x}",damage:"Daños hoy: {x}",hotel:"{n} huésped(es) posible(s) sin registrar",aReorder:"Repone {name} antes de que se acabe",aCollect:"Cobra la deuda de {x} hoy",aClose:"Cierra la caja a ciegas esta noche",aPrice:"Sube un poco el precio de {name} — margen {m}%",aRooms:"{n} habitación(es) vacía(s) — precio entre semana",aPush:"Impulsa {name} — tu mejor beneficio",aGoods:"Añade tus productos en Productos nuevos",margin:"margen",sold:"vendidos",left:"quedan"},
+pt:{title:"Saúde do negócio (IA)",sub:"Como vai o seu negócio hoje — vendas, lucro, stock, dívidas e caixa.",of:"de 100",strong:"Negócio forte",good:"Vai bem",watch:"Precisa de atenção",risk:"Em risco — aja agora",sales:"Vendas",profit:"Lucro",stock:"Stock",debt:"Dívidas",cash:"Caixa",vsY:"vs ontem",vsW:"vs média da semana passada",best:"Melhores e piores produtos",warn:"Avisos",none:"Sem avisos. Tudo confere.",next:"Próximas ações",listen:"Ouvir",up:"subiu",down:"desceu",same:"igual",noWeek:"Ainda sem registo da semana passada.",notClosed:"Caixa ainda não fechada",matches:"A caixa confere",short:"Faltam {x} na caixa",low:"{name} está baixo — restam {n}",owed:"Os clientes devem-lhe {x}",damage:"Danos hoje: {x}",hotel:"{n} hóspede(s) possível(is) sem registo",aReorder:"Reponha {name} antes de acabar",aCollect:"Cobre a dívida de {x} hoje",aClose:"Feche a caixa às cegas esta noite",aPrice:"Suba um pouco o preço de {name} — margem {m}%",aRooms:"{n} quarto(s) vazio(s) — preço de semana",aPush:"Promova {name} — o seu melhor lucro",aGoods:"Adicione os produtos em Produtos novos",margin:"margem",sold:"vendidos",left:"restam"},
+sw:{title:"Afya ya Biashara (AI)",sub:"Biashara yako inavyoendelea leo — mauzo, faida, bidhaa, madeni na fedha.",of:"kati ya 100",strong:"Biashara imara",good:"Inaendelea vizuri",watch:"Inahitaji uangalizi",risk:"Hatari — chukua hatua sasa",sales:"Mauzo",profit:"Faida",stock:"Bidhaa",debt:"Madeni",cash:"Fedha",vsY:"ikilinganishwa na jana",vsW:"ikilinganishwa na wastani wa wiki iliyopita",best:"Bidhaa bora na dhaifu",warn:"Maonyo",none:"Hakuna onyo. Kila kitu kinalingana.",next:"Hatua zinazofuata",listen:"Sikiliza",up:"imepanda",down:"imeshuka",same:"sawa",noWeek:"Hakuna rekodi ya wiki iliyopita bado.",notClosed:"Fedha haijafungwa bado",matches:"Fedha inalingana",short:"Fedha imepungua {x}",low:"{name} imepungua — {n} zimebaki",owed:"Wateja wanakudai {x}",damage:"Uharibifu leo: {x}",hotel:"Mgeni {n} asiyeandikwa",aReorder:"Agiza {name} tena kabla haijaisha",aCollect:"Kusanya deni la {x} leo",aClose:"Funga fedha bila kuona usiku huu",aPrice:"Ongeza bei ya {name} kidogo — faida {m}%",aRooms:"Chumba {n} kiko wazi — bei ya siku za kazi",aPush:"Sukuma {name} — faida yako bora",aGoods:"Ongeza bidhaa zako katika Bidhaa Mpya",margin:"faida",sold:"zimeuzwa",left:"zimebaki"},
+ur:{title:"کاروبار کی صحت (AI)",sub:"آج آپ کا کاروبار کیسا ہے — فروخت، منافع، اسٹاک، قرض اور نقدی۔",of:"100 میں سے",strong:"مضبوط کاروبار",good:"اچھا چل رہا ہے",watch:"توجہ درکار ہے",risk:"خطرہ — ابھی اقدام کریں",sales:"فروخت",profit:"منافع",stock:"اسٹاک",debt:"قرض",cash:"نقدی",vsY:"کل کے مقابلے",vsW:"پچھلے ہفتے کی اوسط کے مقابلے",best:"بہترین اور کمزور سامان",warn:"انتباہ",none:"کوئی انتباہ نہیں۔ سب ملتا ہے۔",next:"اگلے اقدامات",listen:"سنیں",up:"بڑھا",down:"گھٹا",same:"برابر",noWeek:"پچھلے ہفتے کا ریکارڈ ابھی نہیں۔",notClosed:"نقدی ابھی بند نہیں ہوئی",matches:"نقدی متوقع رقم سے ملتی ہے",short:"نقدی {x} کم ہے",low:"{name} کم ہے — {n} باقی",owed:"گاہک آپ کے {x} مقروض ہیں",damage:"آج نقصان: {x}",hotel:"{n} ممکنہ غیر درج مہمان",aReorder:"{name} ختم ہونے سے پہلے دوبارہ منگوائیں",aCollect:"آج {x} قرض وصول کریں",aClose:"آج رات نقدی بند کر کے ملائیں",aPrice:"{name} کی قیمت تھوڑی بڑھائیں — منافع {m}%",aRooms:"{n} کمرے خالی ہیں — ہفتے کے دن کی قیمت دیں",aPush:"{name} کو آگے بڑھائیں — بہترین منافع",aGoods:"نیا سامان میں اپنا سامان شامل کریں",margin:"منافع",sold:"فروخت",left:"باقی"},
+hi:{title:"व्यवसाय स्वास्थ्य (AI)",sub:"आज आपका व्यवसाय कैसा है — बिक्री, लाभ, स्टॉक, उधार और नकदी।",of:"100 में से",strong:"मजबूत व्यवसाय",good:"अच्छा चल रहा है",watch:"ध्यान चाहिए",risk:"खतरा — अभी कदम उठाएँ",sales:"बिक्री",profit:"लाभ",stock:"स्टॉक",debt:"उधार",cash:"नकदी",vsY:"कल की तुलना में",vsW:"पिछले हफ्ते के औसत की तुलना में",best:"सबसे अच्छे और कमजोर सामान",warn:"चेतावनी",none:"कोई चेतावनी नहीं। सब मिलता है।",next:"अगले कदम",listen:"सुनें",up:"बढ़ा",down:"घटा",same:"बराबर",noWeek:"पिछले हफ्ते का रिकॉर्ड अभी नहीं।",notClosed:"नकदी अभी बंद नहीं हुई",matches:"नकदी अपेक्षित राशि से मिलती है",short:"नकदी {x} कम है",low:"{name} कम है — {n} बचे",owed:"ग्राहक आपके {x} ऋणी हैं",damage:"आज नुकसान: {x}",hotel:"{n} संभावित बिना रिकॉर्ड मेहमान",aReorder:"{name} खत्म होने से पहले फिर मँगाएँ",aCollect:"आज {x} उधार वसूलें",aClose:"आज रात नकदी बंद करके मिलाएँ",aPrice:"{name} की कीमत थोड़ी बढ़ाएँ — लाभ {m}%",aRooms:"{n} कमरे खाली हैं — सप्ताह के दिन की कीमत दें",aPush:"{name} को आगे बढ़ाएँ — सबसे अच्छा लाभ",aGoods:"नया सामान में अपना सामान जोड़ें",margin:"लाभ",sold:"बिके",left:"बचे"},
+zh:{title:"AI 业务健康",sub:"您今天的业务情况 — 销售、利润、库存、欠款和现金。",of:"满分 100",strong:"业务强劲",good:"经营良好",watch:"需要注意",risk:"有风险 — 立即行动",sales:"销售",profit:"利润",stock:"库存",debt:"欠款",cash:"现金",vsY:"与昨天相比",vsW:"与上周平均相比",best:"最好与最弱商品",warn:"警告",none:"没有警告。一切吻合。",next:"下一步行动",listen:"收听",up:"上升",down:"下降",same:"相同",noWeek:"尚无上周记录。",notClosed:"现金尚未结账",matches:"现金与预期相符",short:"现金少了 {x}",low:"{name} 库存低 — 剩 {n}",owed:"顾客欠您 {x}",damage:"今日损坏：{x}",hotel:"{n} 位可能未登记客人",aReorder:"在 {name} 售完前补货",aCollect:"今天收回欠款 {x}",aClose:"今晚盲盘现金并核对",aPrice:"略提高 {name} 价格 — 利润率仅 {m}%",aRooms:"{n} 间房空置 — 提供工作日价格",aPush:"主推 {name} — 利润最好的商品",aGoods:"在新商品中添加您的商品",margin:"利润率",sold:"已售",left:"剩余"}
+};
+function ht(){return HEALTH_T[current.code]||HEALTH_T.en}
+function htpl(s,vars){Object.keys(vars||{}).forEach(function(k){s=s.split("{"+k+"}").join(vars[k])});return s}
+function healthData(){
+  var sales=saleTotal(),profit=saleProfit(),y=APP_STATE.yesterday;
+  var hist=(APP_STATE.history||[]).slice(-7);
+  var weekAvg=hist.length?hist.reduce(function(a,d){return a+d.sales},0)/hist.length:0;
+  var salesScore=y&&y.sales>0?Math.min(25,Math.round(25*sales/y.sales)):(sales>0?18:4);
+  var margin=sales>0?profit/sales:0;
+  var profitScore=sales>0?Math.max(0,Math.min(25,Math.round(margin/0.3*25))):4;
+  var goods=APP_STATE.goods;
+  var healthy=goods.filter(function(g){return g.qty>2}).length;
+  var stockScore=goods.length?Math.round(20*healthy/goods.length):6;
+  var owed=debtOwed();
+  var debtScore=owed<=0?15:Math.max(2,Math.round(15*(1-Math.min(1,owed/Math.max(1,sales+owed)))));
+  var cashScore,cashNote;
+  if(APP_STATE.cash){
+    var diff=APP_STATE.cash.counted-APP_STATE.cash.expected;
+    cashScore=diff===0?15:Math.max(2,15-Math.round(Math.abs(diff)/Math.max(1,APP_STATE.cash.expected)*30));
+    cashNote=diff<0?htpl(ht().short,{x:fmt(-diff)}):ht().matches;
+  }else{cashScore=7;cashNote=ht().notClosed}
+  var score=Math.max(0,Math.min(100,salesScore+profitScore+stockScore+debtScore+cashScore));
+  /* best / weakest goods */
+  var byGood={};
+  APP_STATE.sales.forEach(function(s){if(!byGood[s.name])byGood[s.name]={name:s.name,count:0,profit:0};byGood[s.name].count++;byGood[s.name].profit+=s.price-s.cost});
+  var soldList=Object.keys(byGood).map(function(k){return byGood[k]}).sort(function(a,b){return b.profit-a.profit});
+  var best=soldList[0]||(goods.slice().sort(function(a,b){return marginPct(b)-marginPct(a)})[0]?{name:goods.slice().sort(function(a,b){return marginPct(b)-marginPct(a)})[0].name,count:0,profit:0}:null);
+  var weakest=goods.length?goods.slice().sort(function(a,b){return marginPct(a)-marginPct(b)})[0]:null;
+  var warnings=[];
+  goods.forEach(function(g){if(g.qty<=2)warnings.push(htpl(ht().low,{name:g.name,n:g.qty}))});
+  if(owed>0)warnings.push(htpl(ht().owed,{x:fmt(owed)}));
+  if(damageValue()>0)warnings.push(htpl(ht().damage,{x:fmt(damageValue())}));
+  if(APP_STATE.peopleEntered>APP_STATE.recordedGuests)warnings.push(htpl(ht().hotel,{n:APP_STATE.peopleEntered-APP_STATE.recordedGuests}));
+  if(APP_STATE.cash&&APP_STATE.cash.counted<APP_STATE.cash.expected)warnings.push(htpl(ht().short,{x:fmt(APP_STATE.cash.expected-APP_STATE.cash.counted)}));
+  var actions=[];
+  var lowGood=goods.filter(function(g){return g.qty<=5}).sort(function(a,b){return a.qty-b.qty})[0];
+  if(lowGood)actions.push(htpl(ht().aReorder,{name:lowGood.name}));
+  if(owed>0)actions.push(htpl(ht().aCollect,{x:fmt(owed)}));
+  if(weakest&&marginPct(weakest)<18)actions.push(htpl(ht().aPrice,{name:weakest.name,m:marginPct(weakest)}));
+  var emptyRooms=APP_STATE.rooms.filter(function(r){return !r.guest}).length;
+  if(APP_STATE.rooms.length&&emptyRooms>0)actions.push(htpl(ht().aRooms,{n:emptyRooms}));
+  if(best)actions.push(htpl(ht().aPush,{name:best.name}));
+  if(!APP_STATE.cash)actions.push(ht().aClose);
+  if(!goods.length)actions.push(ht().aGoods);
+  return{score:score,sales:sales,profit:profit,owed:owed,weekAvg:weekAvg,cashNote:cashNote,best:best,weakest:weakest,
+    warnings:warnings.slice(0,5),actions:actions.slice(0,4),
+    parts:[[ht().sales,salesScore,25,fmt(sales)],[ht().profit,profitScore,25,fmt(profit)],
+      [ht().stock,stockScore,20,fmt(stockValue())],[ht().debt,debtScore,15,fmt(owed)],[ht().cash,cashScore,15,cashNote]]};
+}
+function pctChange(now,before){
+  if(!before)return null;
+  return Math.round((now-before)/before*100);
+}
+function compareText(now,before,label){
+  var p=pctChange(now,before);
+  if(p===null)return label+": —";
+  var word=p>0?ht().up+" "+p+"%":p<0?ht().down+" "+Math.abs(p)+"%":ht().same;
+  return label+": "+word+" ("+fmt(before)+" → "+fmt(now)+")";
+}
+function healthVerdict(score){return score>=80?ht().strong:score>=60?ht().good:score>=40?ht().watch:ht().risk}
+function healthText(){
+  var h=healthData(),y=APP_STATE.yesterday;
+  var lines=[ht().title+": "+h.score+"/100 — "+healthVerdict(h.score),
+    ht().sales+" "+fmt(h.sales)+" · "+ht().profit+" "+fmt(h.profit)+" · "+ht().stock+" "+fmt(stockValue())+" · "+ht().debt+" "+fmt(h.owed)+" · "+h.cashNote];
+  if(y)lines.push(compareText(h.sales,y.sales,ht().vsY));
+  lines.push(h.weekAvg?compareText(h.sales,h.weekAvg,ht().vsW):ht().noWeek);
+  if(h.best)lines.push("★ "+h.best.name+" — "+h.best.count+" "+ht().sold+", "+ht().profit+" "+fmt(h.best.profit));
+  if(h.warnings.length)lines.push(ht().warn+": "+h.warnings.join(" "));
+  if(h.actions.length)lines.push(ht().next+": "+h.actions.map(function(a,i){return (i+1)+") "+a}).join(" "));
+  return lines.join("\n");
+}
+function renderHealth(){
+  if(!APP_STATE||!$("#healthScore"))return;
+  var h=healthData(),y=APP_STATE.yesterday;
+  $("#healthTitle").textContent=ht().title;
+  $("#healthSub").textContent=ht().sub;
+  $("#healthScore").textContent=h.score;
+  $("#healthScoreOf").textContent=ht().of;
+  $("#healthVerdict").textContent=healthVerdict(h.score);
+  $("#healthListen").textContent=ht().listen;
+  var cmp=[];
+  if(y)cmp.push(compareText(h.sales,y.sales,ht().vsY));
+  cmp.push(h.weekAvg?compareText(h.sales,h.weekAvg,ht().vsW):ht().noWeek);
+  $("#healthCompare").textContent=cmp.join(" · ");
+  $("#healthBars").innerHTML=h.parts.map(function(p){
+    var pct=Math.round(p[1]/p[2]*100);
+    var cls=pct<45?"low":pct<70?"mid":"";
+    return '<div class="bar-row"><span>'+esc(p[0])+'</span><span class="bar"><i class="'+cls+'" style="width:'+pct+'%"></i></span><span class="val">'+esc(p[3])+'</span></div>';
+  }).join("");
+  $("#healthBestH").textContent=ht().best;
+  var bestHtml="";
+  if(h.best)bestHtml+='<li><svg class="ic"><use href="#i-profit"/></svg><span><b>'+esc(h.best.name)+'</b> — '+h.best.count+' '+esc(ht().sold)+', '+esc(ht().profit)+' '+fmt(h.best.profit)+'</span></li>';
+  if(h.weakest)bestHtml+='<li><svg class="ic"><use href="#i-alert"/></svg><span><b>'+esc(h.weakest.name)+'</b> — '+esc(ht().margin)+' '+marginPct(h.weakest)+'%, '+h.weakest.qty+' '+esc(ht().left)+'</span></li>';
+  $("#healthBest").innerHTML=bestHtml||'<li>'+esc(ht().aGoods)+'</li>';
+  $("#healthWarnH").textContent=ht().warn;
+  $("#healthWarnings").innerHTML=h.warnings.length?h.warnings.map(function(w){return '<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(w)+'</span></li>'}).join("")
+    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>'+esc(ht().none)+'</span></li>';
+  $("#healthNextH").textContent=ht().next;
+  $("#healthNext").innerHTML=h.actions.map(function(a,i){return '<li><b>'+(i+1)+'.</b><span>'+esc(a)+'</span></li>'}).join("");
+  var ts=$("#todayHealthScore"),tt=$("#todayHealthText");
+  if(ts)ts.textContent=h.score;
+  if(tt)tt.textContent=healthVerdict(h.score)+" · "+ht().sales+" "+fmt(h.sales)+" · "+ht().profit+" "+fmt(h.profit)+(h.warnings.length?" · "+h.warnings[0]:"");
+  var th=$("#todayHealthTitle");if(th)th.textContent=ht().title;
+}
+
+/* ---------- AI assistant answers (uses your entered business) ---------- */
+function exposedGoods(){
+  return APP_STATE.goods.slice().sort(function(a,b){return exposure(b).score-exposure(a).score}).slice(0,3);
+}
+function aiAnswer(raw){
+  var q=" "+raw.toLowerCase()+" ";
+  var goods=APP_STATE.goods;
+  if(/business doing|health|how.*doing|how is my|score/.test(q))return healthText();
+  if(/season|festive|christmas|ramadan|school|rain|harvest|holiday/.test(q)){
+    var now=new Date();
+    return "**Seasonal demand — "+now.toLocaleDateString(undefined,{month:"long"})+"**\n"+SEASONAL[now.getMonth()]
+      +"\n\n**Prepare next:** "+SEASONAL[(now.getMonth()+1)%12]
+      +"\n\nAdvice, not a guarantee — check your local season and calendar, then stock fast goods before the rush, not during it.";
+  }
+  if(/supplier|compare|wholesale|cheapest/.test(q)){
+    return "**Compare supplier prices like an owner:**\n1) Same good, same size — compare price per kg/litre, not pack price.\n2) Landed price = goods + transport + loading. A far cheap supplier can cost more.\n3) Ask bulk discount, credit days, expiry dates and return of damaged goods.\n4) Buy together with other owners in Owners Circle for bulk price.\n5) Use the Compare Supplier Prices tool above — enter three prices and I calculate your saving.";
+  }
+  if(/likely increase|price increase|prices rise|go up|market trend|trend|watch/.test(q)){
+    var top=exposedGoods();
+    var lines=["**Price-increase watch** (advice, not a guarantee — check supplier prices before you buy)."];
+    if(top.length){
+      lines.push("From your own stock, most exposed if prices rise:");
+      top.forEach(function(g){var e=exposure(g);lines.push("• **"+g.name+"** — "+e.level.toLowerCase()+": "+e.reasons+". Cost "+fmt(g.cost)+", sell "+fmt(g.price)+".")});
+    }
+    lines.push("Goods that usually rise first when fuel or exchange rate moves: imported food, cooking oil, rice & grains, cement, and anything carried far by road.");
+    lines.push("**Plan:** compare three suppliers weekly, stock fast goods before festive season, and raise selling prices small-small early instead of one big jump.");
+    return lines.join("\n");
+  }
+  if(/best plan|business plan|plan for my|grow|improve/.test(q)){
+    var h=healthData();
+    var lines=["**Best plan for your business now** (health "+h.score+"/100 — "+healthVerdict(h.score)+"):"];
+    h.actions.forEach(function(a,i){lines.push((i+1)+") "+a)});
+    lines.push("Keep the Owner Truth daily: what entered, what sold, what money should come, what does not match. Close cash blind every night, collect debt weekly, and meet other owners monthly to compare supplier prices.");
+    return lines.join("\n");
+  }
+  if(/stock|buy|reorder|order/.test(q)){
+    var low=goods.slice().sort(function(a,b){return a.qty-b.qty}).slice(0,4);
+    if(!low.length)return "Add your goods in **New Goods** first — then I will tell you exactly what to reorder.";
+    return "**Stock plan:**\n"+low.map(function(g){return "• **"+g.name+"** — "+g.qty+" left, margin "+marginPct(g)+"%"+(g.qty<=5?", reorder now":"")}).join("\n")
+      +"\nBuy fast, high-margin goods first. Before festive season, add extra rice, oil and drinks if storage is dry and safe.";
+  }
+  if(/profit|margin|earn more/.test(q)){
+    if(!goods.length)return "Add goods with cost and selling price in **New Goods**, and I will show your profit margin on each one.";
+    var sorted=goods.slice().sort(function(a,b){return marginPct(a)-marginPct(b)});
+    var thin=sorted[0],bestG=sorted[sorted.length-1];
+    var targetPrice=thin.cost>0?thin.cost/0.8:thin.price;
+    return "**Profit check:** today profit "+fmt(saleProfit())+" on sales "+fmt(saleTotal())+"."
+      +"\n• Thinnest margin: **"+thin.name+"** at "+marginPct(thin)+"% (cost "+fmt(thin.cost)+", sell "+fmt(thin.price)+"). A price near "+fmt(targetPrice)+" gives about 20% margin."
+      +"\n• Best margin: **"+bestG.name+"** at "+marginPct(bestG)+"% — display it where customers see it first."
+      +"\nAlso collect debt ("+fmt(debtOwed())+" owed) and cut damage ("+fmt(damageValue())+" today).";
+  }
+  if(/hotel|room|guest/.test(q)){
+    var empty=APP_STATE.rooms.filter(function(r){return !r.guest}).length;
+    return "**Hotel plan:** "+occupied()+"/"+APP_STATE.rooms.length+" rooms occupied, "+fmt(hotelMoney())+" received today, "+empty+" room(s) empty."
+      +"\n1) Record every check-in, key and payment — the entrance sensor guards against unrecorded guests."
+      +(APP_STATE.peopleEntered>APP_STATE.recordedGuests?"\n2) Warning: "+(APP_STATE.peopleEntered-APP_STATE.recordedGuests)+" more people entered than recorded guests. Check now.":"\n2) Guests and entries match — good.")
+      +"\n3) Weekends and holidays fill first: stock linen and toiletries early, and price empty weekday rooms to attract guests.";
+  }
+  if(/debt|owe/.test(q)){
+    return "**Debt:** customers owe you "+fmt(debtOwed())+".\nRemind politely today, agree a pay day, and record every payment in Debts. For new debt, always take the customer name before goods leave.";
+  }
+  if(/meet|meeting/.test(q)){
+    return "Organise it in the **Meetings** tab: title, date, time, place or online link, and who to invite. It is announced in Owners Circle, and you can download a calendar file or copy the invite to share with friends.";
+  }
+  /* a named good in stock, or a known price category */
+  var named=goods.filter(function(g){return q.indexOf(g.name.toLowerCase().split(" ")[0])>-1})[0];
+  var kb=kbFor(q);
+  if(named||kb){
+    var lines=[];
+    if(named){
+      lines.push("**"+named.name+"**: cost "+fmt(named.cost)+", sell "+fmt(named.price)+", margin "+marginPct(named)+"%, "+named.qty+" left.");
+      lines.push("If cost rises 10%, sell near "+fmt(named.price+named.cost*0.10)+" to keep the same profit. If cost rises 20%, sell near "+fmt(named.price+named.cost*0.20)+".");
+    }
+    if(kb){
+      lines.push("**"+kb.name+" price watch:** prices usually move with "+kb.drivers+".");
+      lines.push("Signs to watch: "+kb.signs+".");
+      lines.push("Owner move: "+kb.action+".");
+    }
+    lines.push("Advice, not a guarantee — confirm with three suppliers before you buy big.");
+    return lines.join("\n");
+  }
+  return "I can help with **price increases, market trends, seasonal demand, supplier comparison, stock, profit, hotel, debt and your best business plan** — using the goods and sales you entered.\nTry: “Which goods might likely increase?”, “Rice price watch”, “What should I stock?” or “How is my business doing?”";
+}
+function renderAi(){
+  var log=$("#aiLog");if(!log)return;
+  if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:"Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee."}];
+  log.innerHTML=COMM.ai.map(msgHtml).join("");
+  log.scrollTop=log.scrollHeight;
+}
+function askAi(text){
+  if(!text.trim())return;
+  if(!COMM.ai)renderAi();
+  COMM.ai.push({from:"me",text:text});
+  renderAi();
+  setTimeout(function(){COMM.ai.push({from:"AI Assistant",text:aiAnswer(text)});renderAi()},450);
+}
+function showCommView(view){
+  COMM.view=view;
+  ["chats","find","meetings","ai"].forEach(function(v){var el=$("#comm-"+v);if(el)el.hidden=v!==view});
+  $$("[data-comm-view]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-comm-view")===view)});
+  if(view==="ai"){renderHealth();renderTrends();renderPriceWatch();renderAi()}
+}
+function renderCommunity(){
+  if(!COMM||!$("#convList"))return;
+  if(COMM.country!==selectedCountry.code)buildOwners();
+  $("#commPlace").textContent=flagEmoji(selectedCountry.code)+" Owners in "+countryName(selectedCountry.code)+" · "+currencyCode+" — chat, friends, meetings and AI price help in one place.";
+  renderConvList();renderThread();renderOwners();renderMeetings();
+  renderHealth();renderTrends();renderPriceWatch();renderAi();
+}
+/* community bindings */
+$$("[data-comm-view]").forEach(function(b){b.addEventListener("click",function(){showCommView(b.getAttribute("data-comm-view"))})});
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-conv],[data-add-friend],[data-msg-friend],[data-join-meeting],[data-ics-meeting],[data-copy-meeting],[data-ai-q],[data-health-link]"):null;
+  if(!el)return;
+  if(el.hasAttribute("data-health-link")){showAppTab("owners");showCommView("ai");return}
+  if(el.hasAttribute("data-ai-q")){askAi(el.getAttribute("data-ai-q"));return}
+  if(el.hasAttribute("data-conv")){
+    var id=el.getAttribute("data-conv");
+    if(id==="ai"){showCommView("ai");return}
+    openThread(id);
+    var card=$("#threadCard");if(card&&window.innerWidth<900)card.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  if(el.hasAttribute("data-add-friend")){
+    var fid=el.getAttribute("data-add-friend");
+    COMM.friends[fid]=!COMM.friends[fid];
+    renderOwners();renderConvList();return;
+  }
+  if(el.hasAttribute("data-msg-friend")){showCommView("chats");openThread(el.getAttribute("data-msg-friend"));return}
+  var mid=el.getAttribute("data-join-meeting")||el.getAttribute("data-ics-meeting")||el.getAttribute("data-copy-meeting");
+  if(mid){
+    if(!COMM.meetings)seedMeetings();
+    var m=COMM.meetings.filter(function(x){return x.id===mid})[0];if(!m)return;
+    if(el.hasAttribute("data-join-meeting")){
+      COMM.joined[mid]=!COMM.joined[mid];m.going+=COMM.joined[mid]?1:-1;renderMeetings();
+    }else if(el.hasAttribute("data-ics-meeting")){downloadIcs(m)}
+    else copyText(meetingInviteText(m),function(ok){$("#meetingStatus").textContent=ok?"Invite copied — paste it to your friends.":"Copy failed — select the meeting text manually."});
+  }
+});
+$("#chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("#chatInput"),text=input.value.trim();if(!text)return;
+  if(!COMM.threads[COMM.thread])COMM.threads[COMM.thread]=[];
+  COMM.threads[COMM.thread].push({from:"me",text:text});
+  input.value="";renderConvList();renderThread();
+  if(COMM.thread!=="self")ownerReply(COMM.thread,text);
+});
+$("#ownerSearch").addEventListener("input",renderOwners);
+$("#meetingForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!COMM.meetings)seedMeetings();
+  var m={id:"m"+Date.now(),title:$("#mTitle").value.trim(),date:$("#mDate").value,time:$("#mTime").value||"17:00",
+    place:$("#mPlace").value.trim()||"Online voice call",invite:$("#mInvite").value,notes:$("#mNotes").value.trim(),going:1};
+  if(!m.title||!m.date)return;
+  COMM.meetings.unshift(m);COMM.joined[m.id]=true;
+  if(!COMM.threads.circle)COMM.threads.circle=[];
+  COMM.threads.circle.push({from:"me",text:"Meeting organised: "+m.title+" — "+meetingWhen(m)+" at "+m.place+". Invited: "+m.invite+(m.notes?". Discuss: "+m.notes:"")});
+  e.target.reset();$("#mTime").value="17:00";
+  $("#meetingStatus").textContent="Meeting created and announced in Owners Circle. Download the calendar file or copy the invite below.";
+  renderMeetings();renderConvList();
+});
+$("#aiForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("#aiInput");askAi(input.value);input.value="";
+});
+$("#supplierForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var good=$("#supGood").value.trim();
+  var prices=[["Supplier A",parseFloat($("#supA").value)],["Supplier B",parseFloat($("#supB").value)],["Supplier C",parseFloat($("#supC").value)]]
+    .filter(function(p){return p[1]>0});
+  var qty=Math.max(1,parseInt($("#supQty").value,10)||1);
+  var box=$("#supplierResult");
+  if(!good||prices.length<2){box.className="result show bad";box.textContent="Enter the good and at least two supplier prices.";return}
+  prices.sort(function(a,b){return a[1]-b[1]});
+  var best=prices[0],worst=prices[prices.length-1];
+  var saveEach=worst[1]-best[1],saveTotal=saveEach*qty;
+  box.className="result show good";
+  box.innerHTML="<span><b>"+esc(best[0])+"</b> is cheapest for "+esc(good)+" at "+fmt(best[1])+". Buying "+qty+" saves "+fmt(saveTotal)
+    +" against "+esc(worst[0])+" ("+fmt(worst[1])+"). Before you pay, add transport and loading, check expiry dates, quality and credit days — landed price is the true price. Advice, not a guarantee.</span>";
+});
+$("#healthVoice").addEventListener("click",function(){
+  if(!("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(healthText().replace(/\n/g,". "));
+  u.lang=current.speech;u.rate=.95;window.speechSynthesis.speak(u);
+});
+
+
+/* ---------- reports / days: yesterday, 7 days, 30 days, choose, compare ---------- */
+var REPORT={view:"yesterday",date:"",cmpA:"",cmpB:""};
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function prettyDate(iso){
+  var d=new Date(iso+"T12:00:00");
+  return isNaN(d)?iso:d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function makeDemoHistory(){
+  var out=[],tops=["Indomie carton","Rice 5kg","Groundnut oil 1L","Sugar 1kg","Soft drink crate","Milk tin"];
+  for(var i=30;i>=1;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var dow=d.getDay();
+    var wave=1+((i*37)%23-11)/60+(dow===5||dow===6?0.22:dow===0?-0.12:0);
+    var sales=Math.round(128000*wave/100)*100;
+    var profit=Math.round(sales*0.205/100)*100;
+    var transfer=Math.round(sales*0.2/100)*100;
+    var debt=Math.round(sales*0.11/100)*100;
+    var cashExpected=sales-transfer-debt;
+    var short=(i%9===4)?3500:0;
+    out.push({date:isoDate(d),sales:sales,salesCount:Math.round(sales/4600),profit:profit,
+      cashExpected:cashExpected,cashCounted:cashExpected-short,transfer:transfer,debt:debt,
+      debtOwed:18000+((i*53)%17)*1400,damage:(i%6===2)?1500:0,
+      stock:385000+((i*29)%19)*6500,
+      hotelRooms:(3+(i%4))+" / 6",hotelMoney:(3+(i%4))*30000,
+      recorded:5+(i%4),entered:5+(i%4)+((i%11===5)?1:0),top:tops[i%tops.length]});
+  }
+  return out;
+}
+function todayEntry(){
+  return{date:isoDate(new Date()),label:"Today (live)",sales:saleTotal(),salesCount:APP_STATE.sales.length,
+    profit:saleProfit(),cashExpected:cashExpected(),cashCounted:APP_STATE.cash?APP_STATE.cash.counted:cashExpected(),
+    transfer:APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0),
+    debt:APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0),
+    debtOwed:debtOwed(),damage:damageValue(),stock:stockValue(),
+    hotelRooms:occupied()+" / "+APP_STATE.rooms.length,hotelMoney:hotelMoney(),
+    recorded:APP_STATE.recordedGuests,entered:APP_STATE.peopleEntered,
+    top:APP_STATE.sales.length?APP_STATE.sales[0].name:"—"};
+}
+function allDays(){
+  var hist=(APP_STATE.history||[]).slice();
+  hist.sort(function(a,b){return a.date<b.date?-1:1});
+  return hist.concat([todayEntry()]);
+}
+function dayLabel(e){return e.label?e.label+" · "+prettyDate(e.date):prettyDate(e.date)}
+function periodEntries(){
+  var days=allDays(),hist=days.slice(0,-1);
+  if(REPORT.view==="week")return hist.slice(-7);
+  if(REPORT.view==="month")return hist.slice(-30);
+  if(REPORT.view==="choose"){
+    var found=days.filter(function(e){return e.date===REPORT.date});
+    return found.length?[found[found.length-1]]:[];
+  }
+  if(REPORT.view==="compare"){
+    var a=days.filter(function(e){return e.date===REPORT.cmpA})[0];
+    var b=days.filter(function(e){return e.date===REPORT.cmpB})[0];
+    return[a,b].filter(Boolean);
+  }
+  return hist.length?[hist[hist.length-1]]:[];
+}
+function sumOf(list,key){return list.reduce(function(a,e){return a+(e[key]||0)},0)}
+function summaryCard(icon,label,value,sub){
+  return '<div class="truth-card"><div class="q-ic c3"><svg class="ic"><use href="'+icon+'"/></svg></div><small>'+esc(label)+'</small><b>'+esc(value)+'</b><p>'+esc(sub||"")+'</p></div>';
+}
+function renderReports(){
+  if(!REPORT||!APP_STATE||!$("#reportDayLines"))return;
+  var days=allDays(),hist=days.slice(0,-1);
+  if(!REPORT.cmpA&&hist.length)REPORT.cmpA=hist[hist.length-1].date;
+  if(!REPORT.cmpB)REPORT.cmpB=isoDate(new Date());
+  if(!REPORT.date&&hist.length)REPORT.date=hist[hist.length-1].date;
+  $$("[data-report-view]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-report-view")===REPORT.view)});
+  $("#chooseRow").hidden=REPORT.view!=="choose";
+  $("#compareRow").hidden=REPORT.view!=="compare";
+  var dateInput=$("#reportDate");
+  if(dateInput&&document.activeElement!==dateInput)dateInput.value=REPORT.date;
+  ["cmpA","cmpB"].forEach(function(id){
+    var sel=$("#"+id);if(!sel)return;
+    var val=REPORT[id];
+    sel.innerHTML=days.map(function(e){return '<option value="'+e.date+'">'+esc(dayLabel(e))+'</option>'}).join("");
+    sel.value=val;
+  });
+  var list=periodEntries();
+  var titles={yesterday:"Yesterday",week:"Last 7 days",month:"Last 30 days",choose:"Chosen day",compare:"Compare two days"};
+  $("#reportTitle").textContent=titles[REPORT.view]+(list.length===1?" — "+dayLabel(list[0]):"");
+  if(!list.length){
+    $("#reportSub").textContent=REPORT.view==="choose"
+      ?"No record for "+prettyDate(REPORT.date)+". Days appear here after you close each day with Start a new day."
+      :"No closed days yet. Sell today, then Start a new day — today becomes yesterday here, and 7 / 30 day reports build up.";
+    $("#reportSummary").innerHTML="";$("#reportDayLines").innerHTML="";$("#reportChart").innerHTML="";
+    $("#reportChartWrap").hidden=true;$("#yesterdayCompare").innerHTML="";$("#yesterdayAlerts").innerHTML="";
+    return;
+  }
+  var sales=sumOf(list,"sales"),profit=sumOf(list,"profit"),hotel=sumOf(list,"hotelMoney");
+  var latest=list[list.length-1];
+  var bestDay=list.slice().sort(function(a,b){return b.sales-a.sales})[0];
+  $("#reportSub").textContent=list.length===1
+    ?"Sales, profit, stock, debt, cash and hotel for this day."
+    :list.length+" closed days · average sales "+fmt(Math.round(sales/list.length))+" a day · best day "+prettyDate(bestDay.date)+" ("+fmt(bestDay.sales)+").";
+  $("#reportSummary").innerHTML=
+    summaryCard("#i-cash","Sales",fmt(sales),sumOf(list,"salesCount")+" sales")
+    +summaryCard("#i-profit","Profit",fmt(profit),sales?Math.round(profit/sales*100)+"% of sales":"")
+    +summaryCard("#i-box","Stock value",fmt(latest.stock||0),"at cost, latest day")
+    +summaryCard("#i-debt","Debt owed",fmt(latest.debtOwed||0),"debt given "+fmt(sumOf(list,"debt")));
+  /* chart for periods */
+  var showChart=list.length>1&&REPORT.view!=="compare";
+  $("#reportChartWrap").hidden=!showChart;
+  if(showChart){
+    var max=Math.max.apply(null,list.map(function(e){return e.sales}).concat([1]));
+    $("#reportChart").innerHTML=list.map(function(e){
+      var h=Math.max(3,Math.round(e.sales/max*100));
+      return '<div class="day-bar'+(e===bestDay?" best":"")+'" title="'+esc(prettyDate(e.date))+" · "+fmt(e.sales)+'"><i style="height:'+h+'%"></i><small>'+esc(e.date.slice(8))+'</small></div>';
+    }).join("");
+  }
+  var lines;
+  if(REPORT.view==="compare"&&list.length===2){
+    var a=list[0],b=list[1];
+    function cmp(label,key,money){
+      var diff=(b[key]||0)-(a[key]||0);
+      var pct=a[key]?Math.round(diff/a[key]*100):0;
+      var f=money?fmt:function(n){return String(n)};
+      return[label,f(a[key]||0)+" → "+f(b[key]||0)+" ("+(diff>=0?"+":"−")+f(Math.abs(diff))+(a[key]?", "+(pct>=0?"+":"")+pct+"%":"")+")"];
+    }
+    lines=[["First day",dayLabel(a)],["Second day",dayLabel(b)],
+      cmp("Sales","sales",true),cmp("Profit","profit",true),cmp("Stock value","stock",true),
+      cmp("Debt owed","debtOwed",true),cmp("Debt given","debt",true),cmp("Damage","damage",true),
+      cmp("Hotel money","hotelMoney",true),["Hotel rooms",a.hotelRooms+" → "+b.hotelRooms]];
+  }else if(list.length===1){
+    var y=list[0];
+    lines=[["Sold",fmt(y.sales)+" ("+y.salesCount+" sales)"],["Best seller",y.top||"—"],["Owner profit",fmt(y.profit)],
+      ["Cash closing",fmt(y.cashCounted)+" counted / "+fmt(y.cashExpected)+" expected"+(y.cashCounted===y.cashExpected?" — perfect match":" — difference "+fmt(Math.abs(y.cashCounted-y.cashExpected)))],
+      ["Transfer sales",fmt(y.transfer)],["Debt given",fmt(y.debt)],["Debt owed (end of day)",fmt(y.debtOwed||0)],
+      ["Stock value at cost",fmt(y.stock||0)],["Damage at cost",fmt(y.damage)],
+      ["Hotel",y.hotelRooms+" rooms · "+fmt(y.hotelMoney)],["Guests",y.recorded+" recorded · "+y.entered+" people entered"]];
+  }else{
+    lines=[["Total sales",fmt(sales)],["Average sales a day",fmt(Math.round(sales/list.length))],
+      ["Total profit",fmt(profit)],["Average profit a day",fmt(Math.round(profit/list.length))],
+      ["Best day",prettyDate(bestDay.date)+" · "+fmt(bestDay.sales)],
+      ["Cash expected (total)",fmt(sumOf(list,"cashExpected"))],["Cash counted (total)",fmt(sumOf(list,"cashCounted"))],
+      ["Transfer sales (total)",fmt(sumOf(list,"transfer"))],["Debt given (total)",fmt(sumOf(list,"debt"))],
+      ["Debt owed now (latest)",fmt(latest.debtOwed||0)],["Stock value (latest)",fmt(latest.stock||0)],
+      ["Damage (total)",fmt(sumOf(list,"damage"))],["Hotel money (total)",fmt(hotel)]];
+  }
+  $("#reportDayLines").innerHTML=lines.map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  /* compared with today */
+  var t=todayEntry(),base=REPORT.view==="compare"?list[0]:latest;
+  $("#yesterdayCompare").innerHTML=[["Sales",fmt(base.sales)+" → "+fmt(t.sales)],
+    ["Profit",fmt(base.profit)+" → "+fmt(t.profit)],["Hotel money",fmt(base.hotelMoney)+" → "+fmt(t.hotelMoney)],
+    ["Debt owed",fmt(base.debtOwed||0)+" → "+fmt(t.debtOwed)]]
+    .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  var alerts=[];
+  var shortDays=list.filter(function(e){return e.cashCounted<e.cashExpected});
+  if(shortDays.length)alerts.push(shortDays.length+" day(s) cash was short — total "+fmt(shortDays.reduce(function(s,e){return s+(e.cashExpected-e.cashCounted)},0))+".");
+  var guestDays=list.filter(function(e){return e.entered>e.recorded});
+  if(guestDays.length)alerts.push(guestDays.length+" day(s) more people entered than recorded guests.");
+  if(sumOf(list,"debt")>0)alerts.push("Debt given in this period: "+fmt(sumOf(list,"debt"))+".");
+  if(sumOf(list,"damage")>0)alerts.push("Damage in this period: "+fmt(sumOf(list,"damage"))+" at cost.");
+  $("#yesterdayAlerts").innerHTML=alerts.length?alerts.map(function(a){return '<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(a)+'</span></li>'}).join("")
+    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>Everything matched in this period: cash, guests and records agreed.</span></li>';
+}
+function reportText(){
+  var list=periodEntries();
+  if(!list.length)return "No report yet. Close a day first.";
+  var titles={yesterday:"Yesterday report",week:"Last 7 days report",month:"Last 30 days report",choose:"Day report",compare:"Compare days report"};
+  var sales=sumOf(list,"sales"),profit=sumOf(list,"profit"),latest=list[list.length-1];
+  return titles[REPORT.view]+". "+list.length+" day(s). Sold "+fmt(sales)+". Profit "+fmt(profit)
+    +". Stock value "+fmt(latest.stock||0)+". Debt owed "+fmt(latest.debtOwed||0)
+    +". Damage "+fmt(sumOf(list,"damage"))+". Hotel money "+fmt(sumOf(list,"hotelMoney"))+".";
+}
+$$("[data-report-view]").forEach(function(b){b.addEventListener("click",function(){REPORT.view=b.getAttribute("data-report-view");renderReports()})});
+$("#reportDateBtn").addEventListener("click",function(){REPORT.date=$("#reportDate").value;renderReports()});
+$("#reportDate").addEventListener("change",function(){REPORT.date=this.value;renderReports()});
+$("#cmpA").addEventListener("change",function(){REPORT.cmpA=this.value;renderReports()});
+$("#cmpB").addEventListener("change",function(){REPORT.cmpB=this.value;renderReports()});
+
+seedDemo();renderApp();renderCommunity();
 
 /* init country/language/currency place */
 (function initPlace(){
