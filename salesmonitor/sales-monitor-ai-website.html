@@ -488,6 +488,35 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
   .gate-sec{margin:8px 0 6px}
   .choice-btn.photo-card img{height:52px}
 }
+.comm-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.comm-seg button{min-width:0;flex-direction:column;gap:4px;min-height:68px;padding:8px 4px;font-size:14.5px;line-height:1.2}
+.comm-seg button .ic{width:26px;height:26px}
+.app-panel,.app-card,.comm-view,section[id]{scroll-margin-top:186px}
+.stock-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.stock-tools{grid-template-columns:1fr}}
+.photo-preview{max-width:220px;border-radius:16px;margin-top:10px;border:2px solid var(--line)}
+.damage-thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}
+.check-list{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.check-list li{display:flex;gap:10px;align-items:center;background:var(--surface2);border-radius:13px;padding:10px 13px;font-weight:800}
+.check-list li b{margin-inline-start:auto}
+input[type=file]{width:100%;min-height:56px;border:2px dashed var(--line);border-radius:15px;padding:12px 15px;font:inherit;background:var(--surface);color:var(--ink)}
+@media(max-width:760px){
+  .app-tabs{top:66px;padding:6px}
+  .app-tabs button{min-height:56px;font-size:10.5px;padding:5px 1px;letter-spacing:-.2px}
+  .app-tabs button .ic{width:22px;height:22px}
+  .app-panel,.app-card,.comm-view,section[id]{scroll-margin-top:216px}
+  .comm-seg button{font-size:13px;min-height:62px}
+}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+.app-grid>*,.split>*,.hero-grid>*,.truth-grid>*,.q-grid>*,.steps>*,.settings-grid>*,.stock-tools>*,.owner-grid>*,.social-grid>*,.watch-grid>*{min-width:0}
+.app-card{min-width:0}
+.conv{min-width:0;max-width:100%}
+.biz-name{background:rgba(255,255,255,.94);color:#0c2420;border-radius:14px;padding:10px 14px}
+@media(max-width:760px){
+  .app-tabs button{font-size:10px}
+  .app-tabs button span{overflow-wrap:normal;word-break:normal}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -602,6 +631,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       </div>
       <div class="gate-actions">
         <button class="gate-back" id="currencyBack" type="button">← <span data-i18n="changeLanguage">Change language</span></button>
+        <button class="gate-back" id="gateReturn3" type="button" hidden data-i18n="backToApp">Back to app</button>
         <button class="gate-enter" id="enterApp" type="button">Enter app</button>
       </div>
     </div>
@@ -661,7 +691,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
   <div class="health-strip">
     <div class="score-ring"><div><b id="todayHealthScore">—</b><small>/ 100</small></div></div>
     <div class="grow"><h3 id="todayHealthTitle">AI Business Health</h3><p id="todayHealthText"></p></div>
-    <button class="btn btn-gold" type="button" data-health-link="1"><svg class="ic"><use href="#i-spark"/></svg>See health &amp; next actions</button>
+    <button class="btn btn-gold" type="button" data-health-link="1"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="healthLink">See health &amp; next actions</span></button>
   </div>
 
   <div class="app-card">
@@ -671,7 +701,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <button class="quick-btn" type="button" data-goto="sell"><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="tabSell">Sell</span><small data-i18n="quickSell">Tap goods to sell them</small></button>
       <button class="quick-btn" type="button" data-goto="enter"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="tabEnter">Enter New Goods</span><small data-i18n="quickGoods">Add goods, cost &amp; price</small></button>
       <button class="quick-btn" type="button" data-goto="hotel"><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="navHotel">Hotel</span><small data-i18n="quickHotel">Rooms, guests, keys, payments</small></button>
-      <button class="quick-btn" type="button" data-goto="owners"><svg class="ic"><use href="#i-chat"/></svg><span>Community</span><small>Chat owners, meetings, AI prices</small></button>
+      <button class="quick-btn" type="button" data-goto="owners"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="tabCommunity">Community</span><small data-i18n="commQuick">Chat owners, meetings, AI prices</small></button>
     </div>
   </div>
 
@@ -694,10 +724,12 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
         <button class="btn btn-gold" id="appVoiceBtn" type="button"><svg class="ic"><use href="#i-voice"/></svg><span data-i18n="voiceBtn">Play today's voice report</span></button>
         <button class="btn btn-ghost" id="downloadReport" type="button"><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="downloadReport">Download report</span></button>
       </div>
+      <p class="comm-status" id="voiceStatus" role="status"></p>
       <div class="app-actions">
         <button class="mini-btn" id="resetToday" type="button" data-i18n="resetDay">Start a new day</button>
         <button class="mini-btn danger" id="clearDemo" type="button" data-i18n="clearDemo">Clear demo data</button>
         <button class="mini-btn" id="restoreDemo" type="button" data-i18n="restoreDemo">Restore demo</button>
+        <span class="hint" style="margin:0;align-self:center">Your choices and entries are saved on this device. Clear demo removes the demo entries.</span>
       </div>
     </div>
   </div>
@@ -736,7 +768,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     </div>
   </div>
   <div class="app-grid">
-    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span>Compared with today</span></h3>
+    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span id="yesterdayCompareTitle">Compared with today</span></h3>
       <div class="report-lines" id="yesterdayCompare"></div></div>
     <div class="app-card"><h3><svg class="ic"><use href="#i-alert"/></svg><span>Checks for this period</span></h3>
       <ul class="attn-list" id="yesterdayAlerts"></ul></div>
@@ -774,7 +806,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
   <div class="app-card">
       <h3><svg class="ic"><use href="#i-cash"/></svg><span data-i18n="tabCash">Close cash</span></h3>
       <p class="hint" data-i18n="cashHint2">Blind closing: count the real cash in hand and type it before comparing. The app knows the cash sales total.</p>
-      <div class="field"><label for="appCashCounted"><span data-i18n="cashInHand">Cash counted in hand</span> (<span class="curCode">NGN</span>)</label><input id="appCashCounted" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      <div class="field"><label for="appCashCounted"><span data-i18n="cashInHand">Cash counted in hand</span> (<span class="curCode">NGN</span>)</label><input id="appCashCounted" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
       <div class="app-actions"><button class="btn btn-brand" id="appCheckCash" type="button"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="checkCash">Compare with expected money</span></button></div>
       <div class="result" id="appCashResult" role="status"></div>
     </div>
@@ -789,10 +821,10 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     <p class="hint" data-i18n="addGoodsSub">Owner only: cost price stays private. Staff see the selling price. No barcode? Leave it empty — the app creates one free.</p>
     <form id="addGoodsForm"><div class="form-grid">
       <div class="field full"><label for="gName" data-i18n="prodName">Product name</label><input id="gName" type="text" required placeholder="e.g. Rice 5kg"></div>
-      <div class="field"><label for="gQty" data-i18n="quantity">Quantity entered</label><input id="gQty" type="number" inputmode="numeric" min="1" value="10" required></div>
+      <div class="field"><label for="gQty" data-i18n="quantity">Quantity entered</label><input id="gQty" type="number" step="any" inputmode="numeric" min="1" value="10" required></div>
       <div class="field"><label for="gBarcode" data-i18n="barcodeOptional">Barcode (leave empty to create free)</label><input id="gBarcode" type="text" placeholder="SM…"></div>
-      <div class="field"><label for="gCost"><span data-i18n="costPrice">Cost price (owner only)</span> (<span class="curCode">NGN</span>)</label><input id="gCost" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
-      <div class="field"><label for="gPrice"><span data-i18n="sellingPrice">Selling price (locked)</span> (<span class="curCode">NGN</span>)</label><input id="gPrice" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
+      <div class="field"><label for="gCost"><span data-i18n="costPrice">Cost price (owner only)</span> (<span class="curCode">NGN</span>)</label><input id="gCost" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
+      <div class="field"><label for="gPrice"><span data-i18n="sellingPrice">Selling price (locked)</span> (<span class="curCode">NGN</span>)</label><input id="gPrice" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
     </div>
     <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="addGoodsBtn">Add to stock</span></button></div></form>
     <div class="barcode-label" id="appBarcodeLabel" hidden>
@@ -812,6 +844,28 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 
 <!-- STOCK -->
 <div class="app-panel" id="panel-stock">
+  <div class="stock-tools">
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-search"/></svg>Search stock</h3>
+      <p class="hint">Type a product name or barcode to find it in your stock.</p>
+      <div class="field"><label for="stockSearch">Search products</label>
+      <input id="stockSearch" type="search" autocomplete="off" placeholder="Search name or barcode…"></div>
+      <p class="comm-status" id="stockSearchStatus" role="status"></p>
+    </div>
+    <div class="app-card">
+      <h3><svg class="ic"><use href="#i-camera"/></svg>Photo stock check</h3>
+      <p class="hint">Surprise check: the app picks goods at random. Staff count them and send a photo now, so stock truth stays honest.</p>
+      <div class="app-actions" style="margin-top:0"><button class="btn btn-brand" id="stockCheckBtn" type="button"><svg class="ic"><use href="#i-camera"/></svg>Start photo check</button></div>
+      <div id="stockCheckBox" hidden>
+        <ul class="check-list" id="stockCheckList"></ul>
+        <div class="field"><label for="stockCheckPhoto">Photo of the counted goods</label>
+        <input id="stockCheckPhoto" type="file" accept="image/*" capture="environment"></div>
+        <img class="photo-preview" id="stockCheckPreview" alt="Photo proof for stock check" hidden>
+        <div class="app-actions"><button class="btn btn-gold" id="stockCheckConfirm" type="button"><svg class="ic"><use href="#i-check"/></svg>Confirm count + photo</button></div>
+      </div>
+      <p class="comm-status" id="stockCheckStatus" role="status"></p>
+    </div>
+  </div>
   <div class="app-card">
     <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="stockNow">Stock now</span> · <span id="stockValue"></span></h3>
     <div class="stock-list" id="stockList"></div>
@@ -823,9 +877,10 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <h3><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="debts">Debts — who owes</span></h3>
       <form id="debtForm"><div class="form-grid">
         <div class="field"><label for="debtCustomer" data-i18n="customerName2">Customer name</label><input id="debtCustomer" type="text" required placeholder="e.g. Chidi"></div>
-        <div class="field"><label for="debtAmount"><span data-i18n="amount">Amount</span> (<span class="curCode">NGN</span>)</label><input id="debtAmount" type="number" inputmode="decimal" min="1" required placeholder="0"></div>
+        <div class="field"><label for="debtAmount"><span data-i18n="amount">Amount</span> (<span class="curCode">NGN</span>)</label><input id="debtAmount" type="number" step="any" inputmode="decimal" min="1" required placeholder="0"></div>
         <div class="field full"><label for="debtNote" data-i18n="note">Note</label><input id="debtNote" type="text" placeholder="e.g. Rice, pay Friday"></div>
       </div><div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="addDebt">Add debt</span></button></div></form>
+      <p class="comm-status" id="debtStatus" role="status"></p>
       <ul class="plain-list" id="debtList" style="margin-top:14px"></ul>
     </div>
 </div>
@@ -836,8 +891,12 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <p class="hint" data-i18n="damageSub">Damage needs a reason, so it cannot hide missing sales.</p>
       <form id="damageForm"><div class="form-grid">
         <div class="field full"><label for="dProduct" data-i18n="prodName">Product name</label><select id="dProduct"></select></div>
-        <div class="field"><label for="dQty" data-i18n="quantity">Quantity</label><input id="dQty" type="number" inputmode="numeric" min="1" value="1" required></div>
+        <div class="field"><label for="dQty" data-i18n="quantity">Quantity</label><input id="dQty" type="number" step="any" inputmode="numeric" min="1" value="1" required></div>
         <div class="field"><label for="dReason" data-i18n="damageReason">Reason</label><input id="dReason" type="text" required placeholder="e.g. Bottle broke"></div>
+        <div class="field full"><label for="dPhoto">Photo proof of the damage</label>
+        <input id="dPhoto" type="file" accept="image/*" capture="environment">
+        <img class="photo-preview" id="dPhotoPreview" alt="Damage photo proof preview" hidden>
+        <p class="hint" style="margin:8px 0 0">Take or choose a photo of the broken or spoiled goods. Damage recorded without a photo is flagged “No photo proof” for the owner.</p></div>
       </div><div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-damage"/></svg><span data-i18n="recordDamage">Record damage</span></button></div></form>
       <ul class="plain-list" id="damageList" style="margin-top:14px"></ul>
     </div>
@@ -865,7 +924,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <form id="checkinForm"><div class="form-grid">
         <div class="field"><label for="guestName" data-i18n="guestName">Guest name</label><input id="guestName" type="text" required placeholder="e.g. Mr Ade"></div>
         <div class="field"><label for="guestRoom" data-i18n="room">Room</label><select id="guestRoom"></select></div>
-        <div class="field"><label for="guestPaid"><span data-i18n="amountPaid">Amount paid</span> (<span class="curCode">NGN</span>)</label><input id="guestPaid" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="guestPaid"><span data-i18n="amountPaid">Amount paid</span> (<span class="curCode">NGN</span>)</label><input id="guestPaid" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
         <div class="field"><label data-i18n="keyGiven">Key given?</label><button class="toggle-btn on" id="keyToggle" type="button" aria-pressed="true">🔑 <span data-i18n="yesKey">Yes, key given</span></button></div>
       </div><div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-key"/></svg><span data-i18n="checkInBtn">Check in + record payment</span></button></div></form>
       <div class="app-actions">
@@ -878,7 +937,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <form id="addRoomForm"><div class="form-grid">
         <div class="field"><label for="roomNo" data-i18n="roomNumber">Room number / name</label><input id="roomNo" type="text" required placeholder="e.g. 104"></div>
         <div class="field"><label for="roomType" data-i18n="roomType">Room type</label><input id="roomType" type="text" placeholder="e.g. Deluxe"></div>
-        <div class="field full"><label for="roomPrice"><span data-i18n="pricePerNight">Price per night</span> (<span class="curCode">NGN</span>)</label><input id="roomPrice" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field full"><label for="roomPrice"><span data-i18n="pricePerNight">Price per night</span> (<span class="curCode">NGN</span>)</label><input id="roomPrice" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
       </div><div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="addRoomBtn">Add room</span></button></div></form>
     </div>
   </div>
@@ -898,7 +957,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     <p class="hint" id="commPlace" style="margin:12px 0 0"></p>
   </div>
 
-  <div class="seg" role="group" aria-label="Community sections">
+  <div class="seg comm-seg" role="group" aria-label="Community sections">
     <button type="button" data-comm-view="chats" class="on"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="commChats">Chats</span></button>
     <button type="button" data-comm-view="find"><svg class="ic"><use href="#i-userplus"/></svg><span data-i18n="commFind">Find owners</span></button>
     <button type="button" data-comm-view="meetings"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="commMeetings">Meetings</span></button>
@@ -961,12 +1020,20 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
         <p class="hint">Invite owners to talk prices, suppliers or hotel business. Your meeting is announced in Owners Circle, and you can download a calendar file or copy the invite to share.</p>
         <form id="meetingForm"><div class="form-grid">
           <div class="field full"><label for="mTitle">Meeting title</label><input id="mTitle" type="text" required placeholder="e.g. Owners price-watch meeting"></div>
-          <div class="field"><label for="mDate">Date</label><input id="mDate" type="date" required></div>
+          <div class="field full"><label for="mDate">Date — tap a day, or pick your own</label>
+          <div class="chip-row" style="margin:0 0 10px">
+            <button type="button" class="chip" data-meet-when="0">Today</button>
+            <button type="button" class="chip" data-meet-when="1">Tomorrow</button>
+            <button type="button" class="chip" data-meet-when="sat">This Saturday</button>
+            <button type="button" class="chip" data-meet-when="7">Next week</button>
+          </div>
+          <input id="mDate" type="date" required>
+          <p class="comm-status" id="mDateText" role="status"></p></div>
           <div class="field"><label for="mTime">Time</label><input id="mTime" type="time" value="17:00" required></div>
           <div class="field full"><label for="mPlace">Place or online link</label><input id="mPlace" type="text" placeholder="e.g. My shop, Market Road — or online voice call"></div>
           <div class="field full"><label for="mInvite">Who to invite</label>
             <select id="mInvite"><option>All owners</option><option>My friends</option><option>Shop owners</option><option>Hotel owners</option><option>Suppliers</option></select></div>
-          <div class="field full"><label for="mNotes">What will you discuss?</label><input id="mNotes" type="text" placeholder="e.g. Rice and oil prices, best supplier this week"></div>
+          <div class="field full"><label for="mNotes">What will you discuss?</label><input id="mNotes" type="text" placeholder="e.g. Goods and fuel prices, best supplier this week"></div>
         </div>
         <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-calendar"/></svg>Create meeting</button></div></form>
         <p class="comm-status" id="meetingStatus" role="status"></p>
@@ -1007,10 +1074,10 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <p class="hint">Enter the same good from up to three suppliers. The AI shows the cheapest, what you save, and what else to check — transport, quality, expiry date and credit terms can change the true price.</p>
       <form id="supplierForm"><div class="form-grid">
         <div class="field full"><label for="supGood">Good</label><input id="supGood" type="text" required placeholder="e.g. Rice 5kg"></div>
-        <div class="field"><label for="supA">Supplier A price</label><input id="supA" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
-        <div class="field"><label for="supB">Supplier B price</label><input id="supB" type="number" inputmode="decimal" min="0" required placeholder="0"></div>
-        <div class="field"><label for="supC">Supplier C price (optional)</label><input id="supC" type="number" inputmode="decimal" min="0" placeholder="0"></div>
-        <div class="field"><label for="supQty">Quantity you will buy</label><input id="supQty" type="number" inputmode="numeric" min="1" value="20" required></div>
+        <div class="field"><label for="supA">Supplier A price</label><input id="supA" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supB">Supplier B price</label><input id="supB" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supC">Supplier C price (optional)</label><input id="supC" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="supQty">Quantity you will buy</label><input id="supQty" type="number" step="any" inputmode="numeric" min="1" value="20" required></div>
       </div>
       <div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-scale"/></svg>Compare prices</button></div></form>
       <div class="result" id="supplierResult" role="status"></div>
@@ -1029,7 +1096,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
         <button type="button" class="chip" data-ai-q="What is the best plan for my business?">Best business plan</button>
         <button type="button" class="chip" data-ai-q="What should I stock now?">What should I stock?</button>
         <button type="button" class="chip" data-ai-q="How can I increase my profit?">Increase my profit</button>
-        <button type="button" class="chip" data-ai-q="Rice price increase — what should I watch?">Rice price watch</button>
+        <button type="button" class="chip" data-ai-q="Price increase — what should I watch?">Price-increase watch</button>
         <button type="button" class="chip" data-ai-q="Best plan for my hotel">Hotel plan</button>
         <button type="button" class="chip" data-ai-q="What is the seasonal demand now and what should I prepare?">Seasonal demand</button>
         <button type="button" class="chip" data-ai-q="How do I compare supplier prices well?">Compare supplier prices</button>
@@ -1084,7 +1151,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
         <div class="stat"><small><svg class="ic"><use href="#i-profit"/></svg><span data-i18n="sProfit">Profit</span></small><b id="statProfit">₦41,200</b></div>
         <div class="stat"><small><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="sDebt">Debt owed</span></small><b id="statDebt">₦23,000</b></div>
       </div>
-      <div class="alert-box"><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="sAlert">Needs attention: cash short by ₦4,500</span></div>
+      <div class="alert-box" id="aboutAlertBox"><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="sAlert">Needs attention: cash short by ₦4,500</span></div>
     </div>
   </div>
 </div></div>
@@ -1200,7 +1267,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     <div class="dpanel" id="pCash">
       <p style="margin-top:0;color:var(--muted)" data-i18n="cashHint">Blind closing: staff count the real cash and type it BEFORE seeing what the app expects. Try entering less than your sales total.</p>
       <label class="lab" for="cashCounted"><svg class="ic" style="vertical-align:-6px"><use href="#i-cash"/></svg> <span data-i18n="cashCounted">Cash counted in hand (₦)</span></label>
-      <input type="number" id="cashCounted" inputmode="numeric" data-i18n-ph="cashPh" placeholder="e.g. 4500">
+      <input type="number" step="any" id="cashCounted" inputmode="numeric" data-i18n-ph="cashPh" placeholder="e.g. 4500">
       <p><button class="btn btn-brand" id="checkCash" type="button"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="checkCash">Compare with expected money</span></button></p>
       <div class="result" id="cashResult" role="status"></div>
     </div>
@@ -1210,7 +1277,7 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
       <label class="lab" for="prodName"><svg class="ic" style="vertical-align:-6px"><use href="#i-barcode"/></svg> <span data-i18n="prodName">Product name</span></label>
       <input type="text" id="prodName" data-i18n-ph="prodPh" placeholder="e.g. Groundnut oil 1L" value="Groundnut oil 1L">
       <label class="lab" for="prodPrice" style="margin-top:14px"><svg class="ic" style="vertical-align:-6px"><use href="#i-cash"/></svg> <span data-i18n="barcodePrice">Selling price on the label</span> (<span class="curCode">NGN</span>)</label>
-      <input type="number" id="prodPrice" inputmode="decimal" value="3400" min="0">
+      <input type="number" step="any" id="prodPrice" inputmode="decimal" value="3400" min="0">
       <p><button class="btn btn-brand" id="makeBarcode" type="button"><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="makeBarcode">Create free barcode</span></button></p>
       <div class="barcode-label" id="barcodeLabel" hidden>
         <b id="bcName"></b>
@@ -1354,13 +1421,13 @@ zh:{navBack:"返回",brandSub:"店主真相 · 商店 + 酒店",navHome:"首页"
 };
 /* Inside-app labels. Other languages fall back to the English label. */
 var APP_T={
-en:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
+en:{healthLink:"See health & next actions",commQuick:"Chat owners, meetings, AI prices",tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
 fr:{tabToday:"Aujourd'hui",tabGoods:"Marchandises",tabAbout:"À propos",tabYesterday:"Hier",tabEnter:"Nouveaux produits",tabStock:"Stock",tabDebts:"Dettes",tabDamage:"Dommages",demoBadge:"Entreprise de démonstration — tout est modifiable",startBusiness:"Commencez à saisir votre entreprise",needsAttention:"Attention requise",todayActivity:"Activité du jour",todayReport:"Rapport du jour",addGoods:"Ajouter les marchandises entrées",stockNow:"Stock actuel",debts:"Dettes — qui doit",checkInGuest:"Enregistrer un client",rooms:"Chambres",aboutH:"À propos — comprendre comment l'application fonctionne",tabReports:"Rapports",tabCommunity:"Communauté",commChats:"Discussions",commFind:"Trouver des propriétaires",commMeetings:"Réunions",commAskAi:"Demander à l'IA",marketTrends:"Tendances du marché",repYesterday:"Hier",repWeek:"7 derniers jours",repMonth:"30 derniers jours",repChoose:"Choisir une date",repCompare:"Comparer les jours",reportsDays:"Rapports / Jours"},
 ar:{tabToday:"اليوم",tabGoods:"البضائع",tabAbout:"من نحن",needsAttention:"يحتاج إلى انتباه",todayReport:"تقرير اليوم",stockNow:"المخزون الآن",rooms:"الغرف",tabReports:"التقارير",tabCommunity:"المجتمع",commChats:"المحادثات",commFind:"ابحث عن مالكين",commMeetings:"الاجتماعات",commAskAi:"اسأل الذكاء الاصطناعي",marketTrends:"اتجاهات السوق",repYesterday:"أمس",repWeek:"آخر 7 أيام",repMonth:"آخر 30 يومًا",repChoose:"اختر تاريخًا",repCompare:"قارن الأيام",reportsDays:"التقارير / الأيام"},
 yo:{tabToday:"Lónìí",tabGoods:"Ọjà",tabAbout:"Nípa wa",needsAttention:"Ó nílò àfiyèsí",todayReport:"Ìròyìn lónìí",stockNow:"Ọjà tó wà báyìí",rooms:"Yàrá",tabReports:"Ìròyìn",tabCommunity:"Àwùjọ",commChats:"Ìjíròrò",commFind:"Wá àwọn olóòtọ́",commMeetings:"Ìpàdé",commAskAi:"Béèrè lọ́wọ́ AI",marketTrends:"Ìtẹ̀síwájú ọjà",repYesterday:"Àná",repWeek:"Ọjọ́ 7 tó kọjá",repMonth:"Ọjọ́ 30 tó kọjá",repChoose:"Yan ọjọ́",repCompare:"Fi ọjọ́ wé ara wọn",reportsDays:"Ìròyìn / Ọjọ́"},
 ha:{tabToday:"Yau",tabGoods:"Kaya",tabAbout:"Game da mu",needsAttention:"Yana bukatar kulawa",todayReport:"Rahoton yau",stockNow:"Kaya yanzu",rooms:"Dakuna",tabReports:"Rahotanni",tabCommunity:"Al'umma",commChats:"Hira",commFind:"Nemo masu kasuwanci",commMeetings:"Taro",commAskAi:"Tambayi AI",marketTrends:"Halin kasuwa",repYesterday:"Jiya",repWeek:"Kwanaki 7 da suka gabata",repMonth:"Kwanaki 30 da suka gabata",repChoose:"Zaɓi rana",repCompare:"Kwatanta ranaku",reportsDays:"Rahotanni / Ranaku"},
 pcm:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debt",tabDamage:"Damage",demoBadge:"Demo business — you fit change everything",startBusiness:"Start to enter your business",needsAttention:"Check these ones",todayActivity:"Wetin happen today",todayReport:"Today report",addGoods:"Add goods wey enter",stockNow:"Stock wey remain",debts:"Debt — who owe",checkInGuest:"Check in guest",rooms:"Rooms",aboutH:"About us — understand how di app dey work",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
-ig:{tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ",tabReports:"Akụkọ",tabCommunity:"Obodo",commChats:"Mkparịta ụka",commFind:"Chọọ ndị nwe azụmahịa",commMeetings:"Nzukọ",commAskAi:"Jụọ AI",marketTrends:"Ọnọdụ ahịa",repYesterday:"Ụnyaahụ",repWeek:"Ụbọchị 7 gara aga",repMonth:"Ụbọchị 30 gara aga",repChoose:"Họrọ ụbọchị",repCompare:"Tụnyere ụbọchị",reportsDays:"Akụkọ / Ụbọchị"},
+ig:{reportSub:"Uru, ụgwọ, mmebi, họtẹl na ego — n'otu ebe.",healthLink:"Hụ ahụike na ihe ọzọ",commQuick:"Kparịta ndị nwe, nzukọ, ọnụ ahịa AI",tabYesterday:"Ụnyaahụ",tabEnter:"Ngwa Ọhụrụ",tabStock:"Ngwa Dị",tabDebts:"Ụgwọ",tabDamage:"Mmebi",navShop:"Ụlọ Ahịa",aboutH:"Maka anyị — ghọta ka ngwa ahụ si arụ ọrụ",aboutP:"Ihe niile gbasara Sales Monitor AI dị ebe a: foto, nkọwa vidiyo, nkọwa ụlọ ahịa na họtẹl, ntụnyere, ntọala na ajụjụ. Taabụ azụmahịa gị bụ Taa, Akụkọ, Ree, Ngwa Ọhụrụ, Ngwa Dị, Mechie Ego, Ụgwọ, Mmebi, Họtẹl na Obodo — ebe ndị nwe na-akparịta, na-agbakwunye ndị enyi, na-ejikọ Facebook na mgbasa ozi ọha ndị ọzọ ịchọta ndị enyi nwere ngwa ahụ, na-ahazi nzukọ, na-enyocha Ọnọdụ Ahịa na Ahụike Azụmahịa AI, ma na-ajụ AI gbasara mmụba ọnụ ahịa na atụmatụ azụmahịa kacha mma.",addDebt:"Tinye ụgwọ",addGoods:"Tinye ngwa batara",addGoodsBtn:"Tinye na ngwa dị",addGoodsSub:"Naanị onye nwe ya: ọnụ ahịa ịzụta na-anọ nzuzo. Ndị ọrụ na-ahụ ọnụ ahịa ire. Enweghị barcode? Hapụ ya — ngwa ahụ na-emepụta otu n'efu.",addRoom:"Tinye ụlọ",addRoomBtn:"Tinye ụlọ",amount:"Ego",amountPaid:"Ego a kwụrụ",barcodeOptional:"Barcode (hapụ ya ka e mepụta ya n'efu)",cashHint2:"Mmechi na-enweghị ịhụ: gụọ ego dị n'aka ma dee ya tupu ị tụnyere. Ngwa ahụ maara mkpokọta ire ego.",cashInHand:"Ego a gụrụ n'aka",checkInBtn:"Debanye onye ọbịa + dekọọ ịkwụ ụgwọ",checkInGuest:"Debanye onye ọbịa",clearDemo:"Hichapụ data ngosi",costPrice:"Ọnụ ahịa ịzụta (naanị onye nwe ya)",customerName:"Aha onye ahịa (dị mkpa maka ụgwọ)",customerName2:"Aha onye ahịa",damageReason:"Ihe kpatara ya",damageSub:"Mmebi chọrọ ihe kpatara ya na foto ngosi, ka ọ ghara izochi ire furu efu.",debts:"Ụgwọ — onye ji ụgwọ",demoBadge:"Azụmahịa ngosi — gbanwee ihe niile",downloadReport:"Budata akụkọ",guestName:"Aha onye ọbịa",guestsSub:"Debanyere + nyere igodo",hotelGuardBadge:"Nche Onye Ọbịa Họtẹl · enweghị CCTV",hotelMoney:"Ego họtẹl taa",hotelToday:"Họtẹl taa",keyGiven:"Nyere igodo?",moneyBreakdown:"Ebe ego taa dị",note:"Ndetu",payCash:"Ego aka",payDebt:"Ụgwọ",payTransfer:"Nyefee ego",pricePerNight:"Ọnụ ahịa kwa abalị",quantity:"Ọnụọgụgụ",quickGoods:"Tinye ngwa, ọnụ ịzụta na ọnụ ire",quickHotel:"Ụlọ, ndị ọbịa, igodo, ịkwụ ụgwọ",quickSell:"Pịa ngwa ire ha",recentSales:"Ire na-adịbeghị anya",recordDamage:"Dekọọ mmebi",restoreDemo:"Weghachi ngosi",room:"Ụlọ",roomNumber:"Nọmba / aha ụlọ",roomType:"Ụdị ụlọ",roomsOccupied:"Ụlọ ndị mmadụ nọ",sellHint2:"Họrọ ka onye ahịa si akwụ ụgwọ, mgbe ahụ pịa ngwa ahụ. Ngwa dị na-ebelata onwe ya, ọnụ ahịa akpọchiri.",sellingPrice:"Ọnụ ahịa ire (akpọchiri)",sensorSub:"Ihe mmetụta ọnụ ụzọ batrị",startBusiness:"Malite itinye azụmahịa gị",startBusinessSub:"Pịa taabụ n'okpuru, ma ọ bụ jiri bọtịnụ ndị a buru ibu. Tinye ngwa, ree, debanye ndị ọbịa — ọnụọgụgụ ndị dị n'elu na-emelite ozugbo.",todayActivity:"Ihe mere taa",undoSale:"Weghachi ire ikpeazụ",yesKey:"Ee, nyere igodo",tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ",tabReports:"Akụkọ",tabCommunity:"Obodo",commChats:"Mkparịta ụka",commFind:"Chọọ ndị nwe azụmahịa",commMeetings:"Nzukọ",commAskAi:"Jụọ AI",marketTrends:"Ọnọdụ ahịa",repYesterday:"Ụnyaahụ",repWeek:"Ụbọchị 7 gara aga",repMonth:"Ụbọchị 30 gara aga",repChoose:"Họrọ ụbọchị",repCompare:"Tụnyere ụbọchị",reportsDays:"Akụkọ / Ụbọchị"},
 edo:{tabToday:"Ẹrẹna",tabGoods:"Eki",tabAbout:"Vbe ima",tabReports:"Ọta",tabCommunity:"Ẹbu",commChats:"Ẹvba",commFind:"Gualọ emwa ẹki",commMeetings:"Ẹvba",commAskAi:"Nọ AI",marketTrends:"Ẹvba ẹki",repYesterday:"Nọkpẹn",repWeek:"Ẹdẹ 7 nọ gberra",repMonth:"Ẹdẹ 30 nọ gberra",repChoose:"Zẹ ẹdẹ",repCompare:"Gba ẹdẹ",reportsDays:"Ọta / Ẹdẹ"},
 es:{tabToday:"Hoy",tabGoods:"Mercancías",tabAbout:"Nosotros",needsAttention:"Necesita atención",todayReport:"Informe de hoy",stockNow:"Stock actual",rooms:"Habitaciones",tabReports:"Informes",tabCommunity:"Comunidad",commChats:"Chats",commFind:"Buscar propietarios",commMeetings:"Reuniones",commAskAi:"Preguntar a la IA",marketTrends:"Tendencias del mercado",repYesterday:"Ayer",repWeek:"Últimos 7 días",repMonth:"Últimos 30 días",repChoose:"Elegir fecha",repCompare:"Comparar días",reportsDays:"Informes / Días"},
 pt:{tabToday:"Hoje",tabGoods:"Mercadorias",tabAbout:"Sobre nós",needsAttention:"Precisa de atenção",todayReport:"Relatório de hoje",stockNow:"Stock atual",rooms:"Quartos",tabReports:"Relatórios",tabCommunity:"Comunidade",commChats:"Conversas",commFind:"Encontrar proprietários",commMeetings:"Reuniões",commAskAi:"Perguntar à IA",marketTrends:"Tendências do mercado",repYesterday:"Ontem",repWeek:"Últimos 7 dias",repMonth:"Últimos 30 dias",repChoose:"Escolher data",repCompare:"Comparar dias",reportsDays:"Relatórios / Dias"},
@@ -1417,10 +1484,12 @@ function currencySymbol(code){
   }catch(e){}
   return code;
 }
+var ZERO_DEC={NGN:1,GHS:1,KES:1,XOF:1,XAF:1,JPY:1,KRW:1,VND:1,UGX:1,TZS:1,RWF:1,IDR:1,CLP:1,COP:1,HUF:1};
 function fmtMoney(n,code){
   code=code||currencyCode;
-  try{return new Intl.NumberFormat(curLocale(),{style:"currency",currency:code,maximumFractionDigits:0,currencyDisplay:"narrowSymbol"}).format(Math.round(n))}
-  catch(e){return code+" "+Math.round(n).toLocaleString("en")}
+  var digits=ZERO_DEC[code]?0:(Math.round(n*100)%100!==0?2:0);
+  try{return new Intl.NumberFormat(curLocale(),{style:"currency",currency:code,minimumFractionDigits:digits,maximumFractionDigits:digits,currencyDisplay:"narrowSymbol"}).format(n)}
+  catch(e){return code+" "+Number(n).toLocaleString("en",{minimumFractionDigits:digits,maximumFractionDigits:digits})}
 }
 function moneyify(str){
   var re=/₦\s?(\d{1,3}(?:[ ,]\d{3})+|\d+)|(\d{1,3}(?:[ ,]\d{3})+|\d+)\s?₦/g;
@@ -1434,17 +1503,30 @@ function currencyWordify(str){
 function refreshMoneyText(){
   $$("[data-i18n]").forEach(function(el){
     var k=el.getAttribute("data-i18n");
-    if(k==="sAlert")el.textContent=moneyify(t(k));
+    if(k==="sAlert"){/* live alert set by updateAboutNumbers */}
     else if(k==="cashCounted")el.textContent=t(k).replace("₦",currencySymbol(currencyCode));
     else if(k==="finalP")el.textContent=currencyWordify(t(k));
   });
   $$(".curCode").forEach(function(el){el.textContent=currencyCode});
 }
+function updateAboutNumbers(){
+  var prof=(typeof profileFor==="function")?profileFor():null;
+  var st=prof?prof.stats:[412000,186500,41200,23000,4500];
+  var live=(typeof APP_STATE!=="undefined"&&APP_STATE&&typeof enteredValue==="function");
+  $("#statEntered").textContent=fmtMoney(live?enteredValue():st[0]);
+  $("#statSold").textContent=fmtMoney(live?saleTotal():st[1]);
+  $("#statProfit").textContent=fmtMoney(live?saleProfit():st[2]);
+  $("#statDebt").textContent=fmtMoney(live?debtOwed():st[3]);
+  var alertEl=document.querySelector('[data-i18n="sAlert"]'),box=$("#aboutAlertBox");
+  if(alertEl){
+    var alerts=live?appAlerts():[];
+    if(live&&alerts.length){alertEl.textContent=alerts[0];if(box)box.className="alert-box"}
+    else if(live){alertEl.textContent="All matching today: goods, sales, rooms and cash agree.";if(box)box.className="ok-box"}
+    else{alertEl.textContent=moneyify(t("sAlert"));if(box)box.className="alert-box"}
+  }
+}
 function refreshMoney(){
-  $("#statEntered").textContent=fmtMoney(412000);
-  $("#statSold").textContent=fmtMoney(186500);
-  $("#statProfit").textContent=fmtMoney(41200);
-  $("#statDebt").textContent=fmtMoney(23000);
+  updateAboutNumbers();
   refreshMoneyText();
   if(typeof renderProducts==="function")renderProducts();
   $("#itemsSold").textContent=(typeof sold!=="undefined"?sold:0);
@@ -1537,6 +1619,8 @@ function refreshPlace(){
   $("#demoCurrency").value=currencyCode+" — "+currencyName(currencyCode);
   $("#gateReturn1").hidden=!hasEntered;
   $("#gateReturn2").hidden=!hasEntered;
+  var gr3=$("#gateReturn3");if(gr3)gr3.hidden=!hasEntered;
+  if(typeof applyProfileUI==="function")applyProfileUI();
   refreshMoneyText();
   if(typeof renderCommunity==="function")renderCommunity();
 }
@@ -1670,7 +1754,7 @@ function renderCurrencies(){
   $("#currencyStepSub").textContent=tpl("suggestedFor",{country:cname});
   $("#suggestSym").textContent=currencySymbol(pendingCurrency);
   $("#suggestName").textContent=currencySymbol(pendingCurrency)===pendingCurrency?currencyName(pendingCurrency):pendingCurrency+" — "+currencyName(pendingCurrency);
-  $("#suggestWhy").textContent=tpl("suggestedFor",{country:cname})+" "+fmtMoney(186500,pendingCurrency);
+  $("#suggestWhy").textContent=tpl("suggestedFor",{country:cname})+" "+fmtMoney((typeof profileFor==="function"?profileFor().stats[1]:186500),pendingCurrency);
   $("#enterApp").textContent=tpl("enterWith",{code:pendingCurrency});
   $("#tzSuggestWhy").textContent=tpl("timezoneSuggested",{country:cname});
   if(document.activeElement!==$("#tzInput"))$("#tzInput").value=pendingTimezone;
@@ -1699,14 +1783,19 @@ function selectCountry(c){
   selectedCountry=c;
   pendingCurrency=c.cur;
   pendingTimezone=c.tz;
+  currencyCode=c.cur;timezoneName=c.tz;
   voiceLang=null;
   $("#langSearch").value="";pages.world=0;pages.nigerian=0;
+  refreshPlace();
+  if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
   renderLanguages();
   showStep(2);
+  if(typeof saveState==="function")saveState();
 }
 function selectLanguage(lang){
   voiceLang=null;
   applyLang(lang,true);
+  if(typeof saveState==="function")saveState();
   pages.currency=0;$("#currencySearch").value="";
   renderCurrencies();
   showStep(3);
@@ -1714,6 +1803,7 @@ function selectLanguage(lang){
 function selectVoiceLanguage(name){
   voiceLang=name;
   applyLang(LANGS[0],true);
+  if(typeof saveState==="function")saveState();
   pages.currency=0;$("#currencySearch").value="";
   renderCurrencies();
   showStep(3);
@@ -1737,7 +1827,9 @@ function enterApp(){
   hasEntered=true;
   closeGate();
   refreshPlace();
+  if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
   refreshMoney();
+  if(typeof saveState==="function")saveState();
   if(!was&&typeof showAppTab==="function")showAppTab("today");
   else window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1769,7 +1861,7 @@ function applyLang(lang,keepGate){
   $("#dashBox").setAttribute("aria-label",t("today"));
   $("#curLang").textContent=lang.native;
   if(!keepGate){$("#langGate").hidden=true;document.body.style.overflow=""}
-  if(!prodEdited)$("#prodName").value=t("prodExample");
+  if(!prodEdited)$("#prodName").value=(typeof profileFor==="function"&&selectedCountry.code!=="NG")?profileFor().barcodeExample:t("prodExample");
   renderScene(sceneIdx);
   renderCompare();
   renderProducts();
@@ -1800,6 +1892,7 @@ $("#currencyBack").addEventListener("click",function(){renderLanguages();showSte
 $("#enterApp").addEventListener("click",enterApp);
 $("#gateReturn1").addEventListener("click",closeGate);
 $("#gateReturn2").addEventListener("click",closeGate);
+$("#gateReturn3").addEventListener("click",closeGate);
 $("#backBtn").addEventListener("click",function(){if(typeof appTab!=="undefined"&&appTab!=="today"){showAppTab("today")}else{window.scrollTo({top:0,behavior:"smooth"})}});
 $("#openLang").addEventListener("click",function(){openGate(2)});
 $("#openLang2").addEventListener("click",function(){openGate(2)});
@@ -1813,7 +1906,18 @@ $("#setCurrency").addEventListener("click",function(){openGate(3)});
 $("#setTimezone").addEventListener("click",function(){openGate(3)});
 $("#demoCurrency").addEventListener("change",function(){
   var code=$("#demoCurrency").value.trim().slice(0,3).toUpperCase();
-  if(ALL_CURRENCIES.indexOf(code)>-1){currencyCode=code;pendingCurrency=code;refreshPlace();refreshMoney()}
+  if(ALL_CURRENCIES.indexOf(code)>-1){
+    currencyCode=code;pendingCurrency=code;
+    var map={CAD:"CA",USD:"US",GBP:"GB",NGN:"NG",GHS:"GH",KES:"KE"};
+    if(map[code]&&typeof APP_STATE!=="undefined"&&APP_STATE&&!APP_STATE.userEdited){
+      var c=COUNTRIES.filter(function(x){return x.code===map[code]})[0];
+      if(c){selectedCountry=c;timezoneName=c.tz;pendingTimezone=c.tz}
+    }
+    refreshPlace();
+    if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
+    refreshMoney();
+    if(typeof saveState==="function")saveState();
+  }
   else{$("#demoCurrency").value=currencyCode+" — "+currencyName(currencyCode)}
 });
 $("#prodPrice").addEventListener("input",updateBarcodePrice);
@@ -1858,18 +1962,74 @@ $("#playBtn").addEventListener("click",function(){setPlaying(!playing)});
 renderScene(0);
 
 /* ---------- demo: sell ---------- */
-var PRODUCTS=[
- {name:"Indomie carton",price:8500,cost:7200,icon:"#i-box"},
- {name:"Rice 5kg",price:9200,cost:8000,icon:"#i-box"},
- {name:"Groundnut oil 1L",price:3400,cost:2800,icon:"#i-shop"},
- {name:"Soft drink crate",price:4800,cost:3900,icon:"#i-shop"},
- {name:"Milk tin",price:950,cost:750,icon:"#i-barcode"},
- {name:"Sugar 1kg",price:1600,cost:1250,icon:"#i-barcode"}
-];
+/* Demo goods, rooms, names and amounts follow the chosen country, so a
+   Canada / US / UK owner never sees Nigerian items or naira-scale numbers. */
+function profGoods(list){return list.map(function(g){return{name:g[0],price:g[1],cost:g[2],icon:g[3],qty:g[4]}})}
+var PROFILES={
+ NG:{goods:profGoods([["Indomie carton",8500,7200,"#i-box",24],["Rice 5kg",9200,8000,"#i-box",18],["Groundnut oil 1L",3400,2800,"#i-shop",30],["Soft drink crate",4800,3900,"#i-shop",12],["Milk tin",950,750,"#i-barcode",48],["Sugar 1kg",1600,1250,"#i-barcode",40]]),
+   rooms:[[25000,"Mr Ade"],[40000,"Mrs Bello"],[25000,""],[40000,""],[55000,""],[25000,""]],debtCustomer:"Mama Ngozi",customerPh:"e.g. Mama Ngozi",debtPh:"e.g. Chidi",guestPh:"e.g. Mr Ade",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Rice, pay Friday",damageReason:"Tin dented / spoiled",dailySales:128000,avgTicket:4600,hotelPerRoom:30000,stockBase:385000,debtBase:18000,short:3500,stats:[412000,186500,41200,23000,4500],barcodeExample:"Groundnut oil 1L",barcodePrice:3400,cashExample:"4500"},
+ CA:{goods:profGoods([["Milk 2L",5.49,4.20,"#i-shop",24],["Bread loaf",3.99,2.80,"#i-shop",18],["Eggs 12 pack",6.49,4.90,"#i-box",30],["Coffee 340g",12.99,9.50,"#i-box",12],["Maple syrup 375ml",11.99,8.75,"#i-barcode",16],["Cheddar 400g",8.49,6.10,"#i-barcode",20]]),
+   rooms:[[129,"Sarah Thompson"],[179,"James Lee"],[129,""],[179,""],[229,""],[129,""]],debtCustomer:"Mrs. Patel",customerPh:"e.g. Mrs. Patel",debtPh:"e.g. Mr. Chen",guestPh:"e.g. Sarah Thompson",goodsPh:"e.g. Milk 2L",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:1450,avgTicket:18,hotelPerRoom:150,stockBase:4200,debtBase:180,short:25,stats:[4200,1450,320,180,25],barcodeExample:"Maple syrup 375ml",barcodePrice:11.99,cashExample:"250"},
+ US:{goods:profGoods([["Milk 1 gallon",4.49,3.40,"#i-shop",24],["Bread loaf",2.99,2.10,"#i-shop",18],["Eggs 12 pack",5.99,4.50,"#i-box",30],["Coffee 12oz",11.99,8.75,"#i-box",12],["Orange juice 1.5L",4.99,3.60,"#i-barcode",20],["Cheddar 8oz",3.49,2.50,"#i-barcode",26]]),
+   rooms:[[119,"Emily Johnson"],[169,"Michael Brown"],[119,""],[169,""],[219,""],[119,""]],debtCustomer:"Mrs. Garcia",customerPh:"e.g. Mrs. Garcia",debtPh:"e.g. Mr. Smith",guestPh:"e.g. Emily Johnson",goodsPh:"e.g. Milk 1 gallon",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:1320,avgTicket:16,hotelPerRoom:140,stockBase:3900,debtBase:160,short:20,stats:[3900,1320,290,160,20],barcodeExample:"Orange juice 1.5L",barcodePrice:4.99,cashExample:"220"},
+ GB:{goods:profGoods([["Milk 2 pints",1.65,1.25,"#i-shop",30],["Bread loaf",1.40,0.95,"#i-shop",24],["Eggs 6 pack",2.10,1.55,"#i-box",28],["Tea bags 80",3.50,2.60,"#i-box",16],["Cheddar 350g",3.75,2.80,"#i-barcode",20],["Orange juice 1L",2.25,1.65,"#i-barcode",22]]),
+   rooms:[[89,"Emma Wilson"],[129,"Oliver Hughes"],[89,""],[129,""],[169,""],[89,""]],debtCustomer:"Mrs. Patel",customerPh:"e.g. Mrs. Patel",debtPh:"e.g. Mr. Jones",guestPh:"e.g. Emma Wilson",goodsPh:"e.g. Milk 2 pints",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk bottle cracked",dailySales:980,avgTicket:9,hotelPerRoom:105,stockBase:2600,debtBase:120,short:15,stats:[2600,980,215,120,15],barcodeExample:"Tea bags 80",barcodePrice:3.50,cashExample:"180"},
+ GH:{goods:profGoods([["Rice 5kg",95,78,"#i-box",20],["Cooking oil 1L",42,34,"#i-shop",26],["Sugar 1kg",18,14,"#i-barcode",36],["Milk tin",12,9,"#i-barcode",44],["Soft drink crate",65,52,"#i-shop",12],["Soap pack",25,19,"#i-box",30]]),
+   rooms:[[450,"Ama Serwaa"],[650,"Kwame Mensah"],[450,""],[650,""],[850,""],[450,""]],debtCustomer:"Auntie Efua",customerPh:"e.g. Auntie Efua",debtPh:"e.g. Yaw",guestPh:"e.g. Ama Serwaa",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Rice, pay Friday",damageReason:"Tin dented / spoiled",dailySales:3200,avgTicket:85,hotelPerRoom:550,stockBase:9500,debtBase:420,short:60,stats:[9500,3200,700,420,60],barcodeExample:"Cooking oil 1L",barcodePrice:42,cashExample:"350"},
+ KE:{goods:profGoods([["Milk 500ml",65,50,"#i-shop",40],["Bread loaf",70,52,"#i-shop",24],["Sugar 1kg",165,135,"#i-barcode",30],["Cooking oil 1L",320,265,"#i-shop",18],["Rice 2kg",340,285,"#i-box",16],["Tea leaves 250g",180,140,"#i-barcode",22]]),
+   rooms:[[6500,"Wanjiku Njoroge"],[9500,"Otieno Ochieng"],[6500,""],[9500,""],[12500,""],[6500,""]],debtCustomer:"Mama Njeri",customerPh:"e.g. Mama Njeri",debtPh:"e.g. Kamau",guestPh:"e.g. Wanjiku Njoroge",goodsPh:"e.g. Rice 2kg",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk packet leaked",dailySales:28000,avgTicket:420,hotelPerRoom:8000,stockBase:85000,debtBase:4500,short:500,stats:[85000,28000,6100,4500,500],barcodeExample:"Cooking oil 1L",barcodePrice:320,cashExample:"2500"},
+ EU:{goods:profGoods([["Milk 1L",1.29,0.95,"#i-shop",30],["Bread loaf",1.80,1.25,"#i-shop",24],["Eggs 10 pack",3.20,2.40,"#i-box",24],["Coffee 500g",7.99,5.90,"#i-box",14],["Cheese 250g",3.49,2.55,"#i-barcode",20],["Olive oil 750ml",8.99,6.80,"#i-barcode",16]]),
+   rooms:[[95,"Marie Dubois"],[140,"Lukas Weber"],[95,""],[140,""],[185,""],[95,""]],debtCustomer:"Mrs. Rossi",customerPh:"e.g. Mrs. Rossi",debtPh:"e.g. Mr. Novak",guestPh:"e.g. Marie Dubois",goodsPh:"e.g. Milk 1L",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:1100,avgTicket:11,hotelPerRoom:115,stockBase:3200,debtBase:140,short:18,stats:[3200,1100,240,140,18],barcodeExample:"Olive oil 750ml",barcodePrice:8.99,cashExample:"200"},
+ AR:{goods:profGoods([["Rice 5kg",28,22,"#i-box",20],["Cooking oil 1.5L",24,19,"#i-shop",24],["Dates 1kg",35,26,"#i-box",18],["Milk 1L",7,5.50,"#i-shop",36],["Tea 500g",22,17,"#i-barcode",20],["Sugar 2kg",12,9,"#i-barcode",30]]),
+   rooms:[[350,"Layla Haddad"],[520,"Omar Farouk"],[350,""],[520,""],[750,""],[350,""]],debtCustomer:"Umm Khalid",customerPh:"e.g. Umm Khalid",debtPh:"e.g. Ahmed",guestPh:"e.g. Layla Haddad",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:3800,avgTicket:55,hotelPerRoom:430,stockBase:11000,debtBase:500,short:70,stats:[11000,3800,830,500,70],barcodeExample:"Dates 1kg",barcodePrice:35,cashExample:"400"},
+ IN:{goods:profGoods([["Rice 5kg",340,285,"#i-box",20],["Atta flour 5kg",260,215,"#i-box",18],["Cooking oil 1L",165,138,"#i-shop",26],["Milk 1L",66,54,"#i-shop",36],["Sugar 1kg",48,39,"#i-barcode",40],["Tea 250g",145,115,"#i-barcode",22]]),
+   rooms:[[2500,"Priya Sharma"],[3800,"Arjun Mehta"],[2500,""],[3800,""],[5500,""],[2500,""]],debtCustomer:"Mrs. Gupta",customerPh:"e.g. Mrs. Gupta",debtPh:"e.g. Rohit",guestPh:"e.g. Priya Sharma",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk packet leaked",dailySales:18500,avgTicket:240,hotelPerRoom:3100,stockBase:56000,debtBase:3200,short:350,stats:[56000,18500,4000,3200,350],barcodeExample:"Tea 250g",barcodePrice:145,cashExample:"1800"},
+ EA:{goods:profGoods([["Rice 5kg",68,55,"#i-box",20],["Cooking oil 1L",18,14,"#i-shop",26],["Milk 1L",14,11,"#i-shop",32],["Eggs 10 pack",16,12,"#i-box",24],["Noodles pack",12,9,"#i-barcode",40],["Tea 250g",45,34,"#i-barcode",18]]),
+   rooms:[[320,"Mei Lin"],[480,"Kenji Tanaka"],[320,""],[480,""],[680,""],[320,""]],debtCustomer:"Mrs. Chen",customerPh:"e.g. Mrs. Chen",debtPh:"e.g. Mr. Park",guestPh:"e.g. Mei Lin",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:4200,avgTicket:48,hotelPerRoom:400,stockBase:12500,debtBase:560,short:80,stats:[12500,4200,920,560,80],barcodeExample:"Tea 250g",barcodePrice:45,cashExample:"450"},
+ LA:{goods:profGoods([["Rice 5kg",110,90,"#i-box",20],["Beans 1kg",38,30,"#i-barcode",30],["Cooking oil 1L",45,36,"#i-shop",24],["Milk 1L",28,22,"#i-shop",32],["Coffee 500g",95,74,"#i-box",16],["Sugar 1kg",32,25,"#i-barcode",36]]),
+   rooms:[[900,"Lucia Fernandez"],[1350,"Diego Morales"],[900,""],[1350,""],[1900,""],[900,""]],debtCustomer:"Dona Maria",customerPh:"e.g. Dona Maria",debtPh:"e.g. Rafael",guestPh:"e.g. Lucia Fernandez",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Groceries, pay Friday",damageReason:"Milk carton leaked",dailySales:6800,avgTicket:95,hotelPerRoom:1100,stockBase:20000,debtBase:900,short:120,stats:[20000,6800,1480,900,120],barcodeExample:"Coffee 500g",barcodePrice:95,cashExample:"700"},
+ WA:{goods:profGoods([["Rice 5kg",4500,3800,"#i-box",20],["Cooking oil 1L",1400,1150,"#i-shop",28],["Sugar 1kg",800,640,"#i-barcode",36],["Milk tin",500,390,"#i-barcode",44],["Soft drink crate",3500,2900,"#i-shop",12],["Soap pack",600,460,"#i-box",30]]),
+   rooms:[[20000,"Fatou Diallo"],[30000,"Moussa Traore"],[20000,""],[30000,""],[42000,""],[20000,""]],debtCustomer:"Aicha Bello",customerPh:"e.g. Aicha Bello",debtPh:"e.g. Sekou",guestPh:"e.g. Fatou Diallo",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Rice, pay Friday",damageReason:"Tin dented / spoiled",dailySales:95000,avgTicket:3200,hotelPerRoom:25000,stockBase:290000,debtBase:14000,short:2500,stats:[290000,95000,20500,14000,2500],barcodeExample:"Cooking oil 1L",barcodePrice:1400,cashExample:"3500"}
+};
+function profileFor(country){
+  country=country||selectedCountry;
+  if(PROFILES[country.code])return PROFILES[country.code];
+  var key=(typeof regionKey==="function")?regionKey():"US";
+  return PROFILES[key]||PROFILES.US;
+}
+var PRODUCTS=PROFILES.NG.goods;
+var PRODUCTS_KEY="NG";
+function applyProfileUI(){
+  var prof=profileFor();
+  var key=selectedCountry.code;
+  function setPh(id,val){var el=$(id);if(el)el.placeholder=val}
+  setPh("#customerName",prof.customerPh);setPh("#debtCustomer",prof.debtPh);
+  setPh("#guestName",prof.guestPh);setPh("#gName",prof.goodsPh);
+  setPh("#debtNote",prof.debtNotePh);setPh("#supGood",prof.goodsPh.replace("e.g. ","e.g. "));
+  setPh("#cashCounted","e.g. "+prof.cashExample);
+  setPh("#prodName","e.g. "+prof.barcodeExample);
+  if(!prodEdited){
+    var pn=$("#prodName");if(pn)pn.value=prof.barcodeExample;
+    var pp=$("#prodPrice");if(pp&&document.activeElement!==pp)pp.value=prof.barcodePrice;
+    if(typeof updateBarcodePrice==="function")updateBarcodePrice();
+  }
+  if(PRODUCTS_KEY!==key){
+    PRODUCTS_KEY=key;PRODUCTS=prof.goods;
+    if(typeof sold!=="undefined"){sold=0;expected=0;profit=0}
+    if(typeof lastCash!=="undefined")lastCash=null;
+    if(typeof guests!=="undefined"){guests=0;entered=0;if(typeof hotelUpdate==="function")hotelUpdate()}
+    var cr=$("#cashResult");if(cr)cr.className="result";
+    var cc=$("#cashCounted");if(cc)cc.value="";
+    if(typeof renderProducts==="function")renderProducts();
+    var is=$("#itemsSold");if(is)is.textContent="0";
+    var me=$("#moneyExpected");if(me)me.textContent=fmtMoney(0);
+    var pm=$("#profitMade");if(pm)pm.textContent=fmtMoney(0);
+  }
+}
 var sold=0,expected=0,profit=0;
 function renderProducts(){
-  var sellGrid=$("#sellGrid");sellGrid.innerHTML="";
-  PRODUCTS.forEach(function(p){
+  var sellGrid=$("#sellGrid");if(!sellGrid)return;sellGrid.innerHTML="";
+  profileFor().goods.forEach(function(p){
     var b=document.createElement("button");b.type="button";b.className="sell-item";
     b.innerHTML='<svg class="ic"><use href="'+p.icon+'"/></svg><b>'+p.name+'</b><span>'+fmt(p.price)+' · '+t("tapSell")+'</span>';
     b.addEventListener("click",function(){
@@ -1877,13 +2037,14 @@ function renderProducts(){
       $("#itemsSold").textContent=sold;
       $("#moneyExpected").textContent=fmt(expected);
       $("#profitMade").textContent=fmt(profit);
+      if(typeof saveState==="function")saveState();
     });
     sellGrid.appendChild(b);
   });
 }
 renderProducts();
 $("#resetSell").addEventListener("click",function(){
-  sold=0;expected=0;profit=0;
+  sold=0;expected=0;profit=0;guests=0;entered=0;if(typeof hotelUpdate==="function")hotelUpdate();
   $("#itemsSold").textContent="0";$("#moneyExpected").textContent=fmt(0);$("#profitMade").textContent=fmt(0);
   lastCash=null;$("#cashResult").className="result";$("#cashCounted").value="";
 });
@@ -1974,10 +2135,24 @@ function renderCompare(){
 renderCompare();
 
 /* ---------- voice ---------- */
-function voiceDisplayText(){return moneyify(t("voiceQuote"))}
+function voiceAmounts(){
+  var prof=profileFor(),st=prof.stats;
+  if(typeof APP_STATE!=="undefined"&&APP_STATE&&typeof saleTotal==="function"){
+    var short=(APP_STATE.cash&&APP_STATE.cash.counted<APP_STATE.cash.expected)?(APP_STATE.cash.expected-APP_STATE.cash.counted):debtOwed();
+    return[saleTotal(),saleProfit(),short];
+  }
+  return[st[1],st[2],st[4]];
+}
+function voiceDisplayText(){
+  var amounts=voiceAmounts(),i=0;
+  return t("voiceQuote").replace(/₦\s?(\d{1,3}(?:[ ,]\d{3})+|\d+)|(\d{1,3}(?:[ ,]\d{3})+|\d+)\s?₦/g,function(){
+    return fmtMoney(amounts[Math.min(i++,amounts.length-1)]);
+  });
+}
 function voiceSpeechText(){
+  var amounts=voiceAmounts(),i=0;
   return t("voiceQuote").replace(/₦\s?(\d{1,3}(?:[ ,]\d{3})+|\d+)|(\d{1,3}(?:[ ,]\d{3})+|\d+)\s?₦/g,function(m,a,b){
-    var n=parseInt(String(a||b).replace(/[ ,]/g,""),10);
+    var n=amounts[Math.min(i++,amounts.length-1)];
     var num;
     try{num=new Intl.NumberFormat(curLocale()).format(n)}catch(e){num=String(n)}
     return num+" "+currencyName(currencyCode);
@@ -1999,21 +2174,16 @@ var APP_STATE=null, appTab="today", payMethod="cash", keyGiven=true, uidSeq=100;
 function uid(){return ++uidSeq}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function demoState(){
-  var goods=PRODUCTS.map(function(p,i){var qty=[24,18,30,12,48,40][i]||20;return{id:uid(),name:p.name,qty:qty,enteredQty:qty,cost:p.cost,price:p.price,icon:p.icon,barcode:"SM"+(100000000+hashCode(p.name.toLowerCase())%900000000)}});
-  var st={goods:goods,sales:[],debts:[],damages:[],activity:[],cash:null,
-    rooms:[
-      {id:uid(),no:"101",type:"Standard",price:25000,guest:"Mr Ade",paid:25000,key:true},
-      {id:uid(),no:"102",type:"Deluxe",price:40000,guest:"Mrs Bello",paid:40000,key:true},
-      {id:uid(),no:"103",type:"Standard",price:25000,guest:"",paid:0,key:false},
-      {id:uid(),no:"104",type:"Deluxe",price:40000,guest:"",paid:0,key:false},
-      {id:uid(),no:"105",type:"Family",price:55000,guest:"",paid:0,key:false},
-      {id:uid(),no:"106",type:"Standard",price:25000,guest:"",paid:0,key:false}
-    ],hotelPays:[],recordedGuests:2,peopleEntered:3,
-    yesterday:{sales:142300,salesCount:31,profit:28900,cashExpected:98400,cashCounted:98400,transfer:27500,debt:16400,damage:1500,hotelRooms:"4 / 6",hotelMoney:130000,recorded:7,entered:7,top:"Indomie carton × 9"}};
+  var prof=profileFor();
+  var goods=prof.goods.map(function(p){return{id:uid(),name:p.name,qty:p.qty,enteredQty:p.qty,cost:p.cost,price:p.price,icon:p.icon,barcode:"SM"+(100000000+hashCode(p.name.toLowerCase())%900000000)}});
+  var types=["Standard","Deluxe","Standard","Deluxe","Family","Standard"];
+  var rooms=prof.rooms.map(function(r,i){return{id:uid(),no:String(101+i),type:types[i],price:r[0],guest:r[1],paid:r[1]?r[0]:0,key:!!r[1]}});
+  var st={goods:goods,sales:[],debts:[],damages:[],activity:[],cash:null,rooms:rooms,
+    hotelPays:[],recordedGuests:2,peopleEntered:3,countryCode:selectedCountry.code,userEdited:false,yesterday:null,history:[]};
   st.history=makeDemoHistory();st.yesterday=st.history[st.history.length-1];
   return st;
 }
-function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[]}}
+function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[],countryCode:selectedCountry.code,userEdited:true}}
 function logAct(icon,text,amount){APP_STATE.activity.unshift({icon:icon,text:text,amount:amount||null});APP_STATE.activity=APP_STATE.activity.slice(0,14)}
 function saleTotal(){return APP_STATE.sales.reduce(function(a,s){return a+s.price},0)}
 function saleProfit(){return APP_STATE.sales.reduce(function(a,s){return a+(s.price-s.cost)},0)}
@@ -2037,9 +2207,10 @@ function appAlerts(){
 }
 function showAppTab(name){
   appTab=name;
+  if(name==="owners"&&typeof showCommView==="function")showCommView("chats");
   ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
   $$("[data-app-tab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-app-tab")===name)});
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0});
 }
 function recordSale(g,pay,customer,quiet){
   if(g.qty<=0)return false;
@@ -2106,20 +2277,28 @@ function renderApp(){
   }else{cr.className="result";cr.innerHTML=""}
   /* Goods */
   $("#stockValue").textContent=fmt(stockValue())+" at cost";
-  $("#stockList").innerHTML=APP_STATE.goods.length?APP_STATE.goods.map(function(g){
+  var stockQ=($("#stockSearch")?$("#stockSearch").value:"").trim().toLowerCase();
+  var stockShown=APP_STATE.goods.filter(function(g){return !stockQ||(g.name+" "+(g.barcode||"")).toLowerCase().indexOf(stockQ)>-1});
+  var sss=$("#stockSearchStatus");
+  if(sss)sss.textContent=stockQ?(stockShown.length?stockShown.length+" product(s) found for \""+stockQ+"\".":"No product found for \""+stockQ+"\" — try another name or barcode."):"";
+  $("#stockList").innerHTML=stockShown.length?stockShown.map(function(g){
     return'<div class="stock-row"><div><b>'+esc(g.name)+"</b><small>Cost "+fmt(g.cost)+" · Sell "+fmt(g.price)+" · "+esc(g.barcode||"")+"</small></div>"+
     '<div class="qty-ctl"><button type="button" data-stock="-1" data-id="'+g.id+'" aria-label="Remove one">−</button><b>'+g.qty+'</b><button type="button" data-stock="1" data-id="'+g.id+'" aria-label="Add one">+</button></div>'+
     "<div><small>Stock value</small><b>"+fmt(g.qty*g.cost)+'</b></div>'+
     '<button class="mini-btn danger" type="button" data-del-goods="'+g.id+'">Delete</button></div>'}).join("")
-    :'<p class="hint">No goods yet — add the first goods above.</p>';
+    :'<p class="hint">'+(APP_STATE.goods.length?"No stock matches your search. Clear the search to see all stock.":"No goods yet — add the first goods in New Goods.")+'</p>';
   var dsel=$("#dProduct"),dval=dsel.value;
   dsel.innerHTML=APP_STATE.goods.length?APP_STATE.goods.map(function(g){return'<option value="'+g.id+'">'+esc(g.name)+" ("+g.qty+" left)</option>"}).join(""):'<option value="">Add goods first</option>';
   if(dval)dsel.value=dval;
-  $("#damageList").innerHTML=APP_STATE.damages.map(function(d){
-    return'<li><svg class="ic"><use href="#i-damage"/></svg><span>'+esc(d.name)+" × "+d.qty+" — "+esc(d.reason)+"</span><b style='margin-inline-start:auto'>"+fmt(d.qty*d.cost)+"</b></li>"}).join("");
+  $("#damageList").innerHTML=APP_STATE.damages.length?APP_STATE.damages.map(function(d){
+    var proof=d.photo?'<img class="damage-thumb" src="'+d.photo+'" alt="Photo proof of damage to '+esc(d.name)+'">'
+      :d.photoProof?'<span class="pill">Photo proof on file</span>'
+      :'<span class="pill warn">No photo proof</span>';
+    return'<li><svg class="ic"><use href="#i-damage"/></svg><span>'+esc(d.name)+" × "+d.qty+" — "+esc(d.reason)+"<br>"+proof+"</span><b style='margin-inline-start:auto'>"+fmt(d.qty*d.cost)+"</b></li>"}).join("")
+    :'<li><svg class="ic"><use href="#i-check"/></svg><span>No damage recorded today.</span></li>';
   $("#debtList").innerHTML=APP_STATE.debts.length?APP_STATE.debts.map(function(d){
     return'<li><svg class="ic"><use href="#i-debt"/></svg><span><b>'+esc(d.customer)+"</b> — "+fmt(d.amount)+(d.note?" · "+esc(d.note):"")+(d.paid?" · PAID":"")+"</span>"+
-    (d.paid?"":'<button class="mini-btn" style="margin-inline-start:auto" type="button" data-pay-debt="'+d.id+'">Mark paid</button>')+"</li>"}).join("")
+    (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">Remind</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">Mark paid</button></span>')+"</li>"}).join("")
     :'<li><svg class="ic"><use href="#i-check"/></svg><span>Nobody owes you. Good.</span></li>';
   /* Hotel */
   $("#hotelSummaryLine").textContent=flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+" rooms occupied · "+fmt(hotelMoney())+" today";
@@ -2145,6 +2324,9 @@ function renderApp(){
     :'<p class="hint">No rooms yet — add your first room above.</p>';
   if(typeof renderHealth==="function")renderHealth();
   if(typeof renderPriceWatch==="function")renderPriceWatch();
+  if(typeof updateAboutNumbers==="function")updateAboutNumbers();
+  if(typeof updateVoiceText==="function")updateVoiceText();
+  if(typeof saveState==="function")saveState();
 }
 function appReportText(){
   var biz=$("#bizName").value||"My business";
@@ -2158,17 +2340,62 @@ function appReportText(){
 }
 function seedDemo(){
   APP_STATE=demoState();
-  var g=APP_STATE.goods;
+  var prof=profileFor(),g=APP_STATE.goods;
   recordSale(g[0],"cash","",true);recordSale(g[0],"cash","",true);
   recordSale(g[2],"transfer","",true);
-  recordSale(g[5],"debt","Mama Ngozi",true);
-  g[4].qty--;APP_STATE.damages.push({id:uid(),name:g[4].name,qty:1,reason:"Tin dented / spoiled",cost:g[4].cost});
-  logAct("#i-hotel","Room 102 checked in — Mrs Bello",40000);
-  logAct("#i-hotel","Room 101 checked in — Mr Ade",25000);
-  logAct("#i-cash","Sold Sugar 1kg (debt · Mama Ngozi)",1600);
-  logAct("#i-cash","Sold Groundnut oil 1L (transfer)",3400);
-  logAct("#i-cash","Sold Indomie carton × 2 (cash)",17000);
+  recordSale(g[5],"debt",prof.debtCustomer,true);
+  g[4].qty--;APP_STATE.damages.push({id:uid(),name:g[4].name,qty:1,reason:prof.damageReason,cost:g[4].cost,photoProof:true});
+  logAct("#i-hotel","Room 102 checked in — "+APP_STATE.rooms[1].guest,APP_STATE.rooms[1].paid);
+  logAct("#i-hotel","Room 101 checked in — "+APP_STATE.rooms[0].guest,APP_STATE.rooms[0].paid);
+  logAct("#i-cash","Sold "+g[5].name+" (debt · "+prof.debtCustomer+")",g[5].price);
+  logAct("#i-cash","Sold "+g[2].name+" (transfer)",g[2].price);
+  logAct("#i-cash","Sold "+g[0].name+" × 2 (cash)",g[0].price*2);
 }
+function maybeReseedForCountry(){
+  if(!APP_STATE)return;
+  if(APP_STATE.countryCode!==selectedCountry.code){
+    if(!APP_STATE.userEdited){seedDemo()}
+    else{APP_STATE.countryCode=selectedCountry.code}
+    if(typeof COMM!=="undefined"&&COMM.country!==selectedCountry.code){
+      COMM.friends={};COMM.social={};COMM.joined={};COMM.meetings=null;COMM.threads={};COMM.ai=null;
+    }
+  }
+  renderApp();
+  if(typeof renderCommunity==="function")renderCommunity();
+}
+/* stock search + photo stock check */
+$("#stockSearch").addEventListener("input",function(){renderApp()});
+var STOCK_CHECK={items:[],photo:null};
+$("#stockCheckBtn").addEventListener("click",function(){
+  var pool=APP_STATE.goods.slice();
+  if(!pool.length){$("#stockCheckStatus").textContent="Add goods in New Goods first, then start a photo check.";return}
+  pool.sort(function(){return Math.random()-0.5});
+  STOCK_CHECK.items=pool.slice(0,Math.min(5,pool.length)).map(function(g){return{name:g.name,qty:g.qty}});
+  STOCK_CHECK.photo=null;
+  $("#stockCheckPhoto").value="";
+  var prev=$("#stockCheckPreview");prev.hidden=true;prev.removeAttribute("src");
+  $("#stockCheckList").innerHTML=STOCK_CHECK.items.map(function(it){
+    return'<li><svg class="ic"><use href="#i-box"/></svg><span>Count: '+esc(it.name)+'</span><b>App says '+it.qty+'</b></li>'}).join("");
+  $("#stockCheckBox").hidden=false;
+  $("#stockCheckStatus").textContent="Count these "+STOCK_CHECK.items.length+" item(s) now and add a photo of them together.";
+});
+$("#stockCheckPhoto").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  readPhotoDownscaled(file,function(data){
+    STOCK_CHECK.photo=data;
+    var prev=$("#stockCheckPreview");
+    if(data){prev.src=data;prev.hidden=false;$("#stockCheckStatus").textContent="Photo added. Now confirm the count."}
+  });
+});
+$("#stockCheckConfirm").addEventListener("click",function(){
+  if(!STOCK_CHECK.items.length){$("#stockCheckStatus").textContent="Start the photo check first.";return}
+  if(!STOCK_CHECK.photo){$("#stockCheckStatus").textContent="Add the photo first — the photo is the proof of this count.";$("#stockCheckPhoto").focus();return}
+  logAct("#i-camera","Photo stock check confirmed: "+STOCK_CHECK.items.map(function(it){return it.name+" × "+it.qty}).join(", "),null);
+  $("#stockCheckStatus").textContent="Photo stock check recorded with photo proof. Owner can see it in Today's activity.";
+  $("#stockCheckBox").hidden=true;STOCK_CHECK.items=[];STOCK_CHECK.photo=null;
+  renderApp();
+});
+$("#bizName").addEventListener("input",function(){if(typeof saveState==="function")saveState()});
 /* tab navigation */
 $$("[data-app-tab]").forEach(function(b){b.addEventListener("click",function(){showAppTab(b.getAttribute("data-app-tab"))})});
 $$("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showAppTab(b.getAttribute("data-goto"))})});
@@ -2198,6 +2425,7 @@ $("#addGoodsForm").addEventListener("submit",function(e){
   var existing=APP_STATE.goods.filter(function(g){return g.name.toLowerCase()===name.toLowerCase()})[0];
   if(existing){existing.qty+=qty;existing.enteredQty+=qty;existing.cost=cost;existing.price=price;existing.barcode=code}
   else APP_STATE.goods.push({id:uid(),name:name,qty:qty,enteredQty:qty,cost:cost,price:price,icon:"#i-box",barcode:code});
+  APP_STATE.userEdited=true;
   logAct("#i-box","Goods entered: "+name+" × "+qty,qty*cost);
   /* free barcode label */
   $("#appBcName").textContent=name;$("#appBcCode").textContent=code;$("#appBcPrice").textContent=fmt(price);
@@ -2208,27 +2436,74 @@ $("#addGoodsForm").addEventListener("submit",function(e){
   $("#appBarcodeLabel").hidden=false;
   e.target.reset();$("#gQty").value=10;renderApp();
 });
+var pendingDamagePhoto=null;
+function readPhotoDownscaled(file,done){
+  if(!file){done(null);return}
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var scale=Math.min(1,320/Math.max(img.width,img.height));
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        done(canvas.toDataURL("image/jpeg",0.72));
+      }catch(err){done(reader.result)}
+    };
+    img.onerror=function(){done(reader.result)};
+    img.src=reader.result;
+  };
+  reader.onerror=function(){done(null)};
+  reader.readAsDataURL(file);
+}
+$("#dPhoto").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  readPhotoDownscaled(file,function(data){
+    pendingDamagePhoto=data;
+    var prev=$("#dPhotoPreview");
+    if(data){prev.src=data;prev.hidden=false}else{prev.hidden=true;prev.removeAttribute("src")}
+  });
+});
 $("#damageForm").addEventListener("submit",function(e){
   e.preventDefault();
   var g=APP_STATE.goods.filter(function(x){return String(x.id)===$("#dProduct").value})[0];if(!g)return;
   var qty=Math.min(g.qty,Math.max(1,parseInt($("#dQty").value,10)||1));
   var reason=$("#dReason").value.trim()||"Damaged";
-  g.qty-=qty;APP_STATE.damages.unshift({id:uid(),name:g.name,qty:qty,reason:reason,cost:g.cost});
-  logAct("#i-damage","Damage: "+g.name+" × "+qty+" — "+reason,qty*g.cost);
-  e.target.reset();$("#dQty").value=1;renderApp();
+  APP_STATE.userEdited=true;
+  g.qty-=qty;APP_STATE.damages.unshift({id:uid(),name:g.name,qty:qty,reason:reason,cost:g.cost,photo:pendingDamagePhoto||null,photoProof:!!pendingDamagePhoto});
+  logAct("#i-damage","Damage: "+g.name+" × "+qty+" — "+reason+(pendingDamagePhoto?" (photo proof)":" (no photo proof)"),qty*g.cost);
+  pendingDamagePhoto=null;
+  e.target.reset();$("#dQty").value=1;
+  var prev=$("#dPhotoPreview");prev.hidden=true;prev.removeAttribute("src");
+  renderApp();
 });
 $("#debtForm").addEventListener("submit",function(e){
   e.preventDefault();
   var cust=$("#debtCustomer").value.trim(),amt=parseFloat($("#debtAmount").value)||0;if(!cust||amt<=0)return;
+  APP_STATE.userEdited=true;
   APP_STATE.debts.unshift({id:uid(),customer:cust,amount:amt,note:$("#debtNote").value.trim(),paid:false});
   logAct("#i-debt","Debt added: "+cust,amt);e.target.reset();renderApp();
 });
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-stock],[data-del-goods],[data-pay-debt],[data-checkout],[data-del-room]"):null;
+  var el=e.target.closest?e.target.closest("[data-stock],[data-del-goods],[data-pay-debt],[data-remind-debt],[data-checkout],[data-del-room]"):null;
   if(!el||!APP_STATE)return;
   if(el.hasAttribute("data-stock")){var g=APP_STATE.goods.filter(function(x){return String(x.id)===el.getAttribute("data-id")})[0];
     if(g){var d=parseInt(el.getAttribute("data-stock"),10);g.qty=Math.max(0,g.qty+d);if(d>0)g.enteredQty+=d;renderApp()}}
   else if(el.hasAttribute("data-del-goods")){APP_STATE.goods=APP_STATE.goods.filter(function(x){return String(x.id)!==el.getAttribute("data-del-goods")});renderApp()}
+  else if(el.hasAttribute("data-remind-debt")){
+    var rd=APP_STATE.debts.filter(function(x){return String(x.id)===el.getAttribute("data-remind-debt")})[0];
+    if(rd){
+      var biz=($("#bizName").value||"our shop").trim();
+      var msg="Hello "+rd.customer+", friendly reminder from "+biz+": you owe "+fmt(rd.amount)+(rd.note?" for "+rd.note:"")+". Please pay when you can, or tell us the day you will pay. Thank you.";
+      logAct("#i-debt","Reminder prepared for "+rd.customer,rd.amount);
+      renderApp();
+      copyText(msg,function(ok){
+        $("#debtStatus").textContent=ok?("Reminder for "+rd.customer+" copied — paste it into WhatsApp, SMS or any chat to send it.")
+          :("Reminder: "+msg);
+      });
+    }
+  }
   else if(el.hasAttribute("data-pay-debt")){var db=APP_STATE.debts.filter(function(x){return String(x.id)===el.getAttribute("data-pay-debt")})[0];
     if(db){db.paid=true;logAct("#i-check","Debt paid: "+db.customer,db.amount);renderApp()}}
   else if(el.hasAttribute("data-checkout")){var r=APP_STATE.rooms.filter(function(x){return String(x.id)===el.getAttribute("data-checkout")})[0];
@@ -2247,6 +2522,7 @@ $("#checkinForm").addEventListener("submit",function(e){
   e.preventDefault();
   var r=APP_STATE.rooms.filter(function(x){return String(x.id)===$("#guestRoom").value})[0];
   var guest=$("#guestName").value.trim();if(!r||!guest)return;
+  APP_STATE.userEdited=true;
   r.guest=guest;r.paid=parseFloat($("#guestPaid").value)||0;r.key=keyGiven;
   APP_STATE.recordedGuests++;
   logAct("#i-key","Room "+r.no+" checked in — "+guest,r.paid);
@@ -2255,6 +2531,7 @@ $("#checkinForm").addEventListener("submit",function(e){
 $("#addRoomForm").addEventListener("submit",function(e){
   e.preventDefault();
   var no=$("#roomNo").value.trim();if(!no)return;
+  APP_STATE.userEdited=true;
   APP_STATE.rooms.push({id:uid(),no:no,type:$("#roomType").value.trim()||"Room",price:parseFloat($("#roomPrice").value)||0,guest:"",paid:0,key:false});
   logAct("#i-hotel","Room "+no+" added",null);e.target.reset();renderApp();
 });
@@ -2269,13 +2546,27 @@ $("#resetToday").addEventListener("click",function(){
   APP_STATE.peopleEntered=occupied();APP_STATE.recordedGuests=occupied();
   APP_STATE.activity=[];logAct("#i-home","New day started",null);renderApp();
 });
-$("#clearDemo").addEventListener("click",function(){APP_STATE=emptyState();$("#bizName").value="My Business";logAct("#i-home","Demo cleared — enter your own business",null);renderApp()});
+$("#clearDemo").addEventListener("click",function(){
+  APP_STATE=emptyState();$("#bizName").value="My Business";
+  sold=0;expected=0;profit=0;guests=0;entered=0;lastCash=null;
+  $("#itemsSold").textContent="0";$("#moneyExpected").textContent=fmt(0);$("#profitMade").textContent=fmt(0);
+  if(typeof hotelUpdate==="function")hotelUpdate();
+  logAct("#i-home","Demo cleared — enter your own business",null);renderApp();
+  if(typeof saveState==="function")saveState();
+});
 $("#restoreDemo").addEventListener("click",function(){seedDemo();$("#bizName").value="My Shop & Hotel";renderApp()});
-$("#appVoiceBtn").addEventListener("click",function(){
-  if(!("speechSynthesis" in window))return;
+function speakText(text,statusEl){
+  if(statusEl)statusEl.textContent=text;
+  if(!("speechSynthesis" in window)){
+    if(statusEl)statusEl.textContent="Voice is not available on this device. Report: "+text;
+    return;
+  }
   window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(appReportText().replace(/\n/g,". "));
+  var u=new SpeechSynthesisUtterance(text.replace(/\n/g,". "));
   u.lang=current.speech;u.rate=.95;window.speechSynthesis.speak(u);
+}
+$("#appVoiceBtn").addEventListener("click",function(){
+  speakText(appReportText(),$("#voiceStatus"));
 });
 $("#downloadReport").addEventListener("click",function(){
   var blob=new Blob([appReportText()],{type:"text/plain;charset=utf-8"});
@@ -2284,8 +2575,7 @@ $("#downloadReport").addEventListener("click",function(){
 });
 function yesterdayText(){return reportText()}
 $("#yesterdayVoice").addEventListener("click",function(){
-  if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(yesterdayText());u.lang=current.speech;u.rate=.95;window.speechSynthesis.speak(u);});
+  speakText(yesterdayText(),$("#reportSub"));});
 $("#yesterdayDownload").addEventListener("click",function(){
   var blob=new Blob([yesterdayText()],{type:"text/plain;charset=utf-8"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sales-monitor-report-days.txt";
@@ -2325,11 +2615,11 @@ function buildOwners(){
   COMM.owners=names.map(function(n,i){return{id:"o"+(i+1),name:n[0],biz:n[1],type:n[2],socials:ownerSocials[i%ownerSocials.length]}});
   COMM.country=selectedCountry.code;
   COMM.threads.circle=[
-    {from:COMM.owners[0].name,text:"Good morning owners. My supplier raised cooking oil again. How are you handling it?"},
+    {from:COMM.owners[0].name,text:"Good morning owners. My supplier raised prices again. How are you handling it?"},
     {from:COMM.owners[2].name,text:"I compare three suppliers every Monday now, and I buy small-small before festive season."},
-    {from:COMM.owners[1].name,text:"Ask me for wholesale drink prices before Friday — bulk price is better this week."}
+    {from:COMM.owners[1].name,text:"Ask me for wholesale prices before Friday — bulk price is better this week."}
   ];
-  if(!COMM.threads.self)COMM.threads.self=[{from:"me",text:"Note to myself: check rice and oil prices before Friday."}];
+  if(!COMM.threads.self)COMM.threads.self=[{from:"me",text:"Note to myself: check supplier prices before Friday."}];
 }
 function ownerById(id){return COMM.owners.filter(function(o){return o.id===id})[0]}
 function threadTitle(id){
@@ -2366,6 +2656,7 @@ function renderThread(){
     :"One-to-one chat with your friend.";
   log.innerHTML=(COMM.threads[COMM.thread]||[]).map(msgHtml).join("");
   log.scrollTop=log.scrollHeight;
+  if(typeof saveState==="function")saveState();
 }
 function openThread(id){
   COMM.thread=id;
@@ -2454,13 +2745,26 @@ function seedMeetings(){
   var a=new Date();a.setDate(a.getDate()+3);
   var b=new Date();b.setDate(b.getDate()+7);
   COMM.meetings=[
-    {id:"m1",title:"Owners price-watch meeting",date:a.toISOString().slice(0,10),time:"17:00",place:"Online voice call",invite:"All owners",notes:"Rice, oil and fuel prices — best supplier this week",going:12},
+    {id:"m1",title:"Owners price-watch meeting",date:a.toISOString().slice(0,10),time:"17:00",place:"Online voice call",invite:"All owners",notes:"Goods and fuel prices — best supplier this week",going:12},
     {id:"m2",title:"Hotel owners meetup",date:b.toISOString().slice(0,10),time:"16:00",place:"Online voice call",invite:"Hotel owners",notes:"Weekend occupancy and guest guard tips",going:6}
   ];
 }
 function meetingWhen(m){
   var d=new Date(m.date+"T"+(m.time||"17:00")+":00");
   return isNaN(d)?m.date+" "+m.time:fmtDate(d)+" · "+m.time;
+}
+function setMeetingDate(d){
+  var input=$("#mDate");if(!input)return;
+  input.min=isoDate(new Date());
+  input.value=isoDate(d);
+  var txt=$("#mDateText");
+  if(txt)txt.textContent="Meeting day: "+fmtDate(d)+" — change it above if you want another day.";
+}
+function prefillMeetingDate(){
+  var input=$("#mDate");if(!input)return;
+  input.min=isoDate(new Date());
+  if(!input.value){var d=new Date();d.setDate(d.getDate()+1);setMeetingDate(d)}
+  else{var txt=$("#mDateText");if(txt&&!txt.textContent)txt.textContent="Meeting day: "+prettyDate(input.value)+"."}
 }
 function renderMeetings(){
   var el=$("#meetingList");if(!el)return;
@@ -2581,7 +2885,15 @@ zh:{title:"AI 业务健康",sub:"您今天的业务情况 — 销售、利润、
 };
 function ht(){return HEALTH_T[current.code]||HEALTH_T.en}
 function htpl(s,vars){Object.keys(vars||{}).forEach(function(k){s=s.split("{"+k+"}").join(vars[k])});return s}
+var HEALTH_CACHE={key:"",data:null};
 function healthData(){
+  var cacheKey=[saleTotal(),saleProfit(),stockValue(),debtOwed(),damageValue(),
+    APP_STATE.peopleEntered,APP_STATE.recordedGuests,
+    APP_STATE.cash?APP_STATE.cash.counted+"/"+APP_STATE.cash.expected:"nocash",
+    APP_STATE.goods.map(function(g){return g.name+":"+g.qty+":"+g.cost+":"+g.price}).join(","),
+    APP_STATE.yesterday?APP_STATE.yesterday.sales:0,(APP_STATE.history||[]).length,
+    current.code,currencyCode].join("|");
+  if(HEALTH_CACHE.key===cacheKey&&HEALTH_CACHE.data)return HEALTH_CACHE.data;
   var sales=saleTotal(),profit=saleProfit(),y=APP_STATE.yesterday;
   var hist=(APP_STATE.history||[]).slice(-7);
   var weekAvg=hist.length?hist.reduce(function(a,d){return a+d.sales},0)/hist.length:0;
@@ -2622,10 +2934,12 @@ function healthData(){
   if(best)actions.push(htpl(ht().aPush,{name:best.name}));
   if(!APP_STATE.cash)actions.push(ht().aClose);
   if(!goods.length)actions.push(ht().aGoods);
-  return{score:score,sales:sales,profit:profit,owed:owed,weekAvg:weekAvg,cashNote:cashNote,best:best,weakest:weakest,
+  var result={score:score,sales:sales,profit:profit,owed:owed,weekAvg:weekAvg,cashNote:cashNote,best:best,weakest:weakest,
     warnings:warnings.slice(0,5),actions:actions.slice(0,4),
     parts:[[ht().sales,salesScore,25,fmt(sales)],[ht().profit,profitScore,25,fmt(profit)],
       [ht().stock,stockScore,20,fmt(stockValue())],[ht().debt,debtScore,15,fmt(owed)],[ht().cash,cashScore,15,cashNote]]};
+  HEALTH_CACHE={key:cacheKey,data:result};
+  return result;
 }
 function pctChange(now,before){
   if(!before)return null;
@@ -2725,7 +3039,7 @@ function aiAnswer(raw){
     var low=goods.slice().sort(function(a,b){return a.qty-b.qty}).slice(0,4);
     if(!low.length)return "Add your goods in **New Goods** first — then I will tell you exactly what to reorder.";
     return "**Stock plan:**\n"+low.map(function(g){return "• **"+g.name+"** — "+g.qty+" left, margin "+marginPct(g)+"%"+(g.qty<=5?", reorder now":"")}).join("\n")
-      +"\nBuy fast, high-margin goods first. Before festive season, add extra rice, oil and drinks if storage is dry and safe.";
+      +"\nBuy fast, high-margin goods first. Before busy season, add extra fast-selling goods if storage is dry and safe.";
   }
   if(/profit|margin|earn more/.test(q)){
     if(!goods.length)return "Add goods with cost and selling price in **New Goods**, and I will show your profit margin on each one.";
@@ -2767,13 +3081,14 @@ function aiAnswer(raw){
     lines.push("Advice, not a guarantee — confirm with three suppliers before you buy big.");
     return lines.join("\n");
   }
-  return "I can help with **price increases, market trends, seasonal demand, supplier comparison, stock, profit, hotel, debt and your best business plan** — using the goods and sales you entered.\nTry: “Which goods might likely increase?”, “Rice price watch”, “What should I stock?” or “How is my business doing?”";
+  return "I can help with **price increases, market trends, seasonal demand, supplier comparison, stock, profit, hotel, debt and your best business plan** — using the goods and sales you entered.\nTry: “Which goods might likely increase?”, “Price-increase watch”, “What should I stock?” or “How is my business doing?”";
 }
 function renderAi(){
   var log=$("#aiLog");if(!log)return;
   if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:"Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee."}];
   log.innerHTML=COMM.ai.map(msgHtml).join("");
   log.scrollTop=log.scrollHeight;
+  if(typeof saveState==="function")saveState();
 }
 function askAi(text){
   if(!text.trim())return;
@@ -2787,6 +3102,7 @@ function showCommView(view){
   ["chats","find","meetings","ai"].forEach(function(v){var el=$("#comm-"+v);if(el)el.hidden=v!==view});
   $$("[data-comm-view]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-comm-view")===view)});
   if(view==="ai"){renderHealth();renderTrends();renderPriceWatch();renderAi()}
+  if(view==="meetings")prefillMeetingDate();
 }
 function renderCommunity(){
   if(!COMM||!$("#convList"))return;
@@ -2798,8 +3114,14 @@ function renderCommunity(){
 /* community bindings */
 $$("[data-comm-view]").forEach(function(b){b.addEventListener("click",function(){showCommView(b.getAttribute("data-comm-view"))})});
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-conv],[data-add-friend],[data-msg-friend],[data-social-connect],[data-join-meeting],[data-ics-meeting],[data-copy-meeting],[data-ai-q],[data-health-link]"):null;
+  var el=e.target.closest?e.target.closest("[data-conv],[data-add-friend],[data-msg-friend],[data-social-connect],[data-join-meeting],[data-ics-meeting],[data-copy-meeting],[data-ai-q],[data-health-link],[data-meet-when]"):null;
   if(!el)return;
+  if(el.hasAttribute("data-meet-when")){
+    var when=el.getAttribute("data-meet-when"),d=new Date();
+    if(when==="sat"){var add=(6-d.getDay()+7)%7;if(add===0)add=7;d.setDate(d.getDate()+add)}
+    else d.setDate(d.getDate()+parseInt(when,10));
+    setMeetingDate(d);return;
+  }
   if(el.hasAttribute("data-health-link")){showAppTab("owners");showCommView("ai");return}
   if(el.hasAttribute("data-ai-q")){askAi(el.getAttribute("data-ai-q"));return}
   if(el.hasAttribute("data-conv")){
@@ -2851,6 +3173,9 @@ $("#copySocialInvite").addEventListener("click",function(){
     $("#socialStatus").textContent=ok?"Invite copied — paste it to your friend on Facebook, WhatsApp or any social media.":"Copy failed — write your friend a short invite to join Sales Monitor AI.";
   });
 });
+$("#mDate").addEventListener("change",function(){
+  if(this.value)$("#mDateText").textContent="Meeting day: "+prettyDate(this.value)+".";
+});
 $("#meetingForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(!COMM.meetings)seedMeetings();
@@ -2860,9 +3185,10 @@ $("#meetingForm").addEventListener("submit",function(e){
   COMM.meetings.unshift(m);COMM.joined[m.id]=true;
   if(!COMM.threads.circle)COMM.threads.circle=[];
   COMM.threads.circle.push({from:"me",text:"Meeting organised: "+m.title+" — "+meetingWhen(m)+" at "+m.place+". Invited: "+m.invite+(m.notes?". Discuss: "+m.notes:"")});
-  e.target.reset();$("#mTime").value="17:00";
+  e.target.reset();$("#mTime").value="17:00";prefillMeetingDate();
   $("#meetingStatus").textContent="Meeting created and announced in Owners Circle. Download the calendar file or copy the invite below.";
   renderMeetings();renderConvList();
+  if(typeof saveState==="function")saveState();
 });
 $("#aiForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -2884,10 +3210,7 @@ $("#supplierForm").addEventListener("submit",function(e){
     +" against "+esc(worst[0])+" ("+fmt(worst[1])+"). Before you pay, add transport and loading, check expiry dates, quality and credit days — landed price is the true price. Advice, not a guarantee.</span>";
 });
 $("#healthVoice").addEventListener("click",function(){
-  if(!("speechSynthesis" in window))return;
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(healthText().replace(/\n/g,". "));
-  u.lang=current.speech;u.rate=.95;window.speechSynthesis.speak(u);
+  speakText(healthText(),$("#healthCompare"));
 });
 
 
@@ -2899,22 +3222,25 @@ function prettyDate(iso){
   return isNaN(d)?iso:d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 }
 function makeDemoHistory(){
-  var out=[],tops=["Indomie carton","Rice 5kg","Groundnut oil 1L","Sugar 1kg","Soft drink crate","Milk tin"];
+  var prof=profileFor(),out=[],tops=prof.goods.map(function(g){return g.name});
+  function roundNice(n){var step=prof.dailySales>=10000?100:prof.dailySales>=1000?10:1;return Math.round(n/step)*step}
   for(var i=30;i>=1;i--){
     var d=new Date();d.setDate(d.getDate()-i);
     var dow=d.getDay();
     var wave=1+((i*37)%23-11)/60+(dow===5||dow===6?0.22:dow===0?-0.12:0);
-    var sales=Math.round(128000*wave/100)*100;
-    var profit=Math.round(sales*0.205/100)*100;
-    var transfer=Math.round(sales*0.2/100)*100;
-    var debt=Math.round(sales*0.11/100)*100;
+    var sales=roundNice(prof.dailySales*wave);
+    var profit=roundNice(sales*0.205);
+    var transfer=roundNice(sales*0.2);
+    var debt=roundNice(sales*0.11);
     var cashExpected=sales-transfer-debt;
-    var short=(i%9===4)?3500:0;
-    out.push({date:isoDate(d),sales:sales,salesCount:Math.round(sales/4600),profit:profit,
+    var short=(i%9===4)?prof.short:0;
+    var roomsUsed=3+(i%4);
+    out.push({date:isoDate(d),sales:sales,salesCount:Math.max(1,Math.round(sales/prof.avgTicket)),profit:profit,
       cashExpected:cashExpected,cashCounted:cashExpected-short,transfer:transfer,debt:debt,
-      debtOwed:18000+((i*53)%17)*1400,damage:(i%6===2)?1500:0,
-      stock:385000+((i*29)%19)*6500,
-      hotelRooms:(3+(i%4))+" / 6",hotelMoney:(3+(i%4))*30000,
+      debtOwed:roundNice(prof.debtBase*(1+((i*53)%17)/22)),
+      damage:(i%6===2)?roundNice(prof.goods[4].cost):0,
+      stock:roundNice(prof.stockBase*(1+((i*29)%19)/55)),
+      hotelRooms:roomsUsed+" / 6",hotelMoney:roomsUsed*prof.hotelPerRoom,
       recorded:5+(i%4),entered:5+(i%4)+((i%11===5)?1:0),top:tops[i%tops.length]});
   }
   return out;
@@ -2973,7 +3299,8 @@ function renderReports(){
   });
   var list=periodEntries();
   var titles={yesterday:"Yesterday",week:"Last 7 days",month:"Last 30 days",choose:"Chosen day",compare:"Compare two days"};
-  $("#reportTitle").textContent=titles[REPORT.view]+(list.length===1?" — "+dayLabel(list[0]):"");
+  $("#reportTitle").textContent=titles[REPORT.view]+(list.length===1?" — "+dayLabel(list[0])
+    :(REPORT.view==="compare"&&list.length===2?" — "+dayLabel(list[0])+"  vs  "+dayLabel(list[1]):""));
   if(!list.length){
     $("#reportSub").textContent=REPORT.view==="choose"
       ?"No record for "+prettyDate(REPORT.date)+". Days appear here after you close each day with Start a new day."
@@ -2985,14 +3312,31 @@ function renderReports(){
   var sales=sumOf(list,"sales"),profit=sumOf(list,"profit"),hotel=sumOf(list,"hotelMoney");
   var latest=list[list.length-1];
   var bestDay=list.slice().sort(function(a,b){return b.sales-a.sales})[0];
-  $("#reportSub").textContent=list.length===1
-    ?"Sales, profit, stock, debt, cash and hotel for this day."
-    :list.length+" closed days · average sales "+fmt(Math.round(sales/list.length))+" a day · best day "+prettyDate(bestDay.date)+" ("+fmt(bestDay.sales)+").";
-  $("#reportSummary").innerHTML=
-    summaryCard("#i-cash","Sales",fmt(sales),sumOf(list,"salesCount")+" sales")
-    +summaryCard("#i-profit","Profit",fmt(profit),sales?Math.round(profit/sales*100)+"% of sales":"")
-    +summaryCard("#i-box","Stock value",fmt(latest.stock||0),"at cost, latest day")
-    +summaryCard("#i-debt","Debt owed",fmt(latest.debtOwed||0),"debt given "+fmt(sumOf(list,"debt")));
+  if(REPORT.view==="compare"&&list.length===2){
+    var a0=list[0],b0=list[1];
+    var pct0=a0.sales?Math.round((b0.sales-a0.sales)/a0.sales*100):0;
+    $("#reportSub").textContent="Second day ("+dayLabel(b0)+") compared with first day ("+dayLabel(a0)+"): sales "
+      +(pct0>0?"up "+pct0+"%":pct0<0?"down "+Math.abs(pct0)+"%":"the same")+". Cards below show the second day, with the change from the first day.";
+    function changeSub(key,money){
+      var diff=(b0[key]||0)-(a0[key]||0);
+      var f=money?fmt:function(n){return String(n)};
+      return (diff>0?f(diff)+" more than first day":diff<0?f(Math.abs(diff))+" less than first day":"same as first day");
+    }
+    $("#reportSummary").innerHTML=
+      summaryCard("#i-cash","Sales — second day",fmt(b0.sales),changeSub("sales",true))
+      +summaryCard("#i-profit","Profit — second day",fmt(b0.profit),changeSub("profit",true))
+      +summaryCard("#i-box","Stock value — second day",fmt(b0.stock||0),changeSub("stock",true))
+      +summaryCard("#i-debt","Debt owed — second day",fmt(b0.debtOwed||0),changeSub("debtOwed",true));
+  }else{
+    $("#reportSub").textContent=list.length===1
+      ?"Sales, profit, stock, debt, cash and hotel for this day."
+      :list.length+" closed days · average sales "+fmt(Math.round(sales/list.length))+" a day · best day "+prettyDate(bestDay.date)+" ("+fmt(bestDay.sales)+").";
+    $("#reportSummary").innerHTML=
+      summaryCard("#i-cash","Sales",fmt(sales),sumOf(list,"salesCount")+" sales")
+      +summaryCard("#i-profit","Profit",fmt(profit),sales?Math.round(profit/sales*100)+"% of sales":"")
+      +summaryCard("#i-box","Stock value",fmt(latest.stock||0),"at cost, latest day")
+      +summaryCard("#i-debt","Debt owed",fmt(latest.debtOwed||0),"debt given "+fmt(sumOf(list,"debt")));
+  }
   /* chart for periods */
   var showChart=list.length>1&&REPORT.view!=="compare";
   $("#reportChartWrap").hidden=!showChart;
@@ -3010,12 +3354,13 @@ function renderReports(){
       var diff=(b[key]||0)-(a[key]||0);
       var pct=a[key]?Math.round(diff/a[key]*100):0;
       var f=money?fmt:function(n){return String(n)};
-      return[label,f(a[key]||0)+" → "+f(b[key]||0)+" ("+(diff>=0?"+":"−")+f(Math.abs(diff))+(a[key]?", "+(pct>=0?"+":"")+pct+"%":"")+")"];
+      var change=diff>0?f(diff)+" more":diff<0?f(Math.abs(diff))+" less":"no change";
+      return[label+" — second day vs first",f(a[key]||0)+" on first day → "+f(b[key]||0)+" on second day ("+change+(a[key]&&diff!==0?", "+(pct>0?"+":"")+pct+"%":"")+")"];
     }
     lines=[["First day",dayLabel(a)],["Second day",dayLabel(b)],
       cmp("Sales","sales",true),cmp("Profit","profit",true),cmp("Stock value","stock",true),
       cmp("Debt owed","debtOwed",true),cmp("Debt given","debt",true),cmp("Damage","damage",true),
-      cmp("Hotel money","hotelMoney",true),["Hotel rooms",a.hotelRooms+" → "+b.hotelRooms]];
+      cmp("Hotel money","hotelMoney",true),["Hotel rooms — second day vs first",a.hotelRooms+" on first day → "+b.hotelRooms+" on second day"]];
   }else if(list.length===1){
     var y=list[0];
     lines=[["Sold",fmt(y.sales)+" ("+y.salesCount+" sales)"],["Best seller",y.top||"—"],["Owner profit",fmt(y.profit)],
@@ -3033,12 +3378,33 @@ function renderReports(){
       ["Damage (total)",fmt(sumOf(list,"damage"))],["Hotel money (total)",fmt(hotel)]];
   }
   $("#reportDayLines").innerHTML=lines.map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
-  /* compared with today */
-  var t=todayEntry(),base=REPORT.view==="compare"?list[0]:latest;
-  $("#yesterdayCompare").innerHTML=[["Sales",fmt(base.sales)+" → "+fmt(t.sales)],
-    ["Profit",fmt(base.profit)+" → "+fmt(t.profit)],["Hotel money",fmt(base.hotelMoney)+" → "+fmt(t.hotelMoney)],
-    ["Debt owed",fmt(base.debtOwed||0)+" → "+fmt(t.debtOwed)]]
-    .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  /* compared with today (live, so far) — or, in compare view, first vs second */
+  var t=todayEntry();
+  var cmpTitle=$("#yesterdayCompareTitle");
+  function vsLine(label,before,after,beforeName,afterName){
+    var diff=after-before;
+    var pct=before?Math.round(diff/before*100):0;
+    var change=diff>0?fmt(diff)+" more":diff<0?fmt(Math.abs(diff))+" less":"no change yet";
+    return[label,fmt(before)+" "+beforeName+" → "+fmt(after)+" "+afterName+" ("+change+(before&&diff!==0?", "+(pct>0?"+":"")+pct+"%":"")+")"];
+  }
+  if(REPORT.view==="compare"&&list.length===2){
+    if(cmpTitle)cmpTitle.textContent="What changed: first day → second day";
+    $("#yesterdayCompare").innerHTML=[
+      vsLine("Sales",list[0].sales,list[1].sales,"first day","second day"),
+      vsLine("Profit",list[0].profit,list[1].profit,"first day","second day"),
+      vsLine("Hotel money",list[0].hotelMoney,list[1].hotelMoney,"first day","second day"),
+      vsLine("Debt owed",list[0].debtOwed||0,list[1].debtOwed||0,"first day","second day")]
+      .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  }else{
+    var baseName=REPORT.view==="yesterday"?"yesterday":list.length===1?"that day":"latest closed day";
+    if(cmpTitle)cmpTitle.textContent="Compared with today so far";
+    $("#yesterdayCompare").innerHTML=[
+      vsLine("Sales",latest.sales,t.sales,baseName,"today so far"),
+      vsLine("Profit",latest.profit,t.profit,baseName,"today so far"),
+      vsLine("Hotel money",latest.hotelMoney,t.hotelMoney,baseName,"today so far"),
+      vsLine("Debt owed",latest.debtOwed||0,t.debtOwed,baseName,"today so far")]
+      .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
+  }
   var alerts=[];
   var shortDays=list.filter(function(e){return e.cashCounted<e.cashExpected});
   if(shortDays.length)alerts.push(shortDays.length+" day(s) cash was short — total "+fmt(shortDays.reduce(function(s,e){return s+(e.cashExpected-e.cashCounted)},0))+".");
@@ -3054,6 +3420,13 @@ function reportText(){
   if(!list.length)return "No report yet. Close a day first.";
   var titles={yesterday:"Yesterday report",week:"Last 7 days report",month:"Last 30 days report",choose:"Day report",compare:"Compare days report"};
   var sales=sumOf(list,"sales"),profit=sumOf(list,"profit"),latest=list[list.length-1];
+  if(REPORT.view==="compare"&&list.length===2){
+    return "Compare two days report. First day "+dayLabel(list[0])+" sold "+fmt(list[0].sales)+", profit "+fmt(list[0].profit)
+      +". Second day "+dayLabel(list[1])+" sold "+fmt(list[1].sales)+", profit "+fmt(list[1].profit)
+      +". Sales change "+fmt(list[1].sales-list[0].sales)+". Stock value second day "+fmt(list[1].stock||0)
+      +". Debt owed second day "+fmt(list[1].debtOwed||0)+". Hotel money first day "+fmt(list[0].hotelMoney)
+      +", second day "+fmt(list[1].hotelMoney)+".";
+  }
   return titles[REPORT.view]+". "+list.length+" day(s). Sold "+fmt(sales)+". Profit "+fmt(profit)
     +". Stock value "+fmt(latest.stock||0)+". Debt owed "+fmt(latest.debtOwed||0)
     +". Damage "+fmt(sumOf(list,"damage"))+". Hotel money "+fmt(sumOf(list,"hotelMoney"))+".";
@@ -3064,7 +3437,72 @@ $("#reportDate").addEventListener("change",function(){REPORT.date=this.value;ren
 $("#cmpA").addEventListener("change",function(){REPORT.cmpA=this.value;renderReports()});
 $("#cmpB").addEventListener("change",function(){REPORT.cmpB=this.value;renderReports()});
 
-seedDemo();renderApp();renderCommunity();
+/* ---------- remember on this device (website demo) ----------
+   Country, language, currency, timezone and demo entries are saved in
+   this browser so a reload returns to the same business. Clear demo
+   removes the demo entries; choosing a new country reseeds the demo
+   in that country's goods, names and amounts. */
+var SAVE_KEY="salesMonitorAI.v1",SAVE_READY=false;
+function saveState(){
+  if(!SAVE_READY)return;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,
+      country:selectedCountry.code,lang:current.code,voiceLang:voiceLang,
+      currency:currencyCode,pendingCurrency:pendingCurrency,
+      timezone:timezoneName,pendingTimezone:pendingTimezone,hasEntered:hasEntered,
+      bizName:$("#bizName")?$("#bizName").value:"",
+      app:APP_STATE,
+      comm:{friends:COMM.friends,social:COMM.social,joined:COMM.joined,
+        threads:COMM.threads,meetings:COMM.meetings,ai:COMM.ai,thread:COMM.thread},
+      demo:{sold:sold,expected:expected,profit:profit,guests:guests,entered:entered}}));
+  }catch(e){/* storage unavailable: app still works for this visit */}
+}
+function loadSaved(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return null;
+    var data=JSON.parse(raw);
+    return data&&data.v===1?data:null;
+  }catch(e){return null}
+}
+var SAVED=loadSaved();
+if(SAVED){
+  var savedCountry=COUNTRIES.filter(function(c){return c.code===SAVED.country})[0];
+  if(savedCountry)selectedCountry=savedCountry;
+  if(SAVED.currency&&ALL_CURRENCIES.indexOf(SAVED.currency)>-1)currencyCode=SAVED.currency;
+  if(SAVED.pendingCurrency&&ALL_CURRENCIES.indexOf(SAVED.pendingCurrency)>-1)pendingCurrency=SAVED.pendingCurrency;
+  else pendingCurrency=currencyCode;
+  if(SAVED.timezone&&ALL_TIMEZONES.indexOf(SAVED.timezone)>-1)timezoneName=SAVED.timezone;
+  if(SAVED.pendingTimezone&&ALL_TIMEZONES.indexOf(SAVED.pendingTimezone)>-1)pendingTimezone=SAVED.pendingTimezone;
+  else pendingTimezone=timezoneName;
+  hasEntered=!!SAVED.hasEntered;
+  if(SAVED.bizName)$("#bizName").value=SAVED.bizName;
+  if(SAVED.app&&Array.isArray(SAVED.app.goods)&&Array.isArray(SAVED.app.rooms)){
+    APP_STATE=SAVED.app;
+    APP_STATE.sales=APP_STATE.sales||[];APP_STATE.debts=APP_STATE.debts||[];
+    APP_STATE.damages=APP_STATE.damages||[];APP_STATE.activity=APP_STATE.activity||[];
+    APP_STATE.hotelPays=APP_STATE.hotelPays||[];APP_STATE.history=APP_STATE.history||[];
+    APP_STATE.countryCode=APP_STATE.countryCode||selectedCountry.code;
+    (function scanIds(o){
+      if(!o||typeof o!=="object")return;
+      if(typeof o.id==="number"&&o.id>uidSeq)uidSeq=o.id;
+      Object.keys(o).forEach(function(k){scanIds(o[k])});
+    })(APP_STATE);
+  }
+  if(SAVED.demo){
+    sold=SAVED.demo.sold||0;expected=SAVED.demo.expected||0;profit=SAVED.demo.profit||0;
+    guests=SAVED.demo.guests||0;entered=SAVED.demo.entered||0;
+  }
+  buildOwners();
+  if(SAVED.comm){
+    COMM.friends=SAVED.comm.friends||{};COMM.social=SAVED.comm.social||{};
+    COMM.joined=SAVED.comm.joined||{};COMM.meetings=SAVED.comm.meetings||null;
+    COMM.ai=SAVED.comm.ai||null;COMM.thread=SAVED.comm.thread||"circle";
+    if(SAVED.comm.threads&&Object.keys(SAVED.comm.threads).length)COMM.threads=SAVED.comm.threads;
+  }
+}
+if(!APP_STATE)seedDemo();
+renderApp();renderCommunity();
 
 /* init country/language/currency place */
 (function initPlace(){
@@ -3076,7 +3514,16 @@ seedDemo();renderApp();renderCommunity();
   renderCurrencies();
   refreshPlace();
   refreshMoney();
-  showStep(1);
+  if(SAVED&&SAVED.lang){
+    var savedLang=LANGS.filter(function(l){return l.code===SAVED.lang})[0];
+    if(savedLang)applyLang(savedLang,true);
+    voiceLang=SAVED.voiceLang||null;
+    refreshPlace();refreshMoney();
+  }
+  if(hasEntered){closeGate();showAppTab("today")}
+  else showStep(1);
+  SAVE_READY=true;
+  saveState();
   setInterval(function(){refreshPlace();if(gateStep===3)renderCurrencies()},60000);
 })();
 })();
