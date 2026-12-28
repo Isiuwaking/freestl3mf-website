@@ -571,6 +571,19 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 .watch-alert{border-color:var(--red)!important;background:var(--red-bg)}
 @media(prefers-reduced-motion:reduce){#aiFab,#aiFab::after{animation:none}#aiBubble{transition:none}}
 
+.ai-watch-box{color:var(--ink)}
+.ai-watch-box h3{color:var(--red);font-size:18px}
+.ai-watch-box ul{font-size:16px;line-height:1.55;color:var(--ink)}
+.watch-alert{color:var(--ink)}
+.watch-alert p,.watch-alert .watch-status{color:var(--ink)!important;font-weight:800;font-size:16px;line-height:1.55}
+.watch-card p{color:var(--ink)}
+.pill.warn{background:var(--red);color:#fff}
+.attn-list li{color:var(--ink);font-size:16px;line-height:1.5}
+.attn-list li .ic{color:var(--red)}
+.attn-list li.ok{color:var(--ink)}
+.attn-list li.ok .ic{color:var(--green)}
+#aiBubble{font-size:16.5px;line-height:1.45}
+@media(prefers-color-scheme:dark){.ai-watch-box h3{color:#ffb4a2}.attn-list li .ic{color:#ffb4a2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -783,7 +796,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
         <button class="mini-btn" id="resetToday" type="button" data-i18n="resetDay">Start a new day</button>
         <button class="mini-btn danger" id="clearDemo" type="button" data-i18n="clearDemo">Clear demo data</button>
         <button class="mini-btn" id="restoreDemo" type="button" data-i18n="restoreDemo">Restore demo</button>
-        <span class="hint" style="margin:0;align-self:center">Your choices and entries are saved on this device. Clear demo removes the demo entries.</span>
+        <span class="hint" style="margin:0;align-self:center" data-i18n="savedNote">Your choices and entries are saved on this device. Clear demo removes the demo entries.</span>
       </div>
     </div>
   </div>
@@ -794,7 +807,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <div class="app-panel" id="panel-yesterday">
   <div class="app-card">
     <h2><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="reportsDays">Reports / Days</span></h2>
-    <p class="hint">Yesterday, last 7 days, last 30 days, any date you choose — and compare two days. Sales, profit, stock and debt for every day you close.</p>
+    <p class="hint" data-i18n="reportsIntro">Yesterday, last 7 days, last 30 days, any date you choose — and compare two days. Sales, profit, stock and debt for every day you close.</p>
     <span class="demo-badge" style="display:inline-block;margin-bottom:14px" data-i18n="demoBadge">Demo business — edit everything</span>
     <div class="seg" role="group" aria-label="Report period">
       <button type="button" data-report-view="yesterday" class="on"><span data-i18n="repYesterday">Yesterday</span></button>
@@ -804,27 +817,27 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
       <button type="button" data-report-view="compare"><span data-i18n="repCompare">Compare days</span></button>
     </div>
     <div class="form-grid" id="chooseRow" hidden>
-      <div class="field"><label for="reportDate">Choose a date</label><input id="reportDate" type="date"></div>
-      <div class="field"><label>&nbsp;</label><button class="btn btn-brand" type="button" id="reportDateBtn" style="width:100%;justify-content:center">Show this day</button></div>
+      <div class="field"><label for="reportDate" data-i18n="chooseDate">Choose a date</label><input id="reportDate" type="date"></div>
+      <div class="field"><label>&nbsp;</label><button class="btn btn-brand" type="button" id="reportDateBtn" style="width:100%;justify-content:center" data-i18n="showThisDay">Show this day</button></div>
     </div>
     <div class="form-grid" id="compareRow" hidden>
-      <div class="field"><label for="cmpA">First day</label><select id="cmpA"></select></div>
-      <div class="field"><label for="cmpB">Second day</label><select id="cmpB"></select></div>
+      <div class="field"><label for="cmpA" data-i18n="firstDay">First day</label><select id="cmpA"></select></div>
+      <div class="field"><label for="cmpB" data-i18n="secondDay">Second day</label><select id="cmpB"></select></div>
     </div>
     <h3 id="reportTitle" style="margin-top:18px"></h3>
     <p class="hint" id="reportSub"></p>
     <div class="truth-grid" id="reportSummary"></div>
-    <div id="reportChartWrap"><h3 style="font-size:18px">Sales by day</h3><div class="day-chart" id="reportChart"></div></div>
+    <div id="reportChartWrap"><h3 style="font-size:18px" data-i18n="salesByDay">Sales by day</h3><div class="day-chart" id="reportChart"></div></div>
     <div class="report-lines" id="reportDayLines"></div>
     <div class="app-actions">
-      <button class="btn btn-gold" id="yesterdayVoice" type="button"><svg class="ic"><use href="#i-voice"/></svg><span>Play this report</span></button>
-      <button class="btn btn-ghost" id="yesterdayDownload" type="button"><svg class="ic"><use href="#i-debt"/></svg><span>Download this report</span></button>
+      <button class="btn btn-gold" id="yesterdayVoice" type="button"><svg class="ic"><use href="#i-voice"/></svg><span data-i18n="playThisReport">Play this report</span></button>
+      <button class="btn btn-ghost" id="yesterdayDownload" type="button"><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="downloadThisReport">Download this report</span></button>
     </div>
   </div>
   <div class="app-grid">
-    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span id="yesterdayCompareTitle">Compared with today</span></h3>
+    <div class="app-card"><h3><svg class="ic"><use href="#i-scale"/></svg><span id="yesterdayCompareTitle" data-i18n="comparedToday">Compared with today</span></h3>
       <div class="report-lines" id="yesterdayCompare"></div></div>
-    <div class="app-card"><h3><svg class="ic"><use href="#i-alert"/></svg><span>Checks for this period</span></h3>
+    <div class="app-card"><h3><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="checksPeriod">Checks for this period</span></h3>
       <ul class="attn-list" id="yesterdayAlerts"></ul></div>
   </div>
 </div>
@@ -900,22 +913,22 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <div class="app-panel" id="panel-stock">
   <div class="stock-tools">
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-search"/></svg>Search stock</h3>
-      <p class="hint">Type a product name or barcode to find it in your stock.</p>
-      <div class="field"><label for="stockSearch">Search products</label>
-      <input id="stockSearch" type="search" autocomplete="off" placeholder="Search name or barcode…"></div>
+      <h3><svg class="ic"><use href="#i-search"/></svg><span data-i18n="searchStock">Search stock</span></h3>
+      <p class="hint" data-i18n="searchStockHint">Type a product name or barcode to find it in your stock.</p>
+      <div class="field"><label for="stockSearch" data-i18n="searchProducts">Search products</label>
+      <input id="stockSearch" data-i18n-ph="stockSearchPh" type="search" autocomplete="off" placeholder="Search name or barcode…"></div>
       <p class="comm-status" id="stockSearchStatus" role="status"></p>
     </div>
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-camera"/></svg>Photo stock check</h3>
-      <p class="hint">Surprise check: the app picks goods at random. Staff count them and send a photo now, so stock truth stays honest.</p>
-      <div class="app-actions" style="margin-top:0"><button class="btn btn-brand" id="stockCheckBtn" type="button"><svg class="ic"><use href="#i-camera"/></svg>Start photo check</button></div>
+      <h3><svg class="ic"><use href="#i-camera"/></svg><span data-i18n="photoStockCheck">Photo stock check</span></h3>
+      <p class="hint" data-i18n="photoCheckHint">Surprise check: the app picks goods at random. Staff count them and send a photo now, so stock truth stays honest.</p>
+      <div class="app-actions" style="margin-top:0"><button class="btn btn-brand" id="stockCheckBtn" type="button"><svg class="ic"><use href="#i-camera"/></svg><span data-i18n="startPhotoCheck">Start photo check</span></button></div>
       <div id="stockCheckBox" hidden>
         <ul class="check-list" id="stockCheckList"></ul>
-        <div class="field"><label for="stockCheckPhoto">Photo of the counted goods</label>
+        <div class="field"><label for="stockCheckPhoto" data-i18n="photoCountedGoods">Photo of the counted goods</label>
         <input id="stockCheckPhoto" type="file" accept="image/*" capture="environment"></div>
         <img class="photo-preview" id="stockCheckPreview" alt="Photo proof for stock check" hidden>
-        <div class="app-actions"><button class="btn btn-gold" id="stockCheckConfirm" type="button"><svg class="ic"><use href="#i-check"/></svg>Confirm count + photo</button></div>
+        <div class="app-actions"><button class="btn btn-gold" id="stockCheckConfirm" type="button"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="confirmCountPhoto">Confirm count + photo</span></button></div>
       </div>
       <p class="comm-status" id="stockCheckStatus" role="status"></p>
     </div>
@@ -947,10 +960,10 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
         <div class="field full"><label for="dProduct" data-i18n="prodName">Product name</label><select id="dProduct"></select></div>
         <div class="field"><label for="dQty" data-i18n="quantity">Quantity</label><input id="dQty" type="number" step="any" inputmode="numeric" min="1" value="1" required></div>
         <div class="field"><label for="dReason" data-i18n="damageReason">Reason</label><input id="dReason" type="text" required placeholder="e.g. Bottle broke"></div>
-        <div class="field full"><label for="dPhoto">Photo proof of the damage</label>
+        <div class="field full"><label for="dPhoto" data-i18n="damagePhotoLabel">Photo proof of the damage</label>
         <input id="dPhoto" type="file" accept="image/*" capture="environment">
         <img class="photo-preview" id="dPhotoPreview" alt="Damage photo proof preview" hidden>
-        <p class="hint" style="margin:8px 0 0">Take or choose a photo of the broken or spoiled goods. Damage recorded without a photo is flagged “No photo proof” for the owner.</p></div>
+        <p class="hint" style="margin:8px 0 0" data-i18n="damagePhotoHint">Take or choose a photo of the broken or spoiled goods. Damage recorded without a photo is flagged “No photo proof” for the owner.</p></div>
       </div><div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-damage"/></svg><span data-i18n="recordDamage">Record damage</span></button></div></form>
       <ul class="plain-list" id="damageList" style="margin-top:14px"></ul>
     </div>
@@ -1005,9 +1018,9 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <!-- OWNERS COMMUNITY: chat, friends, meetings, AI price help -->
 <div class="app-panel" id="panel-owners">
   <div class="app-card">
-    <h2><svg class="ic"><use href="#i-chat"/></svg><span>Owners Community</span></h2>
-    <p class="hint">Chat with business owners like you, add friends, organise meetings — and ask the AI assistant about price increases and the best plan for your business. You can also connect Facebook and other social media to find friends who already have this app.</p>
-    <span class="demo-badge" style="display:inline-block">Demo community — sample owners</span>
+    <h2><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="ownersCommunity">Owners Community</span></h2>
+    <p class="hint" data-i18n="commIntro">Chat with business owners like you, add friends, organise meetings — and ask the AI assistant about price increases and the best plan for your business. You can also connect Facebook and other social media to find friends who already have this app.</p>
+    <span class="demo-badge" style="display:inline-block" data-i18n="demoCommunity">Demo community — sample owners</span>
     <p class="hint" id="commPlace" style="margin:12px 0 0"></p>
   </div>
 
@@ -1022,8 +1035,8 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
   <div class="comm-view" id="comm-chats">
     <div class="app-grid">
       <div class="app-card">
-        <h3><svg class="ic"><use href="#i-people"/></svg>Your chats</h3>
-        <p class="hint">Owners Circle is for all owners together. Add friends in Find owners — or connect Facebook and other social media there to find friends who already have this app — to chat one-to-one. Notes to myself is your private notebook.</p>
+        <h3><svg class="ic"><use href="#i-people"/></svg><span data-i18n="yourChats">Your chats</span></h3>
+        <p class="hint" data-i18n="chatsHint">Owners Circle is for all owners together. Add friends in Find owners — or connect Facebook and other social media there to find friends who already have this app — to chat one-to-one. Notes to myself is your private notebook.</p>
         <div class="conv-list" id="convList"></div>
       </div>
       <div class="app-card" id="threadCard">
@@ -1031,8 +1044,8 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
         <p class="hint" id="threadSub"></p>
         <div class="chat-log" id="chatLog" aria-live="polite"></div>
         <form class="chat-form" id="chatForm">
-          <input id="chatInput" type="text" autocomplete="off" placeholder="Write a message…" aria-label="Write a message">
-          <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-send"/></svg>Send</button>
+          <input id="chatInput" data-i18n-ph="chatPh" type="text" autocomplete="off" placeholder="Write a message…" aria-label="Write a message">
+          <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="sendBtn">Send</span></button>
         </form>
       </div>
     </div>
@@ -1041,27 +1054,27 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
   <!-- FIND OWNERS -->
   <div class="comm-view" id="comm-find" hidden>
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-people"/></svg>Connect friends from Facebook &amp; social media</h3>
-      <p class="hint">Connect an account and we show only your friends who also have Sales Monitor AI, so you can add them and chat here. Friends who do not have the app yet are never shown as app friends — invite them below instead.</p>
-      <span class="pill gold">Demo preview — sample friends</span>
-      <p class="hint" style="margin-top:10px">In the live app you sign in on Facebook or the social app itself and approve permission there. Sales Monitor AI never sees your password.</p>
+      <h3><svg class="ic"><use href="#i-people"/></svg><span data-i18n="connectSocial">Connect friends from Facebook &amp; social media</span></h3>
+      <p class="hint" data-i18n="connectSocialHint">Connect an account and we show only your friends who also have Sales Monitor AI, so you can add them and chat here. Friends who do not have the app yet are never shown as app friends — invite them below instead.</p>
+      <span class="pill gold" data-i18n="demoPreviewFriends">Demo preview — sample friends</span>
+      <p class="hint" style="margin-top:10px" data-i18n="liveSignInHint">In the live app you sign in on Facebook or the social app itself and approve permission there. Sales Monitor AI never sees your password.</p>
       <div class="social-grid" id="socialGrid"></div>
       <ul class="privacy-list">
-        <li><svg class="ic"><use href="#i-check"/></svg><span>Only friends who also have this app are shown to you.</span></li>
-        <li><svg class="ic"><use href="#i-shield"/></svg><span>Nothing is posted to your Facebook or social media, and your business numbers stay private.</span></li>
-        <li><svg class="ic"><use href="#i-userplus"/></svg><span>You choose each friend yourself — nobody is added automatically — and you can disconnect anytime.</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="privacyOnlyFriends">Only friends who also have this app are shown to you.</span></li>
+        <li><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="privacyNothingPosted">Nothing is posted to your Facebook or social media, and your business numbers stay private.</span></li>
+        <li><svg class="ic"><use href="#i-userplus"/></svg><span data-i18n="privacyChooseFriend">You choose each friend yourself — nobody is added automatically — and you can disconnect anytime.</span></li>
       </ul>
       <div class="social-found" id="socialFound" aria-live="polite"></div>
       <div class="app-actions">
-        <button type="button" class="btn btn-gold" id="copySocialInvite"><svg class="ic"><use href="#i-send"/></svg>Copy invite for friends without the app</button>
+        <button type="button" class="btn btn-gold" id="copySocialInvite"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="copyInviteNoApp">Copy invite for friends without the app</span></button>
       </div>
       <p class="comm-status" id="socialStatus" role="status"></p>
     </div>
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-userplus"/></svg>Find owners like you</h3>
-      <p class="hint" id="findHint">Shop owners, hotel owners and suppliers in your country. Tap Add friend, then chat with them in Chats.</p>
-      <div class="field" style="margin-bottom:16px"><label for="ownerSearch">Search owners</label>
-      <input id="ownerSearch" type="text" autocomplete="off" placeholder="Search name, shop, hotel, supplier…"></div>
+      <h3><svg class="ic"><use href="#i-userplus"/></svg><span data-i18n="findOwnersLikeYou">Find owners like you</span></h3>
+      <p class="hint" id="findHint" data-i18n="findHint">Shop owners, hotel owners and suppliers in your country. Tap Add friend, then chat with them in Chats.</p>
+      <div class="field" style="margin-bottom:16px"><label for="ownerSearch" data-i18n="searchOwners">Search owners</label>
+      <input id="ownerSearch" data-i18n-ph="ownerSearchPh" type="text" autocomplete="off" placeholder="Search name, shop, hotel, supplier…"></div>
       <div class="owner-grid" id="ownerGrid"></div>
     </div>
   </div>
@@ -1070,30 +1083,30 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
   <div class="comm-view" id="comm-meetings" hidden>
     <div class="app-grid">
       <div class="app-card">
-        <h3><svg class="ic"><use href="#i-calendar"/></svg>Organise a meeting</h3>
-        <p class="hint">Invite owners to talk prices, suppliers or hotel business. Your meeting is announced in Owners Circle, and you can download a calendar file or copy the invite to share.</p>
+        <h3><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="organiseMeeting">Organise a meeting</span></h3>
+        <p class="hint" data-i18n="meetingHint">Invite owners to talk prices, suppliers or hotel business. Your meeting is announced in Owners Circle, and you can download a calendar file or copy the invite to share.</p>
         <form id="meetingForm"><div class="form-grid">
-          <div class="field full"><label for="mTitle">Meeting title</label><input id="mTitle" type="text" required placeholder="e.g. Owners price-watch meeting"></div>
-          <div class="field full"><label for="mDate">Date — tap a day, or pick your own</label>
+          <div class="field full"><label for="mTitle" data-i18n="meetingTitle">Meeting title</label><input id="mTitle" data-i18n-ph="meetingTitlePh" type="text" required placeholder="e.g. Owners price-watch meeting"></div>
+          <div class="field full"><label for="mDate" data-i18n="meetingDateLabel">Date — tap a day, or pick your own</label>
           <div class="chip-row" style="margin:0 0 10px">
             <button type="button" class="chip" data-meet-when="0">Today</button>
-            <button type="button" class="chip" data-meet-when="1">Tomorrow</button>
-            <button type="button" class="chip" data-meet-when="sat">This Saturday</button>
-            <button type="button" class="chip" data-meet-when="7">Next week</button>
+            <button type="button" class="chip" data-meet-when="1" data-i18n="tomorrow">Tomorrow</button>
+            <button type="button" class="chip" data-meet-when="sat" data-i18n="thisSaturday">This Saturday</button>
+            <button type="button" class="chip" data-meet-when="7" data-i18n="nextWeek">Next week</button>
           </div>
           <input id="mDate" type="date" required>
           <p class="comm-status" id="mDateText" role="status"></p></div>
-          <div class="field"><label for="mTime">Time</label><input id="mTime" type="time" value="17:00" required></div>
-          <div class="field full"><label for="mPlace">Place or online link</label><input id="mPlace" type="text" placeholder="e.g. My shop, Market Road — or online voice call"></div>
-          <div class="field full"><label for="mInvite">Who to invite</label>
-            <select id="mInvite"><option>All owners</option><option>My friends</option><option>Shop owners</option><option>Hotel owners</option><option>Suppliers</option></select></div>
-          <div class="field full"><label for="mNotes">What will you discuss?</label><input id="mNotes" type="text" placeholder="e.g. Goods and fuel prices, best supplier this week"></div>
+          <div class="field"><label for="mTime" data-i18n="timeLabel">Time</label><input id="mTime" type="time" value="17:00" required></div>
+          <div class="field full"><label for="mPlace" data-i18n="placeOrLink">Place or online link</label><input id="mPlace" data-i18n-ph="meetingPlacePh" type="text" placeholder="e.g. My shop, Market Road — or online voice call"></div>
+          <div class="field full"><label for="mInvite" data-i18n="whoInvite">Who to invite</label>
+            <select id="mInvite"><option data-i18n="allOwners">All owners</option><option data-i18n="myFriends">My friends</option><option data-i18n="shopOwners">Shop owners</option><option data-i18n="hotelOwners">Hotel owners</option><option data-i18n="suppliers">Suppliers</option></select></div>
+          <div class="field full"><label for="mNotes" data-i18n="discussWhat">What will you discuss?</label><input id="mNotes" data-i18n-ph="meetingNotesPh" type="text" placeholder="e.g. Goods and fuel prices, best supplier this week"></div>
         </div>
-        <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-calendar"/></svg>Create meeting</button></div></form>
+        <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="createMeeting">Create meeting</span></button></div></form>
         <p class="comm-status" id="meetingStatus" role="status"></p>
       </div>
       <div class="app-card">
-        <h3><svg class="ic"><use href="#i-people"/></svg>Upcoming meetings</h3>
+        <h3><svg class="ic"><use href="#i-people"/></svg><span data-i18n="upcomingMeetings">Upcoming meetings</span></h3>
         <div class="meeting-list" id="meetingList"></div>
       </div>
     </div>
@@ -1119,49 +1132,49 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
     </div>
     <div class="app-card">
       <h3><svg class="ic"><use href="#i-profit"/></svg><span data-i18n="marketTrends">Market Trends</span></h3>
-      <p class="hint">Price-increase watch, goods that usually rise first, seasonal demand and supplier comparison — so you buy before prices move, not after.</p>
-      <span class="pill warn">Advice, not a guarantee — always check supplier prices before you buy</span>
+      <p class="hint" data-i18n="marketIntro">Price-increase watch, goods that usually rise first, seasonal demand and supplier comparison — so you buy before prices move, not after.</p>
+      <span class="pill warn" data-i18n="adviceNotGuarantee">Advice, not a guarantee — always check supplier prices before you buy</span>
       <div class="watch-grid" id="trendBoard" style="margin-top:14px"></div>
     </div>
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-scale"/></svg>Compare supplier prices</h3>
-      <p class="hint">Enter the same good from up to three suppliers. The AI shows the cheapest, what you save, and what else to check — transport, quality, expiry date and credit terms can change the true price.</p>
+      <h3><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="compareSupplierH">Compare supplier prices</span></h3>
+      <p class="hint" data-i18n="compareSupplierHint">Enter the same good from up to three suppliers. The AI shows the cheapest, what you save, and what else to check — transport, quality, expiry date and credit terms can change the true price.</p>
       <form id="supplierForm"><div class="form-grid">
-        <div class="field full"><label for="supGood">Good</label><input id="supGood" type="text" required placeholder="e.g. Rice 5kg"></div>
-        <div class="field"><label for="supA">Supplier A price</label><input id="supA" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
-        <div class="field"><label for="supB">Supplier B price</label><input id="supB" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
-        <div class="field"><label for="supC">Supplier C price (optional)</label><input id="supC" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
-        <div class="field"><label for="supQty">Quantity you will buy</label><input id="supQty" type="number" step="any" inputmode="numeric" min="1" value="20" required></div>
+        <div class="field full"><label for="supGood" data-i18n="goodLabel">Good</label><input id="supGood" type="text" required placeholder="e.g. Rice 5kg"></div>
+        <div class="field"><label for="supA" data-i18n="supplierAPrice">Supplier A price</label><input id="supA" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supB" data-i18n="supplierBPrice">Supplier B price</label><input id="supB" type="number" step="any" inputmode="decimal" min="0" required placeholder="0"></div>
+        <div class="field"><label for="supC" data-i18n="supplierCPrice">Supplier C price (optional)</label><input id="supC" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="supQty" data-i18n="qtyBuy">Quantity you will buy</label><input id="supQty" type="number" step="any" inputmode="numeric" min="1" value="20" required></div>
       </div>
-      <div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-scale"/></svg>Compare prices</button></div></form>
+      <div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="comparePricesBtn">Compare prices</span></button></div></form>
       <div class="result" id="supplierResult" role="status"></div>
     </div>
     <div class="app-card" id="priceWatchCard">
-      <h3><svg class="ic"><use href="#i-profit"/></svg>Price Watch alerts — AI monitors your goods</h3>
-      <p class="hint">Choose the goods to watch. The AI monitors supplier and market price increases for them and notifies you here and in the Ask AI popup — with advice to buy more before prices climb, or raise your selling price to protect profit. You can also ask in Ask AI: “Watch rice price” or “Price Watch update”.</p>
-      <span class="pill warn">Demo preview — enter a supplier's new price to test an alert now; live alerts use supplier &amp; market price updates</span>
+      <h3><svg class="ic"><use href="#i-profit"/></svg><span data-i18n="priceWatchH">Price Watch alerts — AI monitors your goods</span></h3>
+      <p class="hint" data-i18n="priceWatchHint">Choose the goods to watch. The AI monitors supplier and market price increases for them and notifies you here and in the Ask AI popup — with advice to buy more before prices climb, or raise your selling price to protect profit. You can also ask in Ask AI: “Watch rice price” or “Price Watch update”.</p>
+      <span class="pill warn" data-i18n="demoPreviewWatch">Demo preview — enter a supplier's new price to test an alert now; live alerts use supplier &amp; market price updates</span>
       <p class="hint" id="watchSummary" style="margin:12px 0 0;font-weight:800"></p>
       <div class="watch-grid" id="priceWatch"></div>
     </div>
     <div class="app-card">
-      <h3><svg class="ic"><use href="#i-spark"/></svg>AI assistant — prices &amp; best business plan</h3>
-      <p class="hint">Search price information, or ask anything: which goods may increase, what to stock, how to raise profit, or the best plan for your shop and hotel. Answers use the goods, sales and rooms you entered.</p>
+      <h3><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="aiAssistantH">AI assistant — prices &amp; best business plan</span></h3>
+      <p class="hint" data-i18n="aiAssistantHint">Search price information, or ask anything: which goods may increase, what to stock, how to raise profit, or the best plan for your shop and hotel. Answers use the goods, sales and rooms you entered.</p>
       <div class="chip-row">
-        <button type="button" class="chip" data-ai-q="How is my business doing?">How is my business doing?</button>
-        <button type="button" class="chip" data-ai-q="Which goods might likely increase in price?">Goods likely to increase</button>
-        <button type="button" class="chip" data-ai-q="What is the best plan for my business?">Best business plan</button>
-        <button type="button" class="chip" data-ai-q="What should I stock now?">What should I stock?</button>
-        <button type="button" class="chip" data-ai-q="How can I increase my profit?">Increase my profit</button>
-        <button type="button" class="chip" data-ai-q="Price increase — what should I watch?">Price-increase watch</button>
-        <button type="button" class="chip" data-ai-q="Best plan for my hotel">Hotel plan</button>
-        <button type="button" class="chip" data-ai-q="What is the seasonal demand now and what should I prepare?">Seasonal demand</button>
-        <button type="button" class="chip" data-ai-q="How do I compare supplier prices well?">Compare supplier prices</button>
-        <button type="button" class="chip" data-ai-q="Market trend — what should I watch this month?">Market trend this month</button>
+        <button type="button" class="chip" data-ai-q="How is my business doing?" data-i18n="chipHealth">How is my business doing?</button>
+        <button type="button" class="chip" data-ai-q="Which goods might likely increase in price?" data-i18n="chipGoodsIncrease">Goods likely to increase</button>
+        <button type="button" class="chip" data-ai-q="What is the best plan for my business?" data-i18n="chipBestPlan">Best business plan</button>
+        <button type="button" class="chip" data-ai-q="What should I stock now?" data-i18n="chipStock">What should I stock?</button>
+        <button type="button" class="chip" data-ai-q="How can I increase my profit?" data-i18n="chipProfit">Increase my profit</button>
+        <button type="button" class="chip" data-ai-q="Price increase — what should I watch?" data-i18n="chipPriceWatch">Price-increase watch</button>
+        <button type="button" class="chip" data-ai-q="Best plan for my hotel" data-i18n="chipHotelPlan">Hotel plan</button>
+        <button type="button" class="chip" data-ai-q="What is the seasonal demand now and what should I prepare?" data-i18n="chipSeasonal">Seasonal demand</button>
+        <button type="button" class="chip" data-ai-q="How do I compare supplier prices well?" data-i18n="compareSupplierH">Compare supplier prices</button>
+        <button type="button" class="chip" data-ai-q="Market trend — what should I watch this month?" data-i18n="chipMarketTrend">Market trend this month</button>
       </div>
       <div class="chat-log" id="aiLog" aria-live="polite"></div>
       <form class="chat-form" id="aiForm">
-        <input id="aiInput" type="text" autocomplete="off" placeholder="Search price information or ask the AI…" aria-label="Search price information or ask the AI">
-        <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-search"/></svg>Ask</button>
+        <input id="aiInput" data-i18n-ph="aiInputPh" type="text" autocomplete="off" placeholder="Search price information or ask the AI…" aria-label="Search price information or ask the AI">
+        <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="askBtn">Ask</span></button>
       </form>
     </div>
   </div>
@@ -1550,7 +1563,24 @@ zh:{stepCountry:"国家",stepLanguage:"语言",stepCurrency:"货币",chooseCount
 };
 
 /* ---------- country, language, currency, timezone ---------- */
-var COUNTRY_DATA=["AD|EUR|Europe/Andorra|es,fr","AE|AED|Asia/Dubai|ar,en","AF|AFN|Asia/Kabul|ur,en","AG|XCD|America/Antigua|en","AI|XCD|America/Anguilla|en","AL|ALL|Europe/Tirane|en","AM|AMD|Asia/Yerevan|en","AO|AOA|Africa/Luanda|pt","AQ|USD|UTC|en","AR|ARS|America/Argentina/Buenos_Aires|es","AS|USD|Pacific/Pago_Pago|en","AT|EUR|Europe/Vienna|en","AU|AUD|Australia/Sydney|en","AW|AWG|America/Aruba|en,es","AX|EUR|Europe/Mariehamn|en","AZ|AZN|Asia/Baku|en","BA|BAM|Europe/Sarajevo|en","BB|BBD|America/Barbados|en","BD|BDT|Asia/Dhaka|en","BE|EUR|Europe/Brussels|fr,en","BF|XOF|Africa/Ouagadougou|fr","BG|BGN|Europe/Sofia|en","BH|BHD|Asia/Bahrain|ar,en","BI|BIF|Africa/Bujumbura|fr,sw,en","BJ|XOF|Africa/Porto-Novo|fr,yo","BL|EUR|America/St_Barthelemy|fr","BM|BMD|Atlantic/Bermuda|en","BN|BND|Asia/Brunei|en","BO|BOB|America/La_Paz|es","BQ|USD|America/Kralendijk|en,es","BR|BRL|America/Sao_Paulo|pt","BS|BSD|America/Nassau|en","BT|BTN|Asia/Thimphu|en","BV|NOK|UTC|en","BW|BWP|Africa/Gaborone|en","BY|BYN|Europe/Minsk|en","BZ|BZD|America/Belize|en,es","CA|CAD|America/Toronto|en,fr","CC|AUD|Indian/Cocos|en","CD|CDF|Africa/Kinshasa|fr,sw","CF|XAF|Africa/Bangui|fr","CG|XAF|Africa/Brazzaville|fr","CH|CHF|Europe/Zurich|fr,en","CI|XOF|Africa/Abidjan|fr","CK|NZD|Pacific/Rarotonga|en","CL|CLP|America/Santiago|es","CM|XAF|Africa/Douala|fr,en","CN|CNY|Asia/Shanghai|zh,en","CO|COP|America/Bogota|es","CR|CRC|America/Costa_Rica|es,en","CU|CUP|America/Havana|es","CV|CVE|Atlantic/Cape_Verde|pt","CW|XCG|America/Curacao|en,es","CX|AUD|Indian/Christmas|en","CY|EUR|Asia/Nicosia|en","CZ|CZK|Europe/Prague|en","DE|EUR|Europe/Berlin|en","DJ|DJF|Africa/Djibouti|fr,ar","DK|DKK|Europe/Copenhagen|en","DM|XCD|America/Dominica|en","DO|DOP|America/Santo_Domingo|es","DZ|DZD|Africa/Algiers|ar,fr","EC|USD|America/Guayaquil|es","EE|EUR|Europe/Tallinn|en","EG|EGP|Africa/Cairo|ar,en","EH|MAD|Africa/El_Aaiun|ar,es","ER|ERN|Africa/Asmara|en,ar","ES|EUR|Europe/Madrid|es,en","ET|ETB|Africa/Addis_Ababa|en,ar","FI|EUR|Europe/Helsinki|en","FJ|FJD|Pacific/Fiji|en","FK|FKP|Atlantic/Stanley|en","FM|USD|Pacific/Chuuk|en","FO|DKK|Atlantic/Faroe|en","FR|EUR|Europe/Paris|fr,en","GA|XAF|Africa/Libreville|fr","GB|GBP|Europe/London|en","GD|XCD|America/Grenada|en","GE|GEL|Asia/Tbilisi|en","GF|EUR|America/Cayenne|fr","GG|GBP|Europe/Guernsey|en","GH|GHS|Africa/Accra|en","GI|GIP|Europe/Gibraltar|en,es","GL|DKK|America/Nuuk|en","GM|GMD|Africa/Banjul|en","GN|GNF|Africa/Conakry|fr","GP|EUR|America/Guadeloupe|fr","GQ|XAF|Africa/Malabo|es,fr,pt","GR|EUR|Europe/Athens|en","GS|GBP|Atlantic/South_Georgia|en","GT|GTQ|America/Guatemala|es","GU|USD|Pacific/Guam|en","GW|XOF|Africa/Bissau|pt","GY|GYD|America/Guyana|en","HK|HKD|Asia/Hong_Kong|zh,en","HM|AUD|UTC|en","HN|HNL|America/Tegucigalpa|es","HR|EUR|Europe/Zagreb|en","HT|HTG|America/Port-au-Prince|fr","HU|HUF|Europe/Budapest|en","ID|IDR|Asia/Jakarta|en","IE|EUR|Europe/Dublin|en","IL|ILS|Asia/Jerusalem|en,ar","IM|GBP|Europe/Isle_of_Man|en","IN|INR|Asia/Kolkata|hi,en,ur","IO|USD|Indian/Chagos|en","IQ|IQD|Asia/Baghdad|ar","IR|IRR|Asia/Tehran|ar,en","IS|ISK|Atlantic/Reykjavik|en","IT|EUR|Europe/Rome|en","JE|GBP|Europe/Jersey|en,fr","JM|JMD|America/Jamaica|en","JO|JOD|Asia/Amman|ar,en","JP|JPY|Asia/Tokyo|en","KE|KES|Africa/Nairobi|sw,en","KG|KGS|Asia/Bishkek|en","KH|KHR|Asia/Phnom_Penh|en","KI|AUD|Pacific/Tarawa|en","KM|KMF|Indian/Comoro|fr,ar","KN|XCD|America/St_Kitts|en","KP|KPW|Asia/Pyongyang|en","KR|KRW|Asia/Seoul|en","KW|KWD|Asia/Kuwait|ar,en","KY|KYD|America/Cayman|en","KZ|KZT|Asia/Almaty|en","LA|LAK|Asia/Vientiane|en","LB|LBP|Asia/Beirut|ar,fr,en","LC|XCD|America/St_Lucia|en","LI|CHF|Europe/Vaduz|en","LK|LKR|Asia/Colombo|en","LR|LRD|Africa/Monrovia|en","LS|LSL|Africa/Maseru|en","LT|EUR|Europe/Vilnius|en","LU|EUR|Europe/Luxembourg|fr,en","LV|EUR|Europe/Riga|en","LY|LYD|Africa/Tripoli|ar","MA|MAD|Africa/Casablanca|ar,fr","MC|EUR|Europe/Monaco|fr","MD|MDL|Europe/Chisinau|en","ME|EUR|Europe/Podgorica|en","MF|EUR|America/Marigot|fr","MG|MGA|Indian/Antananarivo|fr,en","MH|USD|Pacific/Majuro|en","MK|MKD|Europe/Skopje|en","ML|XOF|Africa/Bamako|fr","MM|MMK|Asia/Yangon|en","MN|MNT|Asia/Ulaanbaatar|en","MO|MOP|Asia/Macau|pt,zh","MP|USD|Pacific/Saipan|en","MQ|EUR|America/Martinique|fr","MR|MRU|Africa/Nouakchott|ar,fr","MS|XCD|America/Montserrat|en","MT|EUR|Europe/Malta|en","MU|MUR|Indian/Mauritius|fr,en","MV|MVR|Indian/Maldives|en","MW|MWK|Africa/Blantyre|en","MX|MXN|America/Mexico_City|es,en","MY|MYR|Asia/Kuala_Lumpur|en,zh","MZ|MZN|Africa/Maputo|pt,sw","NA|NAD|Africa/Windhoek|en","NC|XPF|Pacific/Noumea|fr","NE|XOF|Africa/Niamey|fr,ha","NF|AUD|Pacific/Norfolk|en","NG|NGN|Africa/Lagos|ig,ha,yo,en,pcm","NI|NIO|America/Managua|es","NL|EUR|Europe/Amsterdam|en","NO|NOK|Europe/Oslo|en","NP|NPR|Asia/Kathmandu|en,hi","NR|AUD|Pacific/Nauru|en","NU|NZD|Pacific/Niue|en","NZ|NZD|Pacific/Auckland|en","OM|OMR|Asia/Muscat|ar,en","PA|PAB|America/Panama|es,en","PE|PEN|America/Lima|es","PF|XPF|Pacific/Tahiti|fr","PG|PGK|Pacific/Port_Moresby|en,pcm","PH|PHP|Asia/Manila|en,es","PK|PKR|Asia/Karachi|ur,en","PL|PLN|Europe/Warsaw|en","PM|EUR|America/Miquelon|fr","PN|NZD|Pacific/Pitcairn|en","PR|USD|America/Puerto_Rico|es,en","PS|ILS|Asia/Gaza|ar,en","PT|EUR|Europe/Lisbon|pt,en","PW|USD|Pacific/Palau|en","PY|PYG|America/Asuncion|es","QA|QAR|Asia/Qatar|ar,en","RE|EUR|Indian/Reunion|fr","RO|RON|Europe/Bucharest|en","RS|RSD|Europe/Belgrade|en","RU|RUB|Europe/Moscow|en","RW|RWF|Africa/Kigali|en,fr,sw","SA|SAR|Asia/Riyadh|ar,en","SB|SBD|Pacific/Guadalcanal|en","SC|SCR|Indian/Mahe|fr,en","SD|SDG|Africa/Khartoum|ar,en","SE|SEK|Europe/Stockholm|en","SG|SGD|Asia/Singapore|en,zh","SH|SHP|Atlantic/St_Helena|en","SI|EUR|Europe/Ljubljana|en","SJ|NOK|Arctic/Longyearbyen|en","SK|EUR|Europe/Bratislava|en","SL|SLE|Africa/Freetown|en,pcm","SM|EUR|Europe/San_Marino|en","SN|XOF|Africa/Dakar|fr","SO|SOS|Africa/Mogadishu|ar,en","SR|SRD|America/Paramaribo|en","SS|SSP|Africa/Juba|en,ar","ST|STN|Africa/Sao_Tome|pt","SV|USD|America/El_Salvador|es","SX|XCG|America/Lower_Princes|en","SY|SYP|Asia/Damascus|ar","SZ|SZL|Africa/Mbabane|en","TC|USD|America/Grand_Turk|en","TD|XAF|Africa/Ndjamena|fr,ar","TF|EUR|Indian/Kerguelen|fr","TG|XOF|Africa/Lome|fr","TH|THB|Asia/Bangkok|en","TJ|TJS|Asia/Dushanbe|en","TK|NZD|Pacific/Fakaofo|en","TL|USD|Asia/Dili|pt","TM|TMT|Asia/Ashgabat|en","TN|TND|Africa/Tunis|ar,fr","TO|TOP|Pacific/Tongatapu|en","TR|TRY|Europe/Istanbul|en","TT|TTD|America/Port_of_Spain|en","TV|AUD|Pacific/Funafuti|en","TW|TWD|Asia/Taipei|zh,en","TZ|TZS|Africa/Dar_es_Salaam|sw,en","UA|UAH|Europe/Kyiv|en","UG|UGX|Africa/Kampala|en,sw","UM|USD|Pacific/Midway|en","US|USD|America/New_York|en,es","UY|UYU|America/Montevideo|es","UZ|UZS|Asia/Samarkand|en","VA|EUR|Europe/Vatican|en","VC|XCD|America/St_Vincent|en","VE|VES|America/Caracas|es","VG|USD|America/Tortola|en","VI|USD|America/St_Thomas|en","VN|VND|Asia/Ho_Chi_Minh|en","VU|VUV|Pacific/Efate|en,fr","WF|XPF|Pacific/Wallis|fr","WS|WST|Pacific/Apia|en","YE|YER|Asia/Aden|ar","YT|EUR|Indian/Mayotte|fr","ZA|ZAR|Africa/Johannesburg|en","ZM|ZMW|Africa/Lusaka|en","ZW|ZWG|Africa/Harare|en"];
+
+/* Front languages that are voice-report languages (captions stay English
+   until a full-app language is picked), shown in front for their country
+   with that country's flag. */
+var EXTRA_LANGS={
+ bn:{code:"bn",name:"Bengali",native:"বাংলা",speech:"bn-IN",home:"IN"},
+ ta:{code:"ta",name:"Tamil",native:"தமிழ்",speech:"ta-IN",home:"IN"},
+ te:{code:"te",name:"Telugu",native:"తెలుగు",speech:"te-IN",home:"IN"},
+ mr:{code:"mr",name:"Marathi",native:"मराठी",speech:"mr-IN",home:"IN"},
+ tw:{code:"tw",name:"Twi",native:"Twi",speech:"tw-GH",home:"GH"},
+ ga:{code:"ga",name:"Ga",native:"Gã",speech:"gaa-GH",home:"GH"},
+ ee:{code:"ee",name:"Ewe",native:"Eʋegbe",speech:"ee-GH",home:"GH"}
+};
+
+/* Igbo completion: community, reports, stock, meetings, price watch */
+Object.assign(APP_T.en,{stockSearchPh:"Search name or barcode…",chatPh:"Write a message…",ownerSearchPh:"Search name, shop, hotel, supplier…",meetingTitlePh:"e.g. Owners price-watch meeting",meetingPlacePh:"e.g. My shop, Market Road — or online voice call",meetingNotesPh:"e.g. Goods and fuel prices, best supplier this week",aiInputPh:"Search price information or ask the AI…",aiFabPh:"Ask AI for help…",cashPh:"e.g. 4500",prodPh:"e.g. Groundnut oil 1L",navHome:"Home",navShop:"Shop",navHotel:"Hotel",navCompare:"Compare",navHelp:"Help","savedNote": "Your choices and entries are saved on this device. Clear demo removes the demo entries.", "reportsIntro": "Yesterday, last 7 days, last 30 days, any date you choose — and compare two days. Sales, profit, stock and debt for every day you close.", "chooseDate": "Choose a date", "showThisDay": "Show this day", "firstDay": "First day", "secondDay": "Second day", "salesByDay": "Sales by day", "playThisReport": "Play this report", "downloadThisReport": "Download this report", "comparedToday": "Compared with today", "checksPeriod": "Checks for this period", "searchStock": "Search stock", "searchStockHint": "Type a product name or barcode to find it in your stock.", "searchProducts": "Search products", "photoStockCheck": "Photo stock check", "photoCheckHint": "Surprise check: the app picks goods at random. Staff count them and send a photo now, so stock truth stays honest.", "startPhotoCheck": "Start photo check", "photoCountedGoods": "Photo of the counted goods", "confirmCountPhoto": "Confirm count + photo", "damagePhotoLabel": "Photo proof of the damage", "damagePhotoHint": "Take or choose a photo of the broken or spoiled goods. Damage recorded without a photo is flagged “No photo proof” for the owner.", "ownersCommunity": "Owners Community", "commIntro": "Chat with business owners like you, add friends, organise meetings — and ask the AI assistant about price increases and the best plan for your business. You can also connect Facebook and other social media to find friends who already have this app.", "demoCommunity": "Demo community — sample owners", "yourChats": "Your chats", "chatsHint": "Owners Circle is for all owners together. Add friends in Find owners — or connect Facebook and other social media there to find friends who already have this app — to chat one-to-one. Notes to myself is your private notebook.", "sendBtn": "Send", "connectSocial": "Connect friends from Facebook & social media", "connectSocialHint": "Connect an account and we show only your friends who also have Sales Monitor AI, so you can add them and chat here. Friends who do not have the app yet are never shown as app friends — invite them below instead.", "demoPreviewFriends": "Demo preview — sample friends", "liveSignInHint": "In the live app you sign in on Facebook or the social app itself and approve permission there. Sales Monitor AI never sees your password.", "privacyOnlyFriends": "Only friends who also have this app are shown to you.", "privacyNothingPosted": "Nothing is posted to your Facebook or social media, and your business numbers stay private.", "privacyChooseFriend": "You choose each friend yourself — nobody is added automatically — and you can disconnect anytime.", "copyInviteNoApp": "Copy invite for friends without the app", "findOwnersLikeYou": "Find owners like you", "findHint": "Shop owners, hotel owners and suppliers in your country. Tap Add friend, then chat with them in Chats.", "searchOwners": "Search owners", "organiseMeeting": "Organise a meeting", "meetingHint": "Invite owners to talk prices, suppliers or hotel business. Your meeting is announced in Owners Circle, and you can download a calendar file or copy the invite to share.", "meetingTitle": "Meeting title", "meetingDateLabel": "Date — tap a day, or pick your own", "tomorrow": "Tomorrow", "thisSaturday": "This Saturday", "nextWeek": "Next week", "timeLabel": "Time", "placeOrLink": "Place or online link", "whoInvite": "Who to invite", "allOwners": "All owners", "myFriends": "My friends", "shopOwners": "Shop owners", "hotelOwners": "Hotel owners", "suppliers": "Suppliers", "discussWhat": "What will you discuss?", "createMeeting": "Create meeting", "upcomingMeetings": "Upcoming meetings", "marketIntro": "Price-increase watch, goods that usually rise first, seasonal demand and supplier comparison — so you buy before prices move, not after.", "adviceNotGuarantee": "Advice, not a guarantee — always check supplier prices before you buy", "compareSupplierH": "Compare supplier prices", "compareSupplierHint": "Enter the same good from up to three suppliers. The AI shows the cheapest, what you save, and what else to check — transport, quality, expiry date and credit terms can change the true price.", "goodLabel": "Good", "supplierAPrice": "Supplier A price", "supplierBPrice": "Supplier B price", "supplierCPrice": "Supplier C price (optional)", "qtyBuy": "Quantity you will buy", "comparePricesBtn": "Compare prices", "priceWatchH": "Price Watch alerts — AI monitors your goods", "priceWatchHint": "Choose the goods to watch. The AI monitors supplier and market price increases for them and notifies you here and in the Ask AI popup — with advice to buy more before prices climb, or raise your selling price to protect profit. You can also ask in Ask AI: “Watch rice price” or “Price Watch update”.", "demoPreviewWatch": "Demo preview — enter a supplier's new price to test an alert now; live alerts use supplier & market price updates", "aiAssistantH": "AI assistant — prices & best business plan", "aiAssistantHint": "Search price information, or ask anything: which goods may increase, what to stock, how to raise profit, or the best plan for your shop and hotel. Answers use the goods, sales and rooms you entered.", "chipHealth": "How is my business doing?", "chipGoodsIncrease": "Goods likely to increase", "chipBestPlan": "Best business plan", "chipStock": "What should I stock?", "chipProfit": "Increase my profit", "chipPriceWatch": "Price-increase watch", "chipHotelPlan": "Hotel plan", "chipSeasonal": "Seasonal demand", "chipMarketTrend": "Market trend this month", "askBtn": "Ask", "stockSearchPh": "Search name or barcode…", "chatPh": "Write a message…", "ownerSearchPh": "Search name, shop, hotel, supplier…", "meetingTitlePh": "e.g. Owners price-watch meeting", "meetingPlacePh": "e.g. My shop, Market Road — or online voice call", "meetingNotesPh": "e.g. Goods and fuel prices, best supplier this week", "aiInputPh": "Search price information or ask the AI…"});
+Object.assign(APP_T.ig,{stockSearchPh:"Chọọ aha ma ọ bụ koodu…",chatPh:"Dee ozi…",ownerSearchPh:"Chọọ aha, ụlọ ahịa, họtẹl, onye na-eweta ngwa…",meetingTitlePh:"dịka Nzukọ nlele ọnụ ahịa ndị nwe",meetingPlacePh:"dịka Ụlọ ahịa m, Market Road — ma ọ bụ oku olu n'ịntanetị",meetingNotesPh:"dịka Ọnụ ngwa na mmanụ, onye na-eweta kacha mma izu a",aiInputPh:"Chọọ ozi ọnụ ahịa ma ọ bụ jụọ AI…",aiFabPh:"Jụọ AI maka enyemaka…",cashPh:"dịka 4500",prodPh:"dịka Mmanụ ahụekere 1L","savedNote": "Echekwara nhọrọ na ihe ị tinyere na ngwaọrụ a. Ihichapụ demo na-ewepụ ihe demo.", "reportsIntro": "Ụnyaahụ, ụbọchị 7 gara aga, ụbọchị 30 gara aga, ụbọchị ọ bụla ị họọrọ — tụnyekwa ụbọchị abụọ. Ire, uru, ngwa na ụgwọ maka ụbọchị ọ bụla ị mechiri.", "chooseDate": "Họrọ ụbọchị", "showThisDay": "Gosi ụbọchị a", "firstDay": "Ụbọchị mbụ", "secondDay": "Ụbọchị nke abụọ", "salesByDay": "Ire kwa ụbọchị", "playThisReport": "Kpọọ akụkọ a", "downloadThisReport": "Budata akụkọ a", "comparedToday": "Tụnyere taa", "checksPeriod": "Nyocha maka oge a", "searchStock": "Chọọ ngwa", "searchStockHint": "Dee aha ngwaahịa ma ọ bụ koodu barcode iji chọta ya na ngwa gị.", "searchProducts": "Chọọ ngwaahịa", "photoStockCheck": "Nyocha ngwa site na foto", "photoCheckHint": "Nyocha mberede: ngwa ahụ na-ahọrọ ngwa na-enweghị usoro. Ndị ọrụ na-agụ ha ma ziga foto ugbu a, ka eziokwu ngwa wee dị ọcha.", "startPhotoCheck": "Bido nyocha foto", "photoCountedGoods": "Foto ngwa a gụrụ", "confirmCountPhoto": "Kwenye ọnụọgụ + foto", "damagePhotoLabel": "Ihe akaebe foto nke mmebi ahụ", "damagePhotoHint": "Were ma ọ bụ họrọ foto ngwa gbajiri ma ọ bụ mebie. A na-aka mmebi e dekọrọ na-enweghị foto “Enweghị ihe akaebe foto” maka onye nwe.", "ownersCommunity": "Obodo Ndị Nwe Azụmahịa", "commIntro": "Kparịta ụka na ndị nwe azụmahịa dị ka gị, tinye ndị enyi, hazie nzukọ — jụọkwa onye enyemaka AI maka ịrị elu ọnụ ahịa na atụmatụ kacha mma maka azụmahịa gị. Ị nwekwara ike jikọọ Facebook na mgbasa ozi ọha ndị ọzọ iji chọta ndị enyi nwere ngwa a.", "demoCommunity": "Obodo demo — ndị nwe ihe atụ", "yourChats": "Mkparịta ụka gị", "chatsHint": "Otu Ndị Nwe bụ maka ndị nwe niile ọnụ. Tinye ndị enyi na Chọta ndị nwe — ma ọ bụ jikọọ Facebook na mgbasa ozi ọha ndị ọzọ ebe ahụ iji chọta ndị enyi nwere ngwa a — iji kparịta ụka otu na otu. Ihe ndetu nye onwe m bụ akwụkwọ ndetu nkeonwe gị.", "sendBtn": "Ziga", "connectSocial": "Jikọọ ndị enyi sitere na Facebook na mgbasa ozi ọha", "connectSocialHint": "Jikọọ akaụntụ, anyị ga-egosi naanị ndị enyi gị nwere Sales Monitor AI, ka ị tinye ha ma kparịta ụka ebe a. A naghị egosi ndị enyi na-enwebeghị ngwa ahụ dị ka ndị enyi ngwa — kpọọ ha n'okpuru kama.", "demoPreviewFriends": "Nlele demo — ndị enyi ihe atụ", "liveSignInHint": "Na ngwa dị ndụ, ị na-abanye na Facebook ma ọ bụ ngwa ọha n'onwe ya ma kwado ikike ebe ahụ. Sales Monitor AI anaghị ahụ okwuntughe gị ma ọlị.", "privacyOnlyFriends": "A na-egosi gị naanị ndị enyi nwere ngwa a.", "privacyNothingPosted": "Ọ dịghị ihe a na-ebipụta na Facebook ma ọ bụ mgbasa ozi ọha gị, ọnụọgụ azụmahịa gị na-anọgide na nzuzo.", "privacyChooseFriend": "Ị na-ahọrọ enyi ọ bụla n'onwe gị — a naghị etinye onye ọ bụla na-akpaghị aka — ị nwekwara ike kwụsị njikọ mgbe ọ bụla.", "copyInviteNoApp": "Detuo akwụkwọ ịkpọ oku maka ndị enyi na-enweghị ngwa", "findOwnersLikeYou": "Chọta ndị nwe dị ka gị", "findHint": "Ndị nwe ụlọ ahịa, ndị nwe họtẹl na ndị na-ebubata ngwa na obodo gị. Pịa Tinye enyi, wee kparịta ụka na ha na Mkparịta ụka.", "searchOwners": "Chọọ ndị nwe", "organiseMeeting": "Hazie nzukọ", "meetingHint": "Kpọọ ndị nwe ka ha kwuo maka ọnụ ahịa, ndị na-ebubata ngwa ma ọ bụ azụmahịa họtẹl. A na-ekwupụta nzukọ gị na Otu Ndị Nwe, ị nwekwara ike budata faịlụ kalenda ma ọ bụ detuo akwụkwọ ịkpọ oku iji kesaa.", "meetingTitle": "Aha nzukọ", "meetingDateLabel": "Ụbọchị — pịa ụbọchị, ma ọ bụ họrọ nke gị", "tomorrow": "Echi", "thisSaturday": "Satọdee a", "nextWeek": "Izu na-abịa", "timeLabel": "Oge", "placeOrLink": "Ebe ma ọ bụ njikọ ịntanetị", "whoInvite": "Onye a ga-akpọ", "allOwners": "Ndị nwe niile", "myFriends": "Ndị enyi m", "shopOwners": "Ndị nwe ụlọ ahịa", "hotelOwners": "Ndị nwe họtẹl", "suppliers": "Ndị na-ebubata ngwa", "discussWhat": "Gịnị ka ị ga-atụle?", "createMeeting": "Mepụta nzukọ", "upcomingMeetings": "Nzukọ na-abịa", "marketIntro": "Nleba anya ịrị elu ọnụ ahịa, ngwa na-ebuli ụzọ, ọchịchọ oge na ntụnyere ndị na-ebubata ngwa — ka ị zụta tupu ọnụ ahịa agbanwee, ọ bụghị mgbe e mesịrị.", "adviceNotGuarantee": "Ndụmọdụ, ọ bụghị nkwa — na-elele ọnụ ahịa ndị na-ebubata ngwa mgbe niile tupu ị zụta", "compareSupplierH": "Tụnyere ọnụ ahịa ndị na-ebubata ngwa", "compareSupplierHint": "Tinye otu ngwa sitere na ndị na-ebubata ngwa ruo atọ. AI na-egosi nke kacha ọnụ ala, ihe ị na-echekwa, na ihe ọzọ ị ga-elele — njem, ịdị mma, ụbọchị njedebe na usoro kredit nwere ike ịgbanwe ezi ọnụ ahịa.", "goodLabel": "Ngwa", "supplierAPrice": "Ọnụ ahịa onye na-ebubata A", "supplierBPrice": "Ọnụ ahịa onye na-ebubata B", "supplierCPrice": "Ọnụ ahịa onye na-ebubata C (nhọrọ)", "qtyBuy": "Ọnụọgụ ị ga-azụta", "comparePricesBtn": "Tụnyere ọnụ ahịa", "priceWatchH": "Ịdọ aka ná ntị Nleba Ọnụ Ahịa — AI na-elele ngwa gị", "priceWatchHint": "Họrọ ngwa ị ga-elele. AI na-elele ịrị elu ọnụ ahịa onye na-ebubata na ahịa maka ha ma gwa gị ebe a na na windo Jụọ AI — na ndụmọdụ ịzụta ọzọ tupu ọnụ ahịa arịọ, ma ọ bụ bulie ọnụ ahịa ire gị iji chekwaa uru. Ị nwekwara ike jụọ na Jụọ AI: “Lelee ọnụ ahịa osikapa” ma ọ bụ “Mmelite Nleba Ọnụ Ahịa”.", "demoPreviewWatch": "Nlele demo — tinye ọnụ ahịa ọhụrụ onye na-ebubata iji nwalee ịdọ aka ná ntị ugbu a; ịdọ aka ná ntị dị ndụ na-eji mmelite ọnụ ahịa onye na-ebubata na ahịa", "aiAssistantH": "Onye enyemaka AI — ọnụ ahịa na atụmatụ azụmahịa kacha mma", "aiAssistantHint": "Chọọ ozi ọnụ ahịa, ma ọ bụ jụọ ihe ọ bụla: ngwa ndị nwere ike ịrịọ, ihe ị ga-echekwa, otu ị ga-esi bulie uru, ma ọ bụ atụmatụ kacha mma maka ụlọ ahịa na họtẹl gị. Azịza na-eji ngwa, ire na ọnụ ụlọ ị tinyere.", "chipHealth": "Kedu ka azụmahịa m dị?", "chipGoodsIncrease": "Ngwa nwere ike ịrịọ", "chipBestPlan": "Atụmatụ azụmahịa kacha mma", "chipStock": "Gịnị ka m ga-echekwa?", "chipProfit": "Bulie uru m", "chipPriceWatch": "Nleba ịrị elu ọnụ ahịa", "chipHotelPlan": "Atụmatụ họtẹl", "chipSeasonal": "Ọchịchọ oge", "chipMarketTrend": "Usoro ahịa n'ọnwa a", "askBtn": "Jụọ", "stockSearchPh": "Chọọ aha ma ọ bụ barcode…", "chatPh": "Dee ozi…", "ownerSearchPh": "Chọọ aha, ụlọ ahịa, họtẹl, onye na-ebubata ngwa…", "meetingTitlePh": "dịka Nzukọ nleba ọnụ ahịa ndị nwe", "meetingPlacePh": "dịka Ụlọ ahịa m, Okporo Ahịa — ma ọ bụ oku olu ịntanetị", "meetingNotesPh": "dịka Ọnụ ahịa ngwa na mmanụ, onye na-ebubata kacha mma n'izu a", "aiInputPh": "Chọọ ozi ọnụ ahịa ma ọ bụ jụọ AI…"});
+var COUNTRY_DATA=["AD|EUR|Europe/Andorra|es,fr","AE|AED|Asia/Dubai|ar,en","AF|AFN|Asia/Kabul|ur,en","AG|XCD|America/Antigua|en","AI|XCD|America/Anguilla|en","AL|ALL|Europe/Tirane|en","AM|AMD|Asia/Yerevan|en","AO|AOA|Africa/Luanda|pt","AQ|USD|UTC|en","AR|ARS|America/Argentina/Buenos_Aires|es","AS|USD|Pacific/Pago_Pago|en","AT|EUR|Europe/Vienna|en","AU|AUD|Australia/Sydney|en","AW|AWG|America/Aruba|en,es","AX|EUR|Europe/Mariehamn|en","AZ|AZN|Asia/Baku|en","BA|BAM|Europe/Sarajevo|en","BB|BBD|America/Barbados|en","BD|BDT|Asia/Dhaka|en","BE|EUR|Europe/Brussels|fr,en","BF|XOF|Africa/Ouagadougou|fr","BG|BGN|Europe/Sofia|en","BH|BHD|Asia/Bahrain|ar,en","BI|BIF|Africa/Bujumbura|fr,sw,en","BJ|XOF|Africa/Porto-Novo|fr,yo","BL|EUR|America/St_Barthelemy|fr","BM|BMD|Atlantic/Bermuda|en","BN|BND|Asia/Brunei|en","BO|BOB|America/La_Paz|es","BQ|USD|America/Kralendijk|en,es","BR|BRL|America/Sao_Paulo|pt","BS|BSD|America/Nassau|en","BT|BTN|Asia/Thimphu|en","BV|NOK|UTC|en","BW|BWP|Africa/Gaborone|en","BY|BYN|Europe/Minsk|en","BZ|BZD|America/Belize|en,es","CA|CAD|America/Toronto|en,fr","CC|AUD|Indian/Cocos|en","CD|CDF|Africa/Kinshasa|fr,sw","CF|XAF|Africa/Bangui|fr","CG|XAF|Africa/Brazzaville|fr","CH|CHF|Europe/Zurich|fr,en","CI|XOF|Africa/Abidjan|fr","CK|NZD|Pacific/Rarotonga|en","CL|CLP|America/Santiago|es","CM|XAF|Africa/Douala|fr,en","CN|CNY|Asia/Shanghai|zh,en","CO|COP|America/Bogota|es","CR|CRC|America/Costa_Rica|es,en","CU|CUP|America/Havana|es","CV|CVE|Atlantic/Cape_Verde|pt","CW|XCG|America/Curacao|en,es","CX|AUD|Indian/Christmas|en","CY|EUR|Asia/Nicosia|en","CZ|CZK|Europe/Prague|en","DE|EUR|Europe/Berlin|en","DJ|DJF|Africa/Djibouti|fr,ar","DK|DKK|Europe/Copenhagen|en","DM|XCD|America/Dominica|en","DO|DOP|America/Santo_Domingo|es","DZ|DZD|Africa/Algiers|ar,fr","EC|USD|America/Guayaquil|es","EE|EUR|Europe/Tallinn|en","EG|EGP|Africa/Cairo|ar,en","EH|MAD|Africa/El_Aaiun|ar,es","ER|ERN|Africa/Asmara|en,ar","ES|EUR|Europe/Madrid|es,en","ET|ETB|Africa/Addis_Ababa|en,ar","FI|EUR|Europe/Helsinki|en","FJ|FJD|Pacific/Fiji|en","FK|FKP|Atlantic/Stanley|en","FM|USD|Pacific/Chuuk|en","FO|DKK|Atlantic/Faroe|en","FR|EUR|Europe/Paris|fr,en","GA|XAF|Africa/Libreville|fr","GB|GBP|Europe/London|en","GD|XCD|America/Grenada|en","GE|GEL|Asia/Tbilisi|en","GF|EUR|America/Cayenne|fr","GG|GBP|Europe/Guernsey|en","GH|GHS|Africa/Accra|en,tw,ga,ee","GI|GIP|Europe/Gibraltar|en,es","GL|DKK|America/Nuuk|en","GM|GMD|Africa/Banjul|en","GN|GNF|Africa/Conakry|fr","GP|EUR|America/Guadeloupe|fr","GQ|XAF|Africa/Malabo|es,fr,pt","GR|EUR|Europe/Athens|en","GS|GBP|Atlantic/South_Georgia|en","GT|GTQ|America/Guatemala|es","GU|USD|Pacific/Guam|en","GW|XOF|Africa/Bissau|pt","GY|GYD|America/Guyana|en","HK|HKD|Asia/Hong_Kong|zh,en","HM|AUD|UTC|en","HN|HNL|America/Tegucigalpa|es","HR|EUR|Europe/Zagreb|en","HT|HTG|America/Port-au-Prince|fr","HU|HUF|Europe/Budapest|en","ID|IDR|Asia/Jakarta|en","IE|EUR|Europe/Dublin|en","IL|ILS|Asia/Jerusalem|en,ar","IM|GBP|Europe/Isle_of_Man|en","IN|INR|Asia/Kolkata|hi,bn,ta,te,mr,en,ur","IO|USD|Indian/Chagos|en","IQ|IQD|Asia/Baghdad|ar","IR|IRR|Asia/Tehran|ar,en","IS|ISK|Atlantic/Reykjavik|en","IT|EUR|Europe/Rome|en","JE|GBP|Europe/Jersey|en,fr","JM|JMD|America/Jamaica|en","JO|JOD|Asia/Amman|ar,en","JP|JPY|Asia/Tokyo|en","KE|KES|Africa/Nairobi|sw,en","KG|KGS|Asia/Bishkek|en","KH|KHR|Asia/Phnom_Penh|en","KI|AUD|Pacific/Tarawa|en","KM|KMF|Indian/Comoro|fr,ar","KN|XCD|America/St_Kitts|en","KP|KPW|Asia/Pyongyang|en","KR|KRW|Asia/Seoul|en","KW|KWD|Asia/Kuwait|ar,en","KY|KYD|America/Cayman|en","KZ|KZT|Asia/Almaty|en","LA|LAK|Asia/Vientiane|en","LB|LBP|Asia/Beirut|ar,fr,en","LC|XCD|America/St_Lucia|en","LI|CHF|Europe/Vaduz|en","LK|LKR|Asia/Colombo|en","LR|LRD|Africa/Monrovia|en","LS|LSL|Africa/Maseru|en","LT|EUR|Europe/Vilnius|en","LU|EUR|Europe/Luxembourg|fr,en","LV|EUR|Europe/Riga|en","LY|LYD|Africa/Tripoli|ar","MA|MAD|Africa/Casablanca|ar,fr","MC|EUR|Europe/Monaco|fr","MD|MDL|Europe/Chisinau|en","ME|EUR|Europe/Podgorica|en","MF|EUR|America/Marigot|fr","MG|MGA|Indian/Antananarivo|fr,en","MH|USD|Pacific/Majuro|en","MK|MKD|Europe/Skopje|en","ML|XOF|Africa/Bamako|fr","MM|MMK|Asia/Yangon|en","MN|MNT|Asia/Ulaanbaatar|en","MO|MOP|Asia/Macau|pt,zh","MP|USD|Pacific/Saipan|en","MQ|EUR|America/Martinique|fr","MR|MRU|Africa/Nouakchott|ar,fr","MS|XCD|America/Montserrat|en","MT|EUR|Europe/Malta|en","MU|MUR|Indian/Mauritius|fr,en","MV|MVR|Indian/Maldives|en","MW|MWK|Africa/Blantyre|en","MX|MXN|America/Mexico_City|es,en","MY|MYR|Asia/Kuala_Lumpur|en,zh","MZ|MZN|Africa/Maputo|pt,sw","NA|NAD|Africa/Windhoek|en","NC|XPF|Pacific/Noumea|fr","NE|XOF|Africa/Niamey|fr,ha","NF|AUD|Pacific/Norfolk|en","NG|NGN|Africa/Lagos|ig,ha,yo,en,pcm","NI|NIO|America/Managua|es","NL|EUR|Europe/Amsterdam|en","NO|NOK|Europe/Oslo|en","NP|NPR|Asia/Kathmandu|en,hi","NR|AUD|Pacific/Nauru|en","NU|NZD|Pacific/Niue|en","NZ|NZD|Pacific/Auckland|en","OM|OMR|Asia/Muscat|ar,en","PA|PAB|America/Panama|es,en","PE|PEN|America/Lima|es","PF|XPF|Pacific/Tahiti|fr","PG|PGK|Pacific/Port_Moresby|en,pcm","PH|PHP|Asia/Manila|en,es","PK|PKR|Asia/Karachi|ur,en","PL|PLN|Europe/Warsaw|en","PM|EUR|America/Miquelon|fr","PN|NZD|Pacific/Pitcairn|en","PR|USD|America/Puerto_Rico|es,en","PS|ILS|Asia/Gaza|ar,en","PT|EUR|Europe/Lisbon|pt,en","PW|USD|Pacific/Palau|en","PY|PYG|America/Asuncion|es","QA|QAR|Asia/Qatar|ar,en","RE|EUR|Indian/Reunion|fr","RO|RON|Europe/Bucharest|en","RS|RSD|Europe/Belgrade|en","RU|RUB|Europe/Moscow|en","RW|RWF|Africa/Kigali|en,fr,sw","SA|SAR|Asia/Riyadh|ar,en","SB|SBD|Pacific/Guadalcanal|en","SC|SCR|Indian/Mahe|fr,en","SD|SDG|Africa/Khartoum|ar,en","SE|SEK|Europe/Stockholm|en","SG|SGD|Asia/Singapore|en,zh","SH|SHP|Atlantic/St_Helena|en","SI|EUR|Europe/Ljubljana|en","SJ|NOK|Arctic/Longyearbyen|en","SK|EUR|Europe/Bratislava|en","SL|SLE|Africa/Freetown|en,pcm","SM|EUR|Europe/San_Marino|en","SN|XOF|Africa/Dakar|fr","SO|SOS|Africa/Mogadishu|ar,en","SR|SRD|America/Paramaribo|en","SS|SSP|Africa/Juba|en,ar","ST|STN|Africa/Sao_Tome|pt","SV|USD|America/El_Salvador|es","SX|XCG|America/Lower_Princes|en","SY|SYP|Asia/Damascus|ar","SZ|SZL|Africa/Mbabane|en","TC|USD|America/Grand_Turk|en","TD|XAF|Africa/Ndjamena|fr,ar","TF|EUR|Indian/Kerguelen|fr","TG|XOF|Africa/Lome|fr","TH|THB|Asia/Bangkok|en","TJ|TJS|Asia/Dushanbe|en","TK|NZD|Pacific/Fakaofo|en","TL|USD|Asia/Dili|pt","TM|TMT|Asia/Ashgabat|en","TN|TND|Africa/Tunis|ar,fr","TO|TOP|Pacific/Tongatapu|en","TR|TRY|Europe/Istanbul|en","TT|TTD|America/Port_of_Spain|en","TV|AUD|Pacific/Funafuti|en","TW|TWD|Asia/Taipei|zh,en","TZ|TZS|Africa/Dar_es_Salaam|sw,en","UA|UAH|Europe/Kyiv|en","UG|UGX|Africa/Kampala|en,sw","UM|USD|Pacific/Midway|en","US|USD|America/New_York|en,es","UY|UYU|America/Montevideo|es","UZ|UZS|Asia/Samarkand|en","VA|EUR|Europe/Vatican|en","VC|XCD|America/St_Vincent|en","VE|VES|America/Caracas|es","VG|USD|America/Tortola|en","VI|USD|America/St_Thomas|en","VN|VND|Asia/Ho_Chi_Minh|en","VU|VUV|Pacific/Efate|en,fr","WF|XPF|Pacific/Wallis|fr","WS|WST|Pacific/Apia|en","YE|YER|Asia/Aden|ar","YT|EUR|Indian/Mayotte|fr","ZA|ZAR|Africa/Johannesburg|en","ZM|ZMW|Africa/Lusaka|en","ZW|ZWG|Africa/Harare|en"];
 var COUNTRIES=COUNTRY_DATA.map(function(r){var p=r.split("|");return{code:p[0],cur:p[1],tz:p[2],langs:p[3].split(",")}});
 var POPULAR_COUNTRIES=["US","CA","GB"];
 var POPULAR_CURRENCIES=["NGN","CAD","USD","EUR","GBP","GHS","KES","ZAR","XOF","XAF","MAD","EGP","AED","SAR","INR","CNY"];
@@ -1559,6 +1589,9 @@ var ALL_TIMEZONES=(window.Intl&&Intl.supportedValuesOf)?Intl.supportedValuesOf("
 if(ALL_TIMEZONES.indexOf("UTC")<0)ALL_TIMEZONES.push("UTC");
 var NIGERIAN_LANGS=["Fulfulde", "Kanuri", "Ibibio", "Efik", "Annang", "Oron", "Tiv", "Ijaw (Izon)", "Urhobo", "Itsekiri", "Isoko", "Nupe", "Gbagyi (Gwari)", "Idoma", "Igala", "Ebira", "Jukun", "Berom (Birom)", "Ngas (Angas)", "Tarok", "Eggon", "Alago", "Atyap", "Bajju", "Ham (Jaba)", "Adara", "Gworok (Kagoro)", "Moroa", "Numana", "Ninzo", "Kamantan", "Ikulu", "Tsam (Chawai)", "Kurama", "Koro", "Kadara", "Kambari", "Lela (Dakarkari)", "Boko", "Busa", "Baatonum (Bariba)", "Dendi", "Kotoko", "Shuwa Arabic", "Marghi", "Huba (Kilba)", "Bura", "Pabir", "Kyibaku (Chibok)", "Gude", "Nzanyi", "Fali", "Bwatiye (Bata)", "Bachama", "Mbula", "Lunguda", "Waja", "Tangale", "Bole", "Ngamo", "Karekare", "Dera", "Pero", "Tula", "Awak", "Cham", "Mumuye", "Yandang", "Koma", "Verre", "Chamba", "Mambila", "Kaka", "Ndola", "Kuteb", "Ussa", "Jibu", "Wurkum", "Jenjo", "Karimjo", "Bandawa", "Kulung", "Shomo", "Kir", "Panso", "Hona", "Ga'anda", "Gabin", "Sharwa", "Sukur", "Kamwe", "Wandala (Mandara)", "Glavda", "Dghwede", "Podoko", "Mafa", "Mada", "Yeskwa", "Buh", "Gwandara", "Arum", "Kantana", "Kulere", "Mushere", "Mwaghavul", "Ron", "Fyer", "Bokkos", "Chip", "Tal", "Goemai", "Montol", "Kofyar", "Mernyang", "Yiwom", "Sur", "Bijim", "Legbo", "Yala", "Yache", "Ukelle", "Mbembe", "Ejagham (Ekoi)", "Boki", "Bekwarra", "Bette (Obudu)", "Igede", "Etulo", "Eloyi", "Agatu", "Akweya", "Okpella", "Etsako (Afemai)", "Esan", "Ora", "Emai", "Yekhee", "Ikpeshi", "Uneme", "Ososo", "Etuno (Igarra)", "Ogori", "Magongo", "Oworo", "Kakanda", "Kupa", "Gupa", "Bassa", "Bassa-Nge", "Gade", "Dibo", "Ashe", "Jaba", "Kagoma", "Nyankpa", "Hun (Duka)", "Cicipu", "Acipa", "Kamuku", "Baushi", "Zaar (Sayawa)", "Dass", "Boghom", "Geji", "Polci", "Zul", "Guruntum", "Miya", "Warji", "Kariya", "Pa'a", "Fyam", "Pyam", "Horom", "Obolo (Andoni)", "Khana (Ogoni)", "Gokana", "Tai", "Eleme", "Ikwerre", "Ekpeye", "Engenni", "Ogba", "Abua", "Odual", "Degema", "Kalabari", "Okrika", "Ibani", "Nembe", "Ogbia", "Epie-Atissa", "Biseni", "Zarama", "Okordia", "Gbarain", "Kolokuma", "Opokuma", "Sagbama", "Ekeremor", "Burutu", "Tuomo", "Kabowei", "Patani", "Arogbo", "Apoi", "Ikale", "Ilaje", "Egun", "Fon", "Qua", "Efut"];
 var selectedCountry=COUNTRIES.filter(function(c){return c.code==="NG"})[0];
+/* Pending gate choices: picking a country/language/currency in the gate
+   must not change the dashboard until "Enter app" confirms it. */
+var pendingCountry=selectedCountry,pendingLang=null,pendingVoiceLang=null;
 var currencyCode="NGN",pendingCurrency="NGN";
 var timezoneName="Africa/Lagos",pendingTimezone="Africa/Lagos";
 var voiceLang=null,hasEntered=false,gateStep=1;
@@ -1580,7 +1613,7 @@ function currencySymbol(code){
   }catch(e){}
   return code;
 }
-var ZERO_DEC={NGN:1,GHS:1,KES:1,XOF:1,XAF:1,JPY:1,KRW:1,VND:1,UGX:1,TZS:1,RWF:1,IDR:1,CLP:1,COP:1,HUF:1};
+var ZERO_DEC={NGN:1,GHS:1,KES:1,XOF:1,XAF:1,XPF:1,JPY:1,KRW:1,VND:1,UGX:1,TZS:1,RWF:1,IDR:1,CLP:1,COP:1,HUF:1,BIF:1,DJF:1,GNF:1,ISK:1,KMF:1,PYG:1,VUV:1,KHR:1,LAK:1,MMK:1,IQD:1,IRR:1,LBP:1,SYP:1,YER:1,SOS:1,SSP:1,SDG:1,AFN:1,AOA:1,CDF:1,MGA:1,MRU:1,SLL:1,SLE:1,STN:1,UYU:1};
 function fmtMoney(n,code){
   code=code||currencyCode;
   var digits=ZERO_DEC[code]?0:(Math.round(n*100)%100!==0?2:0);
@@ -1725,23 +1758,23 @@ function renderPaged(key,container,pager,items,pageSize,makeBtn){
   if(pages[key]>=total)pages[key]=total-1;
   if(pages[key]<0)pages[key]=0;
   container.innerHTML="";
-  if(!items.length){container.innerHTML='<div class="no-results">'+t("noResults")+"</div>"}
+  if(!items.length){container.innerHTML='<div class="no-results">'+gt("noResults")+"</div>"}
   items.slice(pages[key]*pageSize,(pages[key]+1)*pageSize).forEach(function(it){container.appendChild(makeBtn(it))});
   pager.innerHTML="";
   if(total<=1)return;
-  var prev=document.createElement("button");prev.type="button";prev.textContent=t("prevPage");prev.disabled=pages[key]===0;
+  var prev=document.createElement("button");prev.type="button";prev.textContent=gt("prevPage");prev.disabled=pages[key]===0;
   prev.addEventListener("click",function(){pages[key]--;renderPaged(key,container,pager,items,pageSize,makeBtn)});
-  var next=document.createElement("button");next.type="button";next.textContent=t("nextPage");next.disabled=pages[key]>=total-1;
+  var next=document.createElement("button");next.type="button";next.textContent=gt("nextPage");next.disabled=pages[key]>=total-1;
   next.addEventListener("click",function(){pages[key]++;renderPaged(key,container,pager,items,pageSize,makeBtn)});
   var dots=document.createElement("div");dots.className="page-dots";
   var start=Math.max(0,Math.min(pages[key]-3,total-7)),end=Math.min(total,start+7);
   for(var i=start;i<end;i++){(function(n){
     var d=document.createElement("button");d.type="button";d.className="page-dot"+(n===pages[key]?" on":"");d.textContent=n+1;
-    d.setAttribute("aria-label",tpl("pageOf",{n:n+1,total:total}));
+    d.setAttribute("aria-label",gtpl("pageOf",{n:n+1,total:total}));
     d.addEventListener("click",function(){pages[key]=n;renderPaged(key,container,pager,items,pageSize,makeBtn)});
     dots.appendChild(d);
   })(i)}
-  var info=document.createElement("div");info.className="page-info";info.textContent=tpl("pageOf",{n:pages[key]+1,total:total});
+  var info=document.createElement("div");info.className="page-info";info.textContent=gtpl("pageOf",{n:pages[key]+1,total:total});
   pager.appendChild(prev);pager.appendChild(dots);pager.appendChild(next);pager.appendChild(info);
   if(!container._swipe){
     container._swipe=true;var x0=null;
@@ -1757,8 +1790,8 @@ function renderPaged(key,container,pager,items,pageSize,makeBtn){
 }
 function countryBtn(c,big,photo){
   var b=document.createElement("button");b.type="button";
-  b.className="choice-btn"+(big?" big":"")+(photo?" photo-card":"")+(selectedCountry.code===c.code?" sel":"");
-  var locName=countryName(c.code),enName=countryName(c.code,"en");
+  b.className="choice-btn"+(big?" big":"")+(photo?" photo-card":"")+(pendingCountry.code===c.code?" sel":"");
+  var locName=countryName(c.code,gateLocale()),enName=countryName(c.code,"en");
   var label='<span class="flag" aria-hidden="true">'+flagEmoji(c.code)+'</span><span><b>'+locName+'</b><small>'+(locName===enName?c.code+" · "+c.cur:enName+" · "+c.cur)+'</small></span>';
   b.innerHTML=photo?'<img src="'+photoSetFor(c).hero+'" alt="" loading="eager"><span class="pc-body">'+label+"</span>":label;
   b.setAttribute("aria-label",locName);
@@ -1770,59 +1803,80 @@ function renderCountries(){
   var pop=$("#popularCountries");pop.innerHTML="";
   POPULAR_COUNTRIES.forEach(function(code){
     var c=COUNTRIES.filter(function(x){return x.code===code})[0];
-    if(c&&(!q||norm(countryName(c.code)+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur).indexOf(q)>-1))pop.appendChild(countryBtn(c,true,true));
+    if(c&&(!q||norm(countryName(c.code,gateLocale())+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur).indexOf(q)>-1))pop.appendChild(countryBtn(c,true,true));
   });
   var items=COUNTRIES.filter(function(c){
-    return !q||norm(countryName(c.code)+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur+" "+currencyName(c.cur,"en")).indexOf(q)>-1;
-  }).sort(function(a,b){return countryName(a.code).localeCompare(countryName(b.code))});
+    return !q||norm(countryName(c.code,gateLocale())+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur+" "+currencyName(c.cur,"en")).indexOf(q)>-1;
+  }).sort(function(a,b){return countryName(a.code,gateLocale()).localeCompare(countryName(b.code,gateLocale()))});
   renderPaged("country",$("#countryGrid"),$("#countryPager"),items,12,function(c){return countryBtn(c,false)});
 }
-function langBtn(lang,big){
+function langBtn(lang,big,flag){
   var b=document.createElement("button");b.type="button";
-  b.className="choice-btn"+(big?" big":"")+(current.code===lang.code&&!voiceLang?" sel":"");
+  var pendCode=(typeof pendingLang!=="undefined"&&pendingLang)?pendingLang.code:current.code;
+  b.className="choice-btn"+(big?" big":"")+(pendCode===lang.code&&!pendingVoiceLang?" sel":"");
   var rtlOwn={ar:"من اليمين إلى اليسار",ur:"دائیں سے بائیں"};
-  b.innerHTML='<span class="flag" aria-hidden="true">'+lang.flag+'</span><span><b>'+lang.native+'</b><small>'+lang.name+(rtlOwn[lang.code]?" · "+rtlOwn[lang.code]:"")+'</small><span class="badge">'+t("fullApp")+'</span></span>';
+  /* Front languages carry the chosen country's flag (English in Canada
+     is Canadian, not British); other world languages carry a globe so
+     no wrong country is shown. */
+  b.innerHTML='<span class="flag" aria-hidden="true">'+(flag||"🌐")+'</span><span><b>'+lang.native+'</b><small>'+lang.name+(rtlOwn[lang.code]?" · "+rtlOwn[lang.code]:"")+'</small><span class="badge">'+gt("fullApp")+'</span></span>';
   b.setAttribute("aria-label",lang.native);
   b.addEventListener("click",function(){selectLanguage(lang)});
   return b;
 }
-function voiceLangBtn(name,label,sub,big){
+function voiceLangBtn(name,label,sub,big,flag){
   var b=document.createElement("button");b.type="button";
-  b.className="choice-btn"+(big?" big":"")+(voiceLang===name?" sel":"");
-  b.innerHTML='<span class="flag" aria-hidden="true">🇳🇬</span><span><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':"")+'<span class="badge soft">'+t("voiceReport")+'</span></span>';
+  b.className="choice-btn"+(big?" big":"")+(pendingVoiceLang===name?" sel":"");
+  b.innerHTML='<span class="flag" aria-hidden="true">'+(flag||"🇳🇬")+'</span><span><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':"")+'<span class="badge soft">'+gt("voiceReport")+'</span></span>';
   b.setAttribute("aria-label",sub?label+" ("+sub+")":label);
   b.addEventListener("click",function(){selectVoiceLanguage(name)});
   return b;
 }
 function renderLanguages(){
-  var sugCode=selectedCountry.code==="NG"?"en":selectedCountry.langs[0];
+  var pc=pendingCountry;
+  var sugCode=pc.code==="NG"?"en":pc.langs[0];
   var sugLang=LANGS.filter(function(l){return l.code===sugCode})[0];
   var useSug=!hasEntered&&sugLang&&CUR_T[sugCode];
-  var cname=useSug?countryName(selectedCountry.code,sugLang.speech):countryName(selectedCountry.code);
-  function lt(k){return useSug?CUR_T[sugCode][k].split("{country}").join(cname):tpl(k,{country:cname})}
+  var titleLang=(pendingLang&&CUR_T[pendingLang.code]&&pendingLang.code!=="en")?pendingLang:(useSug?sugLang:null);
+  var cname=titleLang?countryName(pc.code,titleLang.speech):countryName(pc.code,gateLocale());
+  function lt(k){return titleLang?CUR_T[titleLang.code][k].split("{country}").join(cname):gtpl(k,{country:cname})}
   $("#langStepTitle").textContent=lt("chooseLanguageFor");
   $("#langStepSub").textContent=lt("chooseLanguageSub");
-  $("#countryLangSec").textContent=flagEmoji(selectedCountry.code)+" "+lt("countryLanguages");
+  $("#countryLangSec").textContent=flagEmoji(pc.code)+" "+lt("countryLanguages");
   var front=$("#countryLangGrid");front.innerHTML="";
-  selectedCountry.langs.forEach(function(code){
+  var frontFlag=flagEmoji(pc.code);
+  pc.langs.forEach(function(code){
     /* Nigeria front, in order: Igbo, Hausa, Yoruba, Fulani, then English, Pidgin.
-       Edo is not in front: it sits in the A-Z Nigerian list below. */
-    if(selectedCountry.code==="NG"&&code==="en")front.appendChild(voiceLangBtn("Fulfulde","Fulani","Fulfulde",true));
+       Edo is not in front: it sits in the A-Z Nigerian list below.
+       Ghana front: English, Twi, Ga, Ewe. India front: Hindi, Bengali,
+       Tamil, Telugu, Marathi, English, Urdu. */
+    if(pc.code==="NG"&&code==="en")front.appendChild(voiceLangBtn("Fulfulde","Fulani","Fulfulde",true,frontFlag));
     var lang=LANGS.filter(function(l){return l.code===code})[0];
-    if(lang)front.appendChild(langBtn(lang,true));
+    if(lang){front.appendChild(langBtn(lang,true,frontFlag));return}
+    var extra=EXTRA_LANGS[code];
+    if(extra)front.appendChild(voiceLangBtn(extra.name,extra.native,extra.name,true,frontFlag));
   });
   var q=norm($("#langSearch").value);
-  var others=LANGS.filter(function(l){return selectedCountry.langs.indexOf(l.code)<0})
-    .filter(function(l){return !(selectedCountry.code==="NG"&&l.code==="edo")})
-    .filter(function(l){return !q||norm(l.name+" "+l.native+" "+l.code).indexOf(q)>-1});
-  renderPaged("world",$("#worldLangGrid"),$("#worldLangPager"),others,12,function(l){return langBtn(l,false)});
+  var others=LANGS.filter(function(l){return pc.langs.indexOf(l.code)<0})
+    .filter(function(l){return !(pc.code==="NG"&&l.code==="edo")})
+    .filter(function(l){return !q||norm(l.name+" "+l.native+" "+l.code).indexOf(q)>-1})
+    .map(function(l){return{lang:l}});
+  Object.keys(EXTRA_LANGS).forEach(function(code){
+    var extra=EXTRA_LANGS[code];
+    if(pc.langs.indexOf(code)>-1)return;
+    if(q&&norm(extra.name+" "+extra.native+" "+extra.code).indexOf(q)<0)return;
+    others.push({extra:extra});
+  });
+  renderPaged("world",$("#worldLangGrid"),$("#worldLangPager"),others,12,function(it){
+    return it.lang?langBtn(it.lang,false)
+      :voiceLangBtn(it.extra.name,it.extra.native,it.extra.name,false,flagEmoji(it.extra.home));
+  });
   /* Rest of the Nigerian languages, strictly A-Z. For Nigeria, Fulfulde is
      already in front and Edo (full captions) joins this list in its
      alphabetical place. */
   var nigItems=NIGERIAN_LANGS
-    .filter(function(n){return !(selectedCountry.code==="NG"&&n==="Fulfulde")})
+    .filter(function(n){return !(pc.code==="NG"&&n==="Fulfulde")})
     .map(function(n){return{sort:n,name:n}});
-  if(selectedCountry.code==="NG"){
+  if(pc.code==="NG"){
     var edoLang=LANGS.filter(function(l){return l.code==="edo"})[0];
     if(edoLang)nigItems.push({sort:"Edo",lang:edoLang});
   }
@@ -1831,32 +1885,32 @@ function renderLanguages(){
       var hay=it.lang?norm(it.lang.name+" "+it.lang.native+" "+it.lang.code):norm(it.name+(it.name==="Fulfulde"?" Fulani":""));
       return hay.indexOf(q)>-1;
     }).sort(function(a,b){return norm(a.sort).localeCompare(norm(b.sort))});
-  $("#nigerianWrap").style.display=(selectedCountry.code==="NG"||q)?"":"none";
+  $("#nigerianWrap").style.display=(pc.code==="NG"||q)?"":"none";
   renderPaged("nigerian",$("#nigerianLangGrid"),$("#nigerianPager"),nigItems,18,function(it){
-    return it.lang?langBtn(it.lang,false):voiceLangBtn(it.name,it.name,null,false);
+    return it.lang?langBtn(it.lang,false,"🇳🇬"):voiceLangBtn(it.name,it.name,null,false,"🇳🇬");
   });
 }
 function currencyBtn(code){
   var b=document.createElement("button");b.type="button";
   b.className="choice-btn"+(pendingCurrency===code?" sel":"");
   var sym=currencySymbol(code);
-  b.innerHTML=(sym===code?"":'<span class="sym" aria-hidden="true">'+sym+'</span>')+'<span><b>'+code+'</b><small>'+currencyName(code)+'</small>'+(selectedCountry.cur===code?'<span class="badge">'+t("suggestedCurrency")+'</span>':"")+"</span>";
+  b.innerHTML=(sym===code?"":'<span class="sym" aria-hidden="true">'+sym+'</span>')+'<span><b>'+code+'</b><small>'+currencyName(code)+'</small>'+(pendingCountry.cur===code?'<span class="badge">'+gt("suggestedCurrency")+'</span>':"")+"</span>";
   b.setAttribute("aria-label",code+" "+currencyName(code));
   b.addEventListener("click",function(){pendingCurrency=code;renderCurrencies()});
   return b;
 }
 function renderCurrencies(){
-  var cname=countryName(selectedCountry.code);
-  $("#currencyStepSub").textContent=tpl("suggestedFor",{country:cname});
+  var cname=countryName(pendingCountry.code,gateLocale());
+  $("#currencyStepSub").textContent=gtpl("suggestedFor",{country:cname});
   $("#suggestSym").textContent=currencySymbol(pendingCurrency);
   $("#suggestName").textContent=currencySymbol(pendingCurrency)===pendingCurrency?currencyName(pendingCurrency):pendingCurrency+" — "+currencyName(pendingCurrency);
-  $("#suggestWhy").textContent=tpl("suggestedFor",{country:cname})+" "+fmtMoney((typeof profileFor==="function"?profileFor().stats[1]:186500),pendingCurrency);
-  $("#enterApp").textContent=tpl("enterWith",{code:pendingCurrency});
-  $("#tzSuggestWhy").textContent=tpl("timezoneSuggested",{country:cname});
+  $("#suggestWhy").textContent=gtpl("suggestedFor",{country:cname})+" "+fmtMoney((typeof profileFor==="function"?profileFor(pendingCountry,pendingCurrency).stats[1]:186500),pendingCurrency);
+  $("#enterApp").textContent=gtpl("enterWith",{code:pendingCurrency});
+  $("#tzSuggestWhy").textContent=gtpl("timezoneSuggested",{country:cname});
   if(document.activeElement!==$("#tzInput"))$("#tzInput").value=pendingTimezone;
-  $("#tzNow").textContent=tpl("currentTime",{time:tzTimeText(pendingTimezone),zone:pendingTimezone});
+  $("#tzNow").textContent=gtpl("currentTime",{time:tzTimeText(pendingTimezone),zone:pendingTimezone});
   var notice=$("#voiceOnlyNotice");
-  if(voiceLang){notice.hidden=false;notice.textContent=tpl("voiceOnlyNote",{lang:voiceLang})}else notice.hidden=true;
+  if(pendingVoiceLang){notice.hidden=false;notice.textContent=gtpl("voiceOnlyNote",{lang:pendingVoiceLang})}else notice.hidden=true;
   var q=norm($("#currencySearch").value);
   var pop=$("#popularCurrencies");pop.innerHTML="";
   POPULAR_CURRENCIES.forEach(function(code){
@@ -1876,38 +1930,36 @@ function showStep(n){
   $("#langGate").scrollTop=0;
 }
 function selectCountry(c){
-  selectedCountry=c;
+  /* Pending only: dashboard, currency, photos and demo data stay as they
+     are until the owner confirms with Enter app. */
+  pendingCountry=c;
   pendingCurrency=c.cur;
   pendingTimezone=c.tz;
-  currencyCode=c.cur;timezoneName=c.tz;
-  voiceLang=null;
+  pendingLang=current;pendingVoiceLang=null;
   $("#langSearch").value="";pages.world=0;pages.nigerian=0;
-  refreshPlace();
-  if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
   renderLanguages();
   showStep(2);
-  if(typeof saveState==="function")saveState();
 }
 function selectLanguage(lang){
-  voiceLang=null;
-  applyLang(lang,true);
-  if(typeof saveState==="function")saveState();
+  pendingLang=lang;pendingVoiceLang=null;
+  applyGateLang(lang);
   pages.currency=0;$("#currencySearch").value="";
   renderCurrencies();
   showStep(3);
 }
 function selectVoiceLanguage(name){
-  voiceLang=name;
-  applyLang(LANGS[0],true);
-  if(typeof saveState==="function")saveState();
+  pendingVoiceLang=name;pendingLang=LANGS[0];
+  applyGateLang(LANGS[0]);
   pages.currency=0;$("#currencySearch").value="";
   renderCurrencies();
   showStep(3);
 }
 function openGate(step){
+  resetPending();
+  applyGateLang(current);
   if(step===1)renderCountries();
   if(step===2)renderLanguages();
-  if(step===3){pendingCurrency=currencyCode;pendingTimezone=timezoneName;renderCurrencies()}
+  if(step===3)renderCurrencies();
   $("#langGate").hidden=false;
   document.body.style.overflow="hidden";
   showStep(step||1);
@@ -1916,15 +1968,28 @@ function closeGate(){
   $("#langGate").hidden=true;
   document.body.style.overflow="";
 }
+function discardGate(){
+  /* Back to app without confirming: throw pending choices away. */
+  resetPending();
+  applyGateLang(current);
+  closeGate();
+}
 function enterApp(){
   var was=hasEntered;
+  var countryChanged=pendingCountry.code!==selectedCountry.code;
+  var currencyChanged=pendingCurrency!==currencyCode;
+  selectedCountry=pendingCountry;
   currencyCode=pendingCurrency;
   timezoneName=ALL_TIMEZONES.indexOf(pendingTimezone)>-1?pendingTimezone:selectedCountry.tz;
+  voiceLang=pendingVoiceLang;
   hasEntered=true;
   closeGate();
+  applyLang(pendingLang||current,true);
+  document.body.style.overflow="";
   refreshPlace();
   if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
   refreshMoney();
+  if(typeof renderCommunity==="function")renderCommunity();
   if(typeof saveState==="function")saveState();
   if(!was&&typeof showAppTab==="function")showAppTab("today");
   else window.scrollTo({top:0,behavior:"smooth"});
@@ -1936,6 +2001,25 @@ var current=LANGS[0];
 var prodEdited=false;
 function t(k){var a=APP_T[current.code]||{};if(a[k])return a[k];var c=CUR_T[current.code]||{};if(c[k])return c[k];var d=T[current.code]||{};return d[k]||T.en[k]||originals[k]||k}
 function tpl(k,vars){var s=t(k);Object.keys(vars).forEach(function(v){s=s.split("{"+v+"}").join(vars[v])});return s}
+/* Gate preview translation: gate text follows the pending language,
+   the dashboard behind it keeps the confirmed language until Enter. */
+function gt(k){var lang=(typeof pendingLang!=="undefined"&&pendingLang)?pendingLang:current;var a=APP_T[lang.code]||{};if(a[k])return a[k];var c=CUR_T[lang.code]||{};if(c[k])return c[k];var d=T[lang.code]||{};return d[k]||T.en[k]||originals[k]||k}
+function gtpl(k,vars){var s=gt(k);Object.keys(vars).forEach(function(v){s=s.split("{"+v+"}").join(vars[v])});return s}
+function gateLocale(){return (typeof pendingLang!=="undefined"&&pendingLang&&pendingLang.speech)?pendingLang.speech:curLocale()}
+function applyGateLang(lang){
+  pendingLang=lang;
+  var gate=$("#langGate");if(!gate)return;
+  gate.setAttribute("dir",lang.rtl?"rtl":"ltr");
+  $$("#langGate [data-i18n]").forEach(function(el){el.textContent=gt(el.getAttribute("data-i18n"))});
+  $$("#langGate [data-i18n-ph]").forEach(function(el){el.placeholder=gt(el.getAttribute("data-i18n-ph"))});
+  $("#gateSub").textContent=gt("gateSub");
+  $("#gateNote").textContent=gt("gateNote");
+}
+function resetPending(){
+  pendingCountry=selectedCountry;pendingCurrency=currencyCode;pendingTimezone=timezoneName;
+  pendingLang=(typeof current!=="undefined"&&current)?current:LANGS[0];pendingVoiceLang=voiceLang;
+}
+function L(en,ig){return (typeof current!=="undefined"&&current&&current.code==="ig")?ig:en}
 function applyLang(lang,keepGate){
   current=lang;
   document.documentElement.lang=lang.code;
@@ -1981,15 +2065,21 @@ $("#tzInput").addEventListener("change",function(){
 });
 $("#tzInput").addEventListener("input",function(){
   var v=$("#tzInput").value.trim();
-  if(ALL_TIMEZONES.indexOf(v)>-1){pendingTimezone=v;$("#tzNow").textContent=tpl("currentTime",{time:tzTimeText(pendingTimezone),zone:pendingTimezone})}
+  if(ALL_TIMEZONES.indexOf(v)>-1){pendingTimezone=v;$("#tzNow").textContent=gtpl("currentTime",{time:tzTimeText(pendingTimezone),zone:pendingTimezone})}
 });
 $("#langBack").addEventListener("click",function(){renderCountries();showStep(1)});
 $("#currencyBack").addEventListener("click",function(){renderLanguages();showStep(2)});
 $("#enterApp").addEventListener("click",enterApp);
-$("#gateReturn1").addEventListener("click",closeGate);
-$("#gateReturn2").addEventListener("click",closeGate);
-$("#gateReturn3").addEventListener("click",closeGate);
-$("#backBtn").addEventListener("click",function(){if(typeof appTab!=="undefined"&&appTab!=="today"){showAppTab("today")}else{window.scrollTo({top:0,behavior:"smooth"})}});
+$("#gateReturn1").addEventListener("click",discardGate);
+$("#gateReturn2").addEventListener("click",discardGate);
+$("#gateReturn3").addEventListener("click",discardGate);
+$("#backBtn").addEventListener("click",function(){
+  if(typeof aiPanelOpen!=="undefined"&&aiPanelOpen&&typeof closeAiPanel==="function"){closeAiPanel();return}
+  if(typeof navHistory!=="undefined"&&navHistory.length){showAppTab(navHistory.pop(),true);return}
+  if(typeof appTab!=="undefined"&&appTab!=="today"){showAppTab("today",true);return}
+  if(window.scrollY>40){window.scrollTo({top:0,behavior:"smooth"});return}
+  openGate(1);
+});
 $("#openLang").addEventListener("click",function(){openGate(2)});
 $("#openLang2").addEventListener("click",function(){openGate(2)});
 $("#openCurrency").addEventListener("click",function(){openGate(3)});
@@ -2009,9 +2099,11 @@ $("#demoCurrency").addEventListener("change",function(){
       var c=COUNTRIES.filter(function(x){return x.code===map[code]})[0];
       if(c){selectedCountry=c;timezoneName=c.tz;pendingTimezone=c.tz}
     }
+    pendingCountry=selectedCountry;pendingCurrency=currencyCode;pendingTimezone=timezoneName;
     refreshPlace();
     if(typeof maybeReseedForCountry==="function")maybeReseedForCountry();
     refreshMoney();
+    if(typeof renderCommunity==="function")renderCommunity();
     if(typeof saveState==="function")saveState();
   }
   else{$("#demoCurrency").value=currencyCode+" — "+currencyName(currencyCode)}
@@ -2087,17 +2179,53 @@ var PROFILES={
  WA:{goods:profGoods([["Rice 5kg",4500,3800,"#i-box",20],["Cooking oil 1L",1400,1150,"#i-shop",28],["Sugar 1kg",800,640,"#i-barcode",36],["Milk tin",500,390,"#i-barcode",44],["Soft drink crate",3500,2900,"#i-shop",12],["Soap pack",600,460,"#i-box",30]]),
    rooms:[[20000,"Fatou Diallo"],[30000,"Moussa Traore"],[20000,""],[30000,""],[42000,""],[20000,""]],debtCustomer:"Aicha Bello",customerPh:"e.g. Aicha Bello",debtPh:"e.g. Sekou",guestPh:"e.g. Fatou Diallo",goodsPh:"e.g. Rice 5kg",debtNotePh:"e.g. Rice, pay Friday",damageReason:"Tin dented / spoiled",dailySales:95000,avgTicket:3200,hotelPerRoom:25000,stockBase:290000,debtBase:14000,short:2500,stats:[290000,95000,20500,14000,2500],barcodeExample:"Cooking oil 1L",barcodePrice:1400,cashExample:"3500"}
 };
-function profileFor(country){
+/* Demo amounts are scaled to the confirmed currency so every country
+   sees realistic money: a yen, rupiah, dong, won, peso or dinar shop
+   never shows naira/dollar-sized numbers. FX is approximate units per
+   US dollar, only for demo magnitude — not a live exchange rate. */
+var FX_PER_USD={AED:3.67,AFN:70,ALL:92,AMD:390,AOA:920,ARS:1050,AUD:1.55,AWG:1.79,AZN:1.7,BAM:1.75,BBD:2,BDT:120,BGN:1.8,BHD:0.376,BIF:3000,BMD:1,BND:1.34,BOB:6.9,BRL:5.7,BSD:1,BTN:84,BWP:13.5,BYN:3.3,BZD:2,CAD:1.36,CDF:2800,CHF:0.88,CLP:950,CNY:7.2,COP:4200,CRC:510,CUP:240,CVE:101,CZK:23.5,DJF:178,DKK:6.9,DOP:60,DZD:134,EGP:50,ERN:15,ETB:125,EUR:0.92,FJD:2.25,FKP:0.79,GBP:0.79,GEL:2.7,GHS:13.5,GIP:0.79,GMD:71,GNF:8600,GTQ:7.7,GYD:209,HKD:7.8,HNL:25,HTG:131,HUF:390,IDR:16000,ILS:3.7,INR:84,IQD:1310,IRR:500000,ISK:140,JMD:157,JOD:0.71,JPY:155,KES:129,KGS:87,KHR:4100,KMF:450,KPW:8000,KRW:1380,KWD:0.31,KYD:0.83,KZT:470,LAK:22000,LBP:89500,LKR:300,LRD:190,LSL:18.5,LYD:4.85,MAD:10,MDL:17.5,MGA:4500,MKD:57,MMK:2100,MNT:3450,MOP:8.05,MRU:40,MUR:46,MVR:15.4,MWK:1730,MXN:17,MYR:4.4,MZN:64,NAD:18.5,NGN:1550,NIO:37,NOK:10.8,NPR:133,NZD:1.7,OMR:0.385,PAB:1,PEN:3.75,PGK:4,PHP:58,PKR:280,PLN:4,PYG:7800,QAR:3.64,RON:4.6,RSD:108,RUB:92,RWF:1380,SAR:3.75,SBD:8.4,SCR:13.5,SDG:1800,SEK:10.5,SGD:1.34,SHP:0.79,SLE:23,SOS:570,SRD:32,SSP:3000,STN:23,SYP:13000,SZL:18.5,THB:34,TJS:10.9,TMT:3.5,TND:3.1,TOP:2.35,TRY:34,TTD:6.8,TWD:32,TZS:2500,UAH:41,UGX:3700,USD:1,UYU:42,UZS:12800,VES:45,VND:25400,VUV:119,WST:2.75,XAF:600,XCD:2.7,XCG:1.79,XOF:600,XPF:110,YER:1200,ZAR:18.5,ZMW:26,ZWG:13.5};
+var PROFILE_BASE={NG:{cur:"NGN",usd:85},CA:{cur:"CAD",usd:1050},US:{cur:"USD",usd:1320},GB:{cur:"GBP",usd:1240},GH:{cur:"GHS",usd:235},KE:{cur:"KES",usd:215},EU:{cur:"EUR",usd:1200},AR:{cur:"SAR",usd:1000},IN:{cur:"INR",usd:220},EA:{cur:"CNY",usd:580},LA:{cur:"MXN",usd:400},WA:{cur:"XOF",usd:160}};
+var PROFILE_CACHE={};
+function roundMoney(n){
+  var step=n>=100000?1000:n>=20000?500:n>=5000?100:n>=1000?10:n>=200?5:n>=50?1:n>=10?0.5:0.01;
+  return Math.max(step,Math.round(n/step)*step);
+}
+function roundBig(n){
+  var step=n>=1000000?10000:n>=100000?1000:n>=10000?100:n>=1000?10:1;
+  return Math.max(1,Math.round(n/step)*step);
+}
+function profileFor(country,currency){
   country=country||selectedCountry;
-  if(PROFILES[country.code])return PROFILES[country.code];
-  var key=(typeof regionKey==="function")?regionKey():"US";
-  return PROFILES[key]||PROFILES.US;
+  currency=currency||currencyCode;
+  var key=PROFILES[country.code]?country.code:((typeof regionKey==="function")?regionKey(country):"US");
+  if(!PROFILES[key])key="US";
+  var base=PROFILES[key],meta=PROFILE_BASE[key]||PROFILE_BASE.US;
+  if(currency===meta.cur)return base;
+  var fx=FX_PER_USD[currency];
+  if(!fx)return base;
+  var cacheKey=key+"|"+currency;
+  if(PROFILE_CACHE[cacheKey])return PROFILE_CACHE[cacheKey];
+  var factor=(meta.usd*fx)/base.dailySales;
+  var p={},k;
+  for(k in base)p[k]=base[k];
+  p.goods=base.goods.map(function(g){
+    var price=roundMoney(g.price*factor),cost=roundMoney(g.cost*factor);
+    if(cost>=price)cost=Math.max(0.01,price-(price>=1000?10:price>=50?1:0.1));
+    return{name:g.name,price:price,cost:cost,icon:g.icon,qty:g.qty};
+  });
+  p.rooms=base.rooms.map(function(r){return[roundBig(r[0]*factor),r[1]]});
+  ["dailySales","avgTicket","hotelPerRoom","stockBase","debtBase","short"].forEach(function(f){p[f]=roundBig(base[f]*factor)});
+  p.stats=base.stats.map(function(n){return roundBig(n*factor)});
+  p.barcodePrice=roundMoney(base.barcodePrice*factor);
+  p.cashExample=String(roundBig((parseFloat(base.cashExample)||100)*factor));
+  PROFILE_CACHE[cacheKey]=p;
+  return p;
 }
 var PRODUCTS=PROFILES.NG.goods;
-var PRODUCTS_KEY="NG";
+var PRODUCTS_KEY="NG|NGN";
 function applyProfileUI(){
   var prof=profileFor();
-  var key=selectedCountry.code;
+  var key=selectedCountry.code+"|"+currencyCode;
   function setPh(id,val){var el=$(id);if(el)el.placeholder=val}
   setPh("#customerName",prof.customerPh);setPh("#debtCustomer",prof.debtPh);
   setPh("#guestName",prof.guestPh);setPh("#gName",prof.goodsPh);
@@ -2266,7 +2394,7 @@ $("#voiceBtn").addEventListener("click",function(){
 $("#voiceStop").addEventListener("click",function(){if("speechSynthesis" in window)window.speechSynthesis.cancel()});
 
 /* ---------- inside-app business (Today / Sell / Goods / Hotel) ---------- */
-var APP_STATE=null, appTab="today", payMethod="cash", keyGiven=true, uidSeq=100;
+var APP_STATE=null, appTab="today", payMethod="cash", keyGiven=true, uidSeq=100, navHistory=[];
 function uid(){return ++uidSeq}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function demoState(){
@@ -2275,11 +2403,11 @@ function demoState(){
   var types=["Standard","Deluxe","Standard","Deluxe","Family","Standard"];
   var rooms=prof.rooms.map(function(r,i){return{id:uid(),no:String(101+i),type:types[i],price:r[0],guest:r[1],paid:r[1]?r[0]:0,key:!!r[1]}});
   var st={goods:goods,sales:[],debts:[],damages:[],activity:[],cash:null,rooms:rooms,
-    hotelPays:[],recordedGuests:2,peopleEntered:3,countryCode:selectedCountry.code,userEdited:false,yesterday:null,history:[]};
+    hotelPays:[],recordedGuests:2,peopleEntered:3,countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:false,yesterday:null,history:[]};
   st.history=makeDemoHistory();st.yesterday=st.history[st.history.length-1];
   return st;
 }
-function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[],countryCode:selectedCountry.code,userEdited:true}}
+function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[],countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:true}}
 function logAct(icon,text,amount){APP_STATE.activity.unshift({icon:icon,text:text,amount:amount||null});APP_STATE.activity=APP_STATE.activity.slice(0,14)}
 function saleTotal(){return APP_STATE.sales.reduce(function(a,s){return a+s.price},0)}
 function saleProfit(){return APP_STATE.sales.reduce(function(a,s){return a+(s.price-s.cost)},0)}
@@ -2293,15 +2421,16 @@ function occupied(){return APP_STATE.rooms.filter(function(r){return r.guest}).l
 function appAlerts(){
   var out=[];
   if(APP_STATE.peopleEntered>APP_STATE.recordedGuests)out.push(tpl("hotelAlert",{diff:APP_STATE.peopleEntered-APP_STATE.recordedGuests,entered:APP_STATE.peopleEntered,guests:APP_STATE.recordedGuests}));
-  if(APP_STATE.cash&&APP_STATE.cash.counted<APP_STATE.cash.expected)out.push("Cash short by "+fmt(APP_STATE.cash.expected-APP_STATE.cash.counted)+" — counted "+fmt(APP_STATE.cash.counted)+", expected "+fmt(APP_STATE.cash.expected)+".");
-  if(APP_STATE.cash&&APP_STATE.cash.counted>APP_STATE.cash.expected)out.push("Extra cash of "+fmt(APP_STATE.cash.counted-APP_STATE.cash.expected)+" — check for unrecorded sales.");
-  APP_STATE.rooms.forEach(function(r){if(r.guest&&r.paid<r.price)out.push("Room "+r.no+" ("+r.guest+") paid "+fmt(r.paid)+" of "+fmt(r.price)+".");if(r.guest&&!r.key)out.push("Room "+r.no+" ("+r.guest+") has no key recorded.")});
-  APP_STATE.goods.forEach(function(g){if(g.qty<=2)out.push(g.name+" is low — only "+g.qty+" left.")});
-  if(debtOwed()>0)out.push("Debt owed to you: "+fmt(debtOwed())+".");
-  if(damageValue()>0)out.push("Damage today: "+fmt(damageValue())+" at cost.");
+  if(APP_STATE.cash&&APP_STATE.cash.counted<APP_STATE.cash.expected)out.push(L("Cash short by ","Ego dị mkpụmkpụ site na ")+fmt(APP_STATE.cash.expected-APP_STATE.cash.counted)+L(" — counted "," — a gụrụ ")+fmt(APP_STATE.cash.counted)+L(", expected ",", a tụrụ anya ")+fmt(APP_STATE.cash.expected)+".");
+  if(APP_STATE.cash&&APP_STATE.cash.counted>APP_STATE.cash.expected)out.push(L("Extra cash of ","Ego ọzọ nke ")+fmt(APP_STATE.cash.counted-APP_STATE.cash.expected)+L(" — check for unrecorded sales."," — lelee ire e dekọghị."));
+  APP_STATE.rooms.forEach(function(r){if(r.guest&&r.paid<r.price)out.push(L("Room ","Ụlọ ")+r.no+" ("+r.guest+") paid "+fmt(r.paid)+L(" of "," nke ")+fmt(r.price)+".");if(r.guest&&!r.key)out.push(L("Room ","Ụlọ ")+r.no+" ("+r.guest+L(") has no key recorded.",") enweghị igodo e dekọrọ."))});
+  APP_STATE.goods.forEach(function(g){if(g.qty<=2)out.push(g.name+L(" is low — only "," dị ala — naanị ")+g.qty+L(" left."," fọdụrụ."))});
+  if(debtOwed()>0)out.push(L("Debt owed to you: ","Ụgwọ a ji gị: ")+fmt(debtOwed())+".");
+  if(damageValue()>0)out.push(L("Damage today: ","Mmebi taa: ")+fmt(damageValue())+L(" at cost."," na ọnụ ahịa ịzụta."));
   return out;
 }
-function showAppTab(name){
+function showAppTab(name,fromBack){
+  if(!fromBack&&appTab&&appTab!==name){navHistory.push(appTab);if(navHistory.length>30)navHistory.shift()}
   appTab=name;
   if(name==="owners"&&typeof showCommView==="function")showCommView("chats");
   ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
@@ -2323,38 +2452,38 @@ function renderApp(){
   /* Today */
   $("#appDate").textContent=tzTimeText(timezoneName)+" · "+timezoneName;
   $("#tEntered").textContent=fmt(enteredValue());
-  $("#tEnteredSub").textContent=APP_STATE.goods.length+" goods · stock now "+fmt(stockValue());
+  $("#tEnteredSub").textContent=APP_STATE.goods.length+L(" goods · stock now "," ngwa · ngwa ugbu a ")+fmt(stockValue());
   $("#tSold").textContent=fmt(saleTotal());
-  $("#tSoldSub").textContent=APP_STATE.sales.length+" sales · "+occupied()+"/"+APP_STATE.rooms.length+" rooms occupied";
+  $("#tSoldSub").textContent=APP_STATE.sales.length+L(" sales · "," ire · ")+occupied()+"/"+APP_STATE.rooms.length+L(" rooms occupied"," ọnụ ụlọ nwere mmadụ");
   $("#tMoney").textContent=fmt(saleTotal()+hotelMoney());
-  $("#tMoneySub").textContent="Shop "+fmt(saleTotal())+" + hotel "+fmt(hotelMoney());
-  $("#tMismatch").textContent=alerts.length?alerts.length+" to check":"All matching";
-  $("#tMismatchSub").textContent=alerts.length?alerts[0]:"Goods, sales, rooms and cash agree.";
+  $("#tMoneySub").textContent=L("Shop ","Ụlọ ahịa ")+fmt(saleTotal())+L(" + hotel "," + họtẹl ")+fmt(hotelMoney());
+  $("#tMismatch").textContent=alerts.length?alerts.length+L(" to check"," ịlele"):L("All matching","Ihe niile dabara");
+  $("#tMismatchSub").textContent=alerts.length?alerts[0]:L("Goods, sales, rooms and cash agree.","Ngwa, ire, ọnụ ụlọ na ego dabara.");
   $("#attnList").innerHTML=alerts.length?alerts.map(function(a){return'<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(a)+"</span></li>"}).join("")
-    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>Everything matches. Honest staff protected.</span></li>';
+    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>'+L("Everything matches. Honest staff protected.","Ihe niile dabara. E chekwara ndị ọrụ eziokwu.")+'</span></li>';
   $("#activityList").innerHTML=APP_STATE.activity.length?APP_STATE.activity.map(function(a){
     return'<li><svg class="ic"><use href="'+a.icon+'"/></svg><span>'+esc(a.text)+"</span>"+(a.amount!=null?"<b>"+fmt(a.amount)+"</b>":"")+"</li>"}).join("")
-    :'<li><svg class="ic"><use href="#i-shop"/></svg><span>No activity yet — add goods or make a sale.</span></li>';
-  var cashLine=APP_STATE.cash?fmt(APP_STATE.cash.counted)+" counted / "+fmt(APP_STATE.cash.expected)+" expected":"Not closed yet";
-  var lines=[["Sales today",fmt(saleTotal())+" ("+APP_STATE.sales.length+" sales)"],["Owner profit (shop)",fmt(saleProfit())],
-    ["Cash closing",cashLine],["Transfer sales",fmt(APP_STATE.sales.filter(function(s){return s.pay==="transfer"}).reduce(function(a,s){return a+s.price},0))],
-    ["Debt owed to you",fmt(debtOwed())],["Damage at cost",fmt(damageValue())],["Stock value at cost",fmt(stockValue())],
-    ["Hotel",occupied()+"/"+APP_STATE.rooms.length+" rooms · "+fmt(hotelMoney())],["Needs attention",alerts.length+" item(s)"]];
+    :'<li><svg class="ic"><use href="#i-shop"/></svg><span>'+L("No activity yet — add goods or make a sale.","Enweghị ọrụ ọ bụla — tinye ngwa ma ọ bụ ree ihe.")+'</span></li>';
+  var cashLine=APP_STATE.cash?fmt(APP_STATE.cash.counted)+L(" counted / "," a gụrụ / ")+fmt(APP_STATE.cash.expected)+L(" expected"," a tụrụ anya"):L("Not closed yet","Emechibeghị");
+  var lines=[[L("Sales today","Ire taa"),fmt(saleTotal())+" ("+APP_STATE.sales.length+L(" sales)"," ire)")],[L("Owner profit (shop)","Uru onye nwe (ụlọ ahịa)"),fmt(saleProfit())],
+    [L("Cash closing","Mmechi ego"),cashLine],[L("Transfer sales","Ire nnyefe"),fmt(APP_STATE.sales.filter(function(s){return s.pay==="transfer"}).reduce(function(a,s){return a+s.price},0))],
+    [L("Debt owed to you","Ụgwọ a ji gị"),fmt(debtOwed())],[L("Damage at cost","Mmebi na ọnụ ahịa ịzụta"),fmt(damageValue())],[L("Stock value at cost","Uru ngwa na ọnụ ahịa ịzụta"),fmt(stockValue())],
+    [L("Hotel","Họtẹl"),occupied()+"/"+APP_STATE.rooms.length+L(" rooms · "," ọnụ ụlọ · ")+fmt(hotelMoney())],[L("Needs attention","Chọrọ nlebara anya"),alerts.length+L(" item(s)"," ihe")]];
   $("#reportDayLines").innerHTML=lines.map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   if(typeof renderReports==="function")renderReports();
-  $("#cashLines").innerHTML=[["Cash sales (should be in hand)",fmt(cashExpected())],
-    ["Transfer sales",fmt(APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0))],
-    ["Debt sales (not yet paid)",fmt(APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0))],
-    ["Hotel money",fmt(hotelMoney())],["Cash counted",APP_STATE.cash?fmt(APP_STATE.cash.counted):"Not closed yet"]]
+  $("#cashLines").innerHTML=[[L("Cash sales (should be in hand)","Ire ego (kwesịrị ịdị n'aka)"),fmt(cashExpected())],
+    [L("Transfer sales","Ire nnyefe"),fmt(APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0))],
+    [L("Debt sales (not yet paid)","Ire ụgwọ (a kwụbeghị)"),fmt(APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0))],
+    [L("Hotel money","Ego họtẹl"),fmt(hotelMoney())],[L("Cash counted","Ego a gụrụ"),APP_STATE.cash?fmt(APP_STATE.cash.counted):L("Not closed yet","Emechibeghị")]]
     .map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   /* Sell */
-  var sg=$("#appSellGrid");sg.innerHTML=APP_STATE.goods.length?"":'<p class="hint">No goods yet. Tap New Goods and add what entered.</p>';
+  var sg=$("#appSellGrid");sg.innerHTML=APP_STATE.goods.length?"":'<p class="hint">'+L("No goods yet. Tap New Goods and add what entered.","Enweghị ngwa ọ bụla. Pịa Ngwa Ọhụrụ ma tinye ihe batara.")+'</p>';
   APP_STATE.goods.forEach(function(g){
     var b=document.createElement("button");b.type="button";b.className="sell-item";b.disabled=g.qty<=0;
-    b.innerHTML='<svg class="ic"><use href="'+(g.icon||"#i-box")+'"/></svg><b>'+esc(g.name)+"</b><span>"+fmt(g.price)+" · "+t("tapSell")+'</span><span class="stock">'+g.qty+" left · "+esc(g.barcode||"")+"</span>";
+    b.innerHTML='<svg class="ic"><use href="'+(g.icon||"#i-box")+'"/></svg><b>'+esc(g.name)+"</b><span>"+fmt(g.price)+" · "+t("tapSell")+'</span><span class="stock">'+g.qty+L(" left · "," fọdụrụ · ")+esc(g.barcode||"")+"</span>";
     b.addEventListener("click",function(){
       var cust=$("#customerName").value.trim();
-      if(payMethod==="debt"&&!cust){$("#customerName").focus();$("#customerName").placeholder="Type customer name for debt";return}
+      if(payMethod==="debt"&&!cust){$("#customerName").focus();$("#customerName").placeholder=L("Type customer name for debt","Dee aha onye ahịa maka ụgwọ");return}
       if(recordSale(g,payMethod,cust)){APP_STATE.cash=null;renderApp()}
     });
     sg.appendChild(b);
@@ -2364,46 +2493,46 @@ function renderApp(){
   $("#appProfit").textContent=fmt(saleProfit());
   $("#salesList").innerHTML=APP_STATE.sales.length?APP_STATE.sales.slice(0,10).map(function(s){
     return'<li><svg class="ic"><use href="#i-cash"/></svg><span>'+esc(s.name)+" · "+esc(s.pay)+(s.customer?" · "+esc(s.customer):"")+"</span><b>"+fmt(s.price)+"</b></li>"}).join("")
-    :'<li><svg class="ic"><use href="#i-shop"/></svg><span>No sales yet today.</span></li>';
+    :'<li><svg class="ic"><use href="#i-shop"/></svg><span>'+L("No sales yet today.","Enweghị ire taa.")+'</span></li>';
   var cr=$("#appCashResult");
   if(APP_STATE.cash){var c=APP_STATE.cash;
-    if(c.counted===c.expected){cr.className="result show good";cr.innerHTML='<svg class="ic"><use href="#i-check"/></svg> Perfect match: '+fmt(c.counted)+" counted, "+fmt(c.expected)+" expected. Honest staff protected."}
-    else if(c.counted<c.expected){cr.className="result show bad";cr.innerHTML='<svg class="ic"><use href="#i-alert"/></svg> Needs attention: cash short by '+fmt(c.expected-c.counted)+" — counted "+fmt(c.counted)+", expected "+fmt(c.expected)+"."}
-    else{cr.className="result show bad";cr.innerHTML='<svg class="ic"><use href="#i-alert"/></svg> Extra cash of '+fmt(c.counted-c.expected)+" — counted "+fmt(c.counted)+", expected "+fmt(c.expected)+"."}
+    if(c.counted===c.expected){cr.className="result show good";cr.innerHTML='<svg class="ic"><use href="#i-check"/></svg> '+tpl("cashPerfect",{counted:fmt(c.counted),expected:fmt(c.expected),diff:fmt(0)})}
+    else if(c.counted<c.expected){cr.className="result show bad";cr.innerHTML='<svg class="ic"><use href="#i-alert"/></svg> Needs attention: cash short by '+fmt(c.expected-c.counted)+L(" — counted "," — a gụrụ ")+fmt(c.counted)+L(", expected ",", a tụrụ anya ")+fmt(c.expected)+"."}
+    else{cr.className="result show bad";cr.innerHTML='<svg class="ic"><use href="#i-alert"/></svg> Extra cash of '+fmt(c.counted-c.expected)+L(" — counted "," — a gụrụ ")+fmt(c.counted)+L(", expected ",", a tụrụ anya ")+fmt(c.expected)+"."}
   }else{cr.className="result";cr.innerHTML=""}
   /* Goods */
-  $("#stockValue").textContent=fmt(stockValue())+" at cost";
+  $("#stockValue").textContent=fmt(stockValue())+L(" at cost"," na ọnụ ahịa ịzụta");
   var stockQ=($("#stockSearch")?$("#stockSearch").value:"").trim().toLowerCase();
   var stockShown=APP_STATE.goods.filter(function(g){return !stockQ||(g.name+" "+(g.barcode||"")).toLowerCase().indexOf(stockQ)>-1});
   var sss=$("#stockSearchStatus");
-  if(sss)sss.textContent=stockQ?(stockShown.length?stockShown.length+" product(s) found for \""+stockQ+"\".":"No product found for \""+stockQ+"\" — try another name or barcode."):"";
+  if(sss)sss.textContent=stockQ?(stockShown.length?stockShown.length+L(" product(s) found for \""," ngwaahịa a chọtara maka \"")+stockQ+"\".":L("No product found for \"","Enweghị ngwaahịa a chọtara maka \"")+stockQ+L("\" — try another name or barcode.","\" — nwaa aha ma ọ bụ barcode ọzọ.")):"";
   $("#stockList").innerHTML=stockShown.length?stockShown.map(function(g){
-    return'<div class="stock-row"><div><b>'+esc(g.name)+"</b><small>Cost "+fmt(g.cost)+" · Sell "+fmt(g.price)+" · "+esc(g.barcode||"")+"</small></div>"+
+    return'<div class="stock-row"><div><b>'+esc(g.name)+"</b><small>"+L("Cost ","Ọnụ ahịa ịzụta ")+fmt(g.cost)+L(" · Sell "," · Ree ")+fmt(g.price)+" · "+esc(g.barcode||"")+"</small></div>"+
     '<div class="qty-ctl"><button type="button" data-stock="-1" data-id="'+g.id+'" aria-label="Remove one">−</button><b>'+g.qty+'</b><button type="button" data-stock="1" data-id="'+g.id+'" aria-label="Add one">+</button></div>'+
-    "<div><small>Stock value</small><b>"+fmt(g.qty*g.cost)+'</b></div>'+
-    '<button class="mini-btn danger" type="button" data-del-goods="'+g.id+'">Delete</button></div>'}).join("")
-    :'<p class="hint">'+(APP_STATE.goods.length?"No stock matches your search. Clear the search to see all stock.":"No goods yet — add the first goods in New Goods.")+'</p>';
+    "<div><small>"+L("Stock value","Uru ngwa")+"</small><b>"+fmt(g.qty*g.cost)+'</b></div>'+
+    '<button class="mini-btn danger" type="button" data-del-goods="'+g.id+'">'+L("Delete","Hichapụ")+'</button></div>'}).join("")
+    :'<p class="hint">'+(APP_STATE.goods.length?L("No stock matches your search. Clear the search to see all stock.","Enweghị ngwa dabara na nchọ gị. Hichapụ nchọ ka ị hụ ngwa niile."):L("No goods yet — add the first goods in New Goods.","Enweghị ngwa ọ bụla — tinye ngwa mbụ na Ngwa Ọhụrụ."))+'</p>';
   var dsel=$("#dProduct"),dval=dsel.value;
-  dsel.innerHTML=APP_STATE.goods.length?APP_STATE.goods.map(function(g){return'<option value="'+g.id+'">'+esc(g.name)+" ("+g.qty+" left)</option>"}).join(""):'<option value="">Add goods first</option>';
+  dsel.innerHTML=APP_STATE.goods.length?APP_STATE.goods.map(function(g){return'<option value="'+g.id+'">'+esc(g.name)+" ("+g.qty+L(" left)"," fọdụrụ)")+"</option>"}).join(""):'<option value="">'+L("Add goods first","Tinye ngwa ụzọ")+'</option>';
   if(dval)dsel.value=dval;
   $("#damageList").innerHTML=APP_STATE.damages.length?APP_STATE.damages.map(function(d){
     var proof=d.photo?'<img class="damage-thumb" src="'+d.photo+'" alt="Photo proof of damage to '+esc(d.name)+'">'
-      :d.photoProof?'<span class="pill">Photo proof on file</span>'
-      :'<span class="pill warn">No photo proof</span>';
+      :d.photoProof?'<span class="pill">'+L("Photo proof on file","Ihe akaebe foto dị")+'</span>'
+      :'<span class="pill warn">'+L("No photo proof","Enweghị ihe akaebe foto")+'</span>';
     return'<li><svg class="ic"><use href="#i-damage"/></svg><span>'+esc(d.name)+" × "+d.qty+" — "+esc(d.reason)+"<br>"+proof+"</span><b style='margin-inline-start:auto'>"+fmt(d.qty*d.cost)+"</b></li>"}).join("")
-    :'<li><svg class="ic"><use href="#i-check"/></svg><span>No damage recorded today.</span></li>';
+    :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("No damage recorded today.","Enweghị mmebi e dekọrọ taa.")+'</span></li>';
   $("#debtList").innerHTML=APP_STATE.debts.length?APP_STATE.debts.map(function(d){
-    return'<li><svg class="ic"><use href="#i-debt"/></svg><span><b>'+esc(d.customer)+"</b> — "+fmt(d.amount)+(d.note?" · "+esc(d.note):"")+(d.paid?" · PAID":"")+"</span>"+
-    (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">Remind</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">Mark paid</button></span>')+"</li>"}).join("")
-    :'<li><svg class="ic"><use href="#i-check"/></svg><span>Nobody owes you. Good.</span></li>';
+    return'<li><svg class="ic"><use href="#i-debt"/></svg><span><b>'+esc(d.customer)+"</b> — "+fmt(d.amount)+(d.note?" · "+esc(d.note):"")+(d.paid?L(" · PAID"," · A KWỤRỤ"):"")+"</span>"+
+    (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">'+L("Remind","Chetaara")+'</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">'+L("Mark paid","Kaa a kwụrụ")+'</button></span>')+"</li>"}).join("")
+    :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("Nobody owes you. Good.","Ọ dịghị onye ji gị ụgwọ. Ọ dị mma.")+'</span></li>';
   /* Hotel */
-  $("#hotelSummaryLine").textContent=flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+" rooms occupied · "+fmt(hotelMoney())+" today";
+  $("#hotelSummaryLine").textContent=flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+L(" rooms occupied · "," ọnụ ụlọ nwere mmadụ · ")+fmt(hotelMoney())+L(" today"," taa");
   $("#hRooms").textContent=occupied()+" / "+APP_STATE.rooms.length;
-  $("#hRoomsSub").textContent=(APP_STATE.rooms.length-occupied())+" rooms empty";
+  $("#hRoomsSub").textContent=(APP_STATE.rooms.length-occupied())+L(" rooms empty"," ọnụ ụlọ tọgbọ chakoo");
   $("#hGuests").textContent=APP_STATE.recordedGuests;
   $("#hEntered").textContent=APP_STATE.peopleEntered;
   $("#hMoney").textContent=fmt(hotelMoney());
-  $("#hMoneySub").textContent="Expected from occupied rooms: "+fmt(APP_STATE.rooms.reduce(function(a,r){return a+(r.guest?r.price:0)},0));
+  $("#hMoneySub").textContent=L("Expected from occupied rooms: ","A tụrụ anya site na ọnụ ụlọ nwere mmadụ: ")+fmt(APP_STATE.rooms.reduce(function(a,r){return a+(r.guest?r.price:0)},0));
   var hr=$("#appHotelResult");
   if(APP_STATE.peopleEntered>APP_STATE.recordedGuests){hr.className="result show bad";hr.innerHTML='<svg class="ic"><use href="#i-alert"/></svg> '+esc(tpl("hotelAlert",{diff:APP_STATE.peopleEntered-APP_STATE.recordedGuests,entered:APP_STATE.peopleEntered,guests:APP_STATE.recordedGuests}))}
   else if(APP_STATE.peopleEntered>0||APP_STATE.recordedGuests>0){hr.className="result show good";hr.innerHTML='<svg class="ic"><use href="#i-check"/></svg> '+esc(tpl("hotelMatch",{entered:APP_STATE.peopleEntered,guests:APP_STATE.recordedGuests}))}
@@ -2412,12 +2541,12 @@ function renderApp(){
   rsel.innerHTML=emptyRooms.length?emptyRooms.map(function(r){return'<option value="'+r.id+'">Room '+esc(r.no)+" · "+esc(r.type||"")+" · "+fmt(r.price)+"</option>"}).join(""):'<option value="">No empty room — add a room</option>';
   if(rval)rsel.value=rval;
   $("#roomGrid").innerHTML=APP_STATE.rooms.length?APP_STATE.rooms.map(function(r){
-    return'<div class="room-card'+(r.guest?" occupied":"")+'"><h4><svg class="ic"><use href="#i-hotel"/></svg>Room '+esc(r.no)+"</h4><p>"+esc(r.type||"Room")+" · "+fmt(r.price)+" / night</p>"+
-    (r.guest?"<p><b>"+esc(r.guest)+"</b></p>":'<p>Empty — ready for a guest</p>')+
-    (r.guest?'<span class="pill '+(r.paid>=r.price?"":"warn")+'">'+fmt(r.paid)+" paid</span>"+'<span class="pill '+(r.key?"gold":"warn")+'">'+(r.key?"🔑 Key given":"No key recorded")+"</span>":"")+
-    '<div class="app-actions">'+(r.guest?'<button class="mini-btn" type="button" data-checkout="'+r.id+'">Check out</button>':"")+
-    '<button class="mini-btn danger" type="button" data-del-room="'+r.id+'">Delete</button></div></div>'}).join("")
-    :'<p class="hint">No rooms yet — add your first room above.</p>';
+    return'<div class="room-card'+(r.guest?" occupied":"")+'"><h4><svg class="ic"><use href="#i-hotel"/></svg>Room '+esc(r.no)+"</h4><p>"+esc(r.type||"Room")+" · "+fmt(r.price)+L(" / night"," / abalị")+"</p>"+
+    (r.guest?"<p><b>"+esc(r.guest)+"</b></p>":'<p>'+L("Empty — ready for a guest","Tọgbọ chakoo — dị njikere maka ọbịa")+'</p>')+
+    (r.guest?'<span class="pill '+(r.paid>=r.price?"":"warn")+'">'+fmt(r.paid)+L(" paid"," kwụrụ")+"</span>"+'<span class="pill '+(r.key?"gold":"warn")+'">'+(r.key?L("🔑 Key given","🔑 E nyere igodo"):L("No key recorded","Enweghị igodo e dekọrọ"))+"</span>":"")+
+    '<div class="app-actions">'+(r.guest?'<button class="mini-btn" type="button" data-checkout="'+r.id+'">'+L("Check out","Pụọ")+'</button>':"")+
+    '<button class="mini-btn danger" type="button" data-del-room="'+r.id+'">'+L("Delete","Hichapụ")+'</button></div></div>'}).join("")
+    :'<p class="hint">'+L("No rooms yet — add your first room above.","Enweghị ọnụ ụlọ ọ bụla — tinye ọnụ ụlọ mbụ gị n'elu.")+'</p>';
   if(typeof renderHealth==="function")renderHealth();
   if(typeof renderPriceWatch==="function")renderPriceWatch();
   if(typeof updateAboutNumbers==="function")updateAboutNumbers();
@@ -2447,14 +2576,37 @@ function seedDemo(){
   logAct("#i-cash","Sold "+g[2].name+" (transfer)",g[2].price);
   logAct("#i-cash","Sold "+g[0].name+" × 2 (cash)",g[0].price*2);
 }
+function resetAiAndWatch(){
+  /* Ask AI chat and Price Watch never carry amounts, supplier prices or
+     alerts from another country/currency into the new one. */
+  if(typeof COMM!=="undefined"&&COMM){COMM.ai=null;COMM.watch={}}
+  if(typeof HEALTH_CACHE!=="undefined")HEALTH_CACHE={key:"",data:null};
+  var bubble=$("#aiBubble");if(bubble)bubble.classList.remove("show");
+  if(typeof aiBubbleSnoozed!=="undefined")aiBubbleSnoozed=false;
+  if(typeof updateFabAlerts==="function")updateFabAlerts();
+}
+function resetCommunityForCountry(){
+  if(typeof COMM!=="undefined"&&COMM){
+    COMM.friends={};COMM.social={};COMM.joined={};COMM.meetings=null;
+    COMM.threads={};COMM.thread="circle";COMM.view="chats";COMM.country="";
+    if(typeof buildOwners==="function")buildOwners();
+  }
+  resetAiAndWatch();
+  if(typeof REPORT!=="undefined"&&REPORT){REPORT.view="yesterday";REPORT.date="";REPORT.cmpA="";REPORT.cmpB=""}
+  if(typeof STOCK_CHECK!=="undefined"&&STOCK_CHECK){STOCK_CHECK.items=[];STOCK_CHECK.photo=null;
+    var box=$("#stockCheckBox");if(box)box.hidden=true;
+    var st=$("#stockCheckStatus");if(st)st.textContent=""}
+  pendingDamagePhoto=null;
+}
 function maybeReseedForCountry(){
   if(!APP_STATE)return;
-  if(APP_STATE.countryCode!==selectedCountry.code){
+  var countryChanged=APP_STATE.countryCode!==selectedCountry.code;
+  var currencyChanged=!!APP_STATE.currencyCode&&APP_STATE.currencyCode!==currencyCode;
+  if(countryChanged||currencyChanged){
+    resetCommunityForCountry();
+    sold=0;expected=0;profit=0;guests=0;entered=0;lastCash=null;
     if(!APP_STATE.userEdited){seedDemo()}
-    else{APP_STATE.countryCode=selectedCountry.code}
-    if(typeof COMM!=="undefined"&&COMM.country!==selectedCountry.code){
-      COMM.friends={};COMM.social={};COMM.joined={};COMM.meetings=null;COMM.threads={};COMM.ai=null;
-    }
+    else{APP_STATE.countryCode=selectedCountry.code;APP_STATE.currencyCode=currencyCode;APP_STATE.scaleV=2}
   }
   renderApp();
   if(typeof renderCommunity==="function")renderCommunity();
@@ -2647,10 +2799,12 @@ $("#clearDemo").addEventListener("click",function(){
   sold=0;expected=0;profit=0;guests=0;entered=0;lastCash=null;
   $("#itemsSold").textContent="0";$("#moneyExpected").textContent=fmt(0);$("#profitMade").textContent=fmt(0);
   if(typeof hotelUpdate==="function")hotelUpdate();
+  resetAiAndWatch();
   logAct("#i-home","Demo cleared — enter your own business",null);renderApp();
+  if(typeof renderCommunity==="function")renderCommunity();
   if(typeof saveState==="function")saveState();
 });
-$("#restoreDemo").addEventListener("click",function(){seedDemo();$("#bizName").value="My Shop & Hotel";renderApp()});
+$("#restoreDemo").addEventListener("click",function(){resetAiAndWatch();seedDemo();$("#bizName").value="My Shop & Hotel";renderApp();if(typeof renderCommunity==="function")renderCommunity()});
 function speakText(text,statusEl){
   if(statusEl)statusEl.textContent=text;
   if(!("speechSynthesis" in window)){
@@ -2703,7 +2857,7 @@ var SOCIALS=[
 ];
 function socialById(id){return SOCIALS.filter(function(s){return s.id===id})[0]}
 function connectedSocials(){return SOCIALS.filter(function(s){return COMM.social[s.id]})}
-function regionKey(){var set=photoSetFor(selectedCountry);for(var k in PHOTO_SETS){if(PHOTO_SETS[k]===set)return k}return "US"}
+function regionKey(country){var set=photoSetFor(country||selectedCountry);for(var k in PHOTO_SETS){if(PHOTO_SETS[k]===set)return k}return "US"}
 function initials(name){return name.split(/\s+/).map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase()}
 function buildOwners(){
   var names=OWNER_NAMES[regionKey()]||OWNER_NAMES.US;
@@ -2726,16 +2880,16 @@ function threadTitle(id){
 function lastMsg(id){var t=COMM.threads[id]||[];return t.length?t[t.length-1].text:"Say hello"}
 function renderConvList(){
   var el=$("#convList");if(!el)return;
-  var html='<button type="button" class="conv" data-conv="ai"><span class="avatar gold"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>AI Assistant</b><small>Price increases, market trends, best business plan</small></span></button>';
-  html+='<button type="button" class="conv'+(COMM.thread==="circle"?" on":"")+'" data-conv="circle"><span class="avatar"><svg class="ic"><use href="#i-people"/></svg></span><span class="grow"><b>Owners Circle</b><small>'+esc(lastMsg("circle"))+'</small></span></button>';
-  html+='<button type="button" class="conv'+(COMM.thread==="self"?" on":"")+'" data-conv="self"><span class="avatar soft"><svg class="ic"><use href="#i-debt"/></svg></span><span class="grow"><b>Notes to myself</b><small>'+esc(lastMsg("self"))+'</small></span></button>';
+  var html='<button type="button" class="conv" data-conv="ai"><span class="avatar gold"><svg class="ic"><use href="#i-spark"/></svg></span><span class="grow"><b>'+L("AI Assistant","Onye enyemaka AI")+'</b><small>'+L("Price increases, market trends, best business plan","Ịrị elu ọnụ ahịa, usoro ahịa, atụmatụ azụmahịa kacha mma")+'</small></span></button>';
+  html+='<button type="button" class="conv'+(COMM.thread==="circle"?" on":"")+'" data-conv="circle"><span class="avatar"><svg class="ic"><use href="#i-people"/></svg></span><span class="grow"><b>'+L("Owners Circle","Otu Ndị Nwe")+'</b><small>'+esc(lastMsg("circle"))+'</small></span></button>';
+  html+='<button type="button" class="conv'+(COMM.thread==="self"?" on":"")+'" data-conv="self"><span class="avatar soft"><svg class="ic"><use href="#i-debt"/></svg></span><span class="grow"><b>'+L("Notes to myself","Ihe ndetu nye onwe m")+'</b><small>'+esc(lastMsg("self"))+'</small></span></button>';
   var friends=COMM.owners.filter(function(o){return COMM.friends[o.id]});
   if(friends.length){
     friends.forEach(function(o){
       html+='<button type="button" class="conv'+(COMM.thread===o.id?" on":"")+'" data-conv="'+o.id+'"><span class="avatar">'+esc(initials(o.name))+'</span><span class="grow"><b>'+esc(o.name)+'</b><small>'+esc(lastMsg(o.id))+'</small></span></button>';
     });
   }else{
-    html+='<p class="hint" style="margin:4px 0 0">No friends yet. Tap <b>Find owners</b> above — connect Facebook or other social media to find friends who have the app, or add owners like you.</p>';
+    html+='<p class="hint" style="margin:4px 0 0">'+L("No friends yet. Tap ","Enweghị ndị enyi. Pịa ")+'<b>'+L("Find owners","Chọta ndị nwe")+'</b>'+L(" above — connect Facebook or other social media to find friends who have the app, or add owners like you."," n'elu — jikọọ Facebook ma ọ bụ mgbasa ozi ọha ndị ọzọ iji chọta ndị enyi nwere ngwa ahụ, ma ọ bụ tinye ndị nwe dị ka gị.")+'</p>';
   }
   el.innerHTML=html;
 }
@@ -2747,9 +2901,9 @@ function renderThread(){
   var log=$("#chatLog");if(!log)return;
   $("#threadTitle").textContent=threadTitle(COMM.thread);
   $("#threadSub").textContent=COMM.thread==="circle"
-    ?"All owners in "+countryName(selectedCountry.code)+" together — prices, suppliers, meetings."
-    :COMM.thread==="self"?"Your private notebook. Write prices, plans and reminders to yourself."
-    :"One-to-one chat with your friend.";
+    ?L("All owners in ","Ndị nwe niile na ")+countryName(selectedCountry.code)+L(" together — prices, suppliers, meetings."," ọnụ — ọnụ ahịa, ndị na-ebubata, nzukọ.")
+    :COMM.thread==="self"?L("Your private notebook. Write prices, plans and reminders to yourself.","Akwụkwọ ndetu nkeonwe gị. Dee ọnụ ahịa, atụmatụ na ncheta nye onwe gị.")
+    :L("One-to-one chat with your friend.","Mkparịta ụka otu na otu na enyi gị.");
   log.innerHTML=(COMM.threads[COMM.thread]||[]).map(msgHtml).join("");
   log.scrollTop=log.scrollHeight;
   if(typeof saveState==="function")saveState();
@@ -2787,7 +2941,7 @@ function ownerReply(threadId,userText){
 }
 function socialPills(o){
   return connectedSocials().filter(function(s){return o.socials.indexOf(s.id)>-1})
-    .map(function(s){return '<span class="pill">Your '+esc(s.name)+' friend · has the app</span>'}).join("");
+    .map(function(s){return '<span class="pill">'+L("Your ","Enyi gị ")+esc(s.name)+L(" friend · has the app"," · nwere ngwa ahụ")+'</span>'}).join("");
 }
 function renderSocial(){
   var grid=$("#socialGrid");if(!grid)return;
@@ -2796,30 +2950,30 @@ function renderSocial(){
     var count=COMM.owners.filter(function(o){return o.socials.indexOf(s.id)>-1}).length;
     return '<div class="social-card'+(on?" connected":"")+'"><div class="top">'
       +'<span class="social-mark" style="background:'+s.color+'" aria-hidden="true">'+(s.icon?'<svg class="ic"><use href="#'+s.icon+'"/></svg>':esc(s.mark))+'</span>'
-      +'<div><h4>'+esc(s.name)+'</h4>'+(on?'<span class="pill">Connected ✓</span>':"")+'</div></div>'
+      +'<div><h4>'+esc(s.name)+'</h4>'+(on?'<span class="pill">'+L("Connected ✓","Ejikọrọ ✓")+'</span>':"")+'</div></div>'
       +'<p>'+esc(s.desc)+'</p>'
-      +(on?'<p>'+count+(count===1?" friend":" friends")+' with the app found below.</p>':"")
-      +'<div class="app-actions"><button type="button" class="mini-btn'+(on?" danger":"")+'" data-social-connect="'+s.id+'">'+(on?"Disconnect "+esc(s.name):"Connect "+esc(s.name))+'</button></div></div>';
+      +(on?'<p>'+count+(count===1?L(" friend"," enyi"):L(" friends"," ndị enyi"))+L(" with the app found below."," nwere ngwa ahụ a chọtara n’okpuru.")+'</p>':"")
+      +'<div class="app-actions"><button type="button" class="mini-btn'+(on?" danger":"")+'" data-social-connect="'+s.id+'">'+(on?L("Disconnect ","Kwụsị njikọ ")+esc(s.name):L("Connect ","Jikọọ ")+esc(s.name))+'</button></div></div>';
   }).join("");
   var found=$("#socialFound");if(!found)return;
   var connected=connectedSocials();
   if(!connected.length){
-    found.innerHTML='<h4>Friends with the app will appear here</h4><p class="hint">Connect Facebook, WhatsApp or another social account above. We only match friends who also have Sales Monitor AI.</p>';
+    found.innerHTML='<h4>'+L("Friends with the app will appear here","Ndị enyi nwere ngwa ahụ ga-apụta ebe a")+'</h4><p class="hint">'+L("Connect Facebook, WhatsApp or another social account above. We only match friends who also have Sales Monitor AI.","Jikọọ Facebook, WhatsApp ma ọ bụ akaụntụ ọha ọzọ n'elu. Anyị na-adaba naanị ndị enyi nwere Sales Monitor AI.")+'</p>';
     return;
   }
   var matches=COMM.owners.filter(function(o){
     return connected.some(function(s){return o.socials.indexOf(s.id)>-1});
   });
-  found.innerHTML='<h4>Your social friends who also have the app ('+matches.length+')</h4>'
-    +'<p class="hint">Connected: '+connected.map(function(s){return esc(s.name)}).join(", ")+'. Tap Add friend, then chat in Chats. Nobody is added until you tap.</p>'
+  found.innerHTML='<h4>'+L("Your social friends who also have the app (","Ndị enyi ọha gị nwere ngwa ahụ (")+matches.length+')</h4>'
+    +'<p class="hint">'+L("Connected: ","Ejikọrọ: ")+connected.map(function(s){return esc(s.name)}).join(", ")+L(". Tap Add friend, then chat in Chats. Nobody is added until you tap.",". Pịa Tinye enyi, wee kparịta ụka na Mkparịta ụka. A naghị etinye onye ọ bụla ruo mgbe ị pịrị.")+'</p>'
     +(matches.length?'<div class="owner-grid">'+matches.map(function(o){
       var friend=!!COMM.friends[o.id];
       return '<div class="owner-card"><div class="top"><span class="avatar">'+esc(initials(o.name))+'</span><div><h4>'+esc(o.name)+'</h4><p>'+esc(o.biz)+'</p></div></div>'
         +'<p>'+flagEmoji(selectedCountry.code)+' '+esc(countryName(selectedCountry.code))+' · '+esc(o.type)+'</p>'+socialPills(o)
-        +'<div class="app-actions"><button type="button" class="mini-btn" data-add-friend="'+o.id+'">'+(friend?"Friends ✓ — tap to remove":"Add friend")+'</button>'
-        +(friend?'<button type="button" class="mini-btn" data-msg-friend="'+o.id+'">Message</button>':"")+'</div></div>';
+        +'<div class="app-actions"><button type="button" class="mini-btn" data-add-friend="'+o.id+'">'+(friend?L("Friends ✓ — tap to remove","Ndị enyi ✓ — pịa wepụ"):L("Add friend","Tinye enyi"))+'</button>'
+        +(friend?'<button type="button" class="mini-btn" data-msg-friend="'+o.id+'">'+L("Message","Ozi")+'</button>':"")+'</div></div>';
     }).join("")+'</div>'
-    :'<p class="hint">No friends with the app found on the connected accounts yet. Copy the invite below and send it to them.</p>');
+    :'<p class="hint">'+L("No friends with the app found on the connected accounts yet. Copy the invite below and send it to them.","Achọtabeghị ndị enyi nwere ngwa ahụ na akaụntụ ejikọrọ. Detuo akwụkwọ ịkpọ oku n'okpuru ma ziga ha.")+'</p>');
 }
 function renderOwners(){
   var grid=$("#ownerGrid");if(!grid)return;
@@ -2832,9 +2986,9 @@ function renderOwners(){
     var friend=!!COMM.friends[o.id];
     return '<div class="owner-card"><div class="top"><span class="avatar">'+esc(initials(o.name))+'</span><div><h4>'+esc(o.name)+'</h4><p>'+esc(o.biz)+'</p></div></div>'
       +'<p>'+flagEmoji(selectedCountry.code)+' '+esc(countryName(selectedCountry.code))+' · '+esc(o.type)+'</p>'+socialPills(o)
-      +'<div class="app-actions"><button type="button" class="mini-btn" data-add-friend="'+o.id+'">'+(friend?"Friends ✓ — tap to remove":"Add friend")+'</button>'
-      +(friend?'<button type="button" class="mini-btn" data-msg-friend="'+o.id+'">Message</button>':"")+'</div></div>';
-  }).join(""):'<p class="hint">No owner found. Try another search.</p>';
+      +'<div class="app-actions"><button type="button" class="mini-btn" data-add-friend="'+o.id+'">'+(friend?L("Friends ✓ — tap to remove","Ndị enyi ✓ — pịa wepụ"):L("Add friend","Tinye enyi"))+'</button>'
+      +(friend?'<button type="button" class="mini-btn" data-msg-friend="'+o.id+'">'+L("Message","Ozi")+'</button>':"")+'</div></div>';
+  }).join(""):'<p class="hint">'+L("No owner found. Try another search.","Achọtaghị onye nwe. Nwaa nchọ ọzọ.")+'</p>';
 }
 function fmtDate(d){return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
 function seedMeetings(){
@@ -2868,12 +3022,12 @@ function renderMeetings(){
   el.innerHTML=COMM.meetings.map(function(m){
     var joined=!!COMM.joined[m.id];
     return '<div class="meeting-card"><h4>'+esc(m.title)+'</h4>'
-      +'<p>'+esc(meetingWhen(m))+'</p><p>'+esc(m.place||"Place to confirm")+' · Invite: '+esc(m.invite)+'</p>'
+      +'<p>'+esc(meetingWhen(m))+'</p><p>'+esc(m.place||L("Place to confirm","Ebe a ga-akwado")) +L(" · Invite: "," · Kpọọ: ")+esc(m.invite)+'</p>'
       +(m.notes?'<p>'+esc(m.notes)+'</p>':"")
-      +'<span class="pill">'+m.going+' going</span>'+(joined?'<span class="pill gold">You are going</span>':"")
-      +'<div class="app-actions"><button type="button" class="mini-btn" data-join-meeting="'+m.id+'">'+(joined?"Joined ✓ — tap to leave":"Join meeting")+'</button>'
-      +'<button type="button" class="mini-btn" data-ics-meeting="'+m.id+'">Download calendar file</button>'
-      +'<button type="button" class="mini-btn" data-copy-meeting="'+m.id+'">Copy invite</button></div></div>';
+      +'<span class="pill">'+m.going+L(" going"," na-aga")+'</span>'+(joined?'<span class="pill gold">'+L("You are going","Ị na-aga")+'</span>':"")
+      +'<div class="app-actions"><button type="button" class="mini-btn" data-join-meeting="'+m.id+'">'+(joined?L("Joined ✓ — tap to leave","Esorola ✓ — pịa pụọ"):L("Join meeting","Sonye na nzukọ"))+'</button>'
+      +'<button type="button" class="mini-btn" data-ics-meeting="'+m.id+'">'+L("Download calendar file","Budata faịlụ kalenda")+'</button>'
+      +'<button type="button" class="mini-btn" data-copy-meeting="'+m.id+'">'+L("Copy invite","Detuo akwụkwọ ịkpọ oku")+'</button></div></div>';
   }).join("");
 }
 function meetingInviteText(m){
@@ -2935,10 +3089,10 @@ function marginPct(g){return g.price>0?Math.round((g.price-g.cost)/g.price*100):
 function exposure(g){
   var score=0,reasons=[];
   var m=marginPct(g);
-  if(m<15){score+=2;reasons.push("thin margin "+m+"%")}else if(m<25){score+=1;reasons.push("margin "+m+"%")}
-  if(g.qty<=5){score+=2;reasons.push("only "+g.qty+" left")}else if(g.qty<=12){score+=1;reasons.push(g.qty+" left")}
-  if(kbFor(g.name.toLowerCase())){score+=1;reasons.push("price-sensitive good")}
-  return{score:score,level:score>=4?"High watch":score>=2?"Watch":"Steady",reasons:reasons.join(" · ")||"healthy margin and stock"};
+  if(m<15){score+=2;reasons.push(L("thin margin ","oke uru dị mkpụmkpụ ")+m+"%")}else if(m<25){score+=1;reasons.push(L("margin ","oke uru ")+m+"%")}
+  if(g.qty<=5){score+=2;reasons.push(L("only ","naanị ")+g.qty+L(" left"," fọdụrụ"))}else if(g.qty<=12){score+=1;reasons.push(g.qty+L(" left"," fọdụrụ"))}
+  if(kbFor(g.name.toLowerCase())){score+=1;reasons.push(L("price-sensitive good","ngwa nwere mmetụta ọnụ ahịa"))}
+  return{score:score,level:score>=4?L("High watch","Nleba dị elu"):score>=2?L("Watch","Lelee"):L("Steady","Kwụsiri ike"),reasons:reasons.join(" · ")||L("healthy margin and stock","oke uru na ngwa dị mma")};
 }
 /* ---------- Price Watch alerts: choose goods, AI monitors price increase ---------- */
 function watchedGoods(){
@@ -3021,29 +3175,29 @@ function renderPriceWatch(){
   });
   var sum=$("#watchSummary"),watched=watchedGoods(),alerts=watchAlerts();
   if(sum)sum.textContent=watched.length
-    ?"Watching "+watched.length+" goods · "+alerts.length+" alerts now. Alerts also pop up in the Ask AI button at the bottom."
-    :"No goods chosen yet — tap Watch this good below, or ask the AI: “Watch rice price”.";
-  if(!APP_STATE.goods.length){el.innerHTML='<p class="hint">Add goods in New Goods, then choose which ones the AI should watch for price increases.</p>';}
+    ?L("Watching ","Na-elele ")+watched.length+L(" goods · "," ngwa · ")+alerts.length+L(" alerts now. Alerts also pop up in the Ask AI button at the bottom."," ịdọ aka ná ntị ugbu a. Ịdọ aka ná ntị na-apụtakwa na bọtịnụ Jụọ AI n'okpuru.")
+    :L("No goods chosen yet — tap Watch this good below, or ask the AI: “Watch rice price”.","Ahọpụtabeghị ngwa — pịa Lelee ngwa a n'okpuru, ma ọ bụ jụọ AI: “Lelee ọnụ ahịa osikapa”.");
+  if(!APP_STATE.goods.length){el.innerHTML='<p class="hint">'+L("Add goods in New Goods, then choose which ones the AI should watch for price increases.","Tinye ngwa na Ngwa Ọhụrụ, wee họrọ ndị AI ga-elele maka ịrị elu ọnụ ahịa.")+'</p>';}
   else el.innerHTML=APP_STATE.goods.slice().sort(function(a,b){
       var wa=COMM.watch[a.id]?1:0,wb=COMM.watch[b.id]?1:0;
       return wb-wa||exposure(b).score-exposure(a).score;
     }).map(function(g){
     var e=exposure(g),w=COMM.watch[g.id],alert=w&&watchIsAlert(g,w);
-    var pill=alert?"warn":e.level==="High watch"?"warn":e.level==="Watch"?"gold":"";
+    var pill=alert?"warn":e.level===L("High watch","Nleba dị elu")?"warn":e.level===L("Watch","Lelee")?"gold":"";
     var html='<div class="watch-card'+(alert?" watch-alert":"")+'"><h4>'+esc(g.name)+'</h4>'
-      +'<p>Cost '+fmt(g.cost)+' · Sell '+fmt(g.price)+' · Margin '+marginPct(g)+'% · '+g.qty+' left</p>'
+      +'<p>'+L("Cost ","Ọnụ ahịa ịzụta ")+fmt(g.cost)+L(" · Sell "," · Ree ")+fmt(g.price)+L(" · Margin "," · Oke uru ")+marginPct(g)+'% · '+g.qty+L(" left"," fọdụrụ")+'</p>'
       +'<p>'+esc(e.reasons)+'</p>'
-      +'<span class="pill '+pill+'">'+(alert?"Price alert":w?"Watching":e.level)+'</span>';
+      +'<span class="pill '+pill+'">'+(alert?L("Price alert","Ịdọ aka ná ntị ọnụ ahịa"):w?L("Watching","Na-elele"):e.level)+'</span>';
     if(w)html+='<p class="watch-status">'+esc(watchAdvice(g,w))+'</p>';
     html+='<div class="watch-ctl">'
-      +'<div class="row"><button type="button" class="watch-btn'+(w?" on":"")+'" data-watch-toggle="'+g.id+'" aria-pressed="'+(w?"true":"false")+'"><svg class="ic"><use href="#i-eye"/></svg>'+(w?"Watching — tap to stop":"Watch this good")+'</button></div>';
+      +'<div class="row"><button type="button" class="watch-btn'+(w?" on":"")+'" data-watch-toggle="'+g.id+'" aria-pressed="'+(w?"true":"false")+'"><svg class="ic"><use href="#i-eye"/></svg>'+(w?L("Watching — tap to stop","Na-elele — pịa kwụsị"):L("Watch this good","Lelee ngwa a"))+'</button></div>';
     if(w){
-      html+='<div class="row"><label style="font-weight:800">Alert me at +'
+      html+='<div class="row"><label style="font-weight:800">'+L("Alert me at +","Dọọ m aka ná ntị na +")
         +'<select data-watch-pct="'+g.id+'" aria-label="Alert percentage for '+esc(g.name)+'">'
         +[3,5,10,15].map(function(n){return '<option value="'+n+'"'+(w.pct===n?" selected":"")+'>'+n+'%</option>'}).join("")
         +'</select></label></div>'
         +'<div class="row"><input type="number" step="any" inputmode="decimal" min="0" data-watch-input="'+g.id+'" placeholder="Supplier new price ('+esc(currencyCode)+')" aria-label="Supplier new price for '+esc(g.name)+'"'+(w.supplier!=null?' value="'+w.supplier+'"':"")+'>'
-        +'<button type="button" class="mini-btn" data-watch-check="'+g.id+'">Check price</button></div>';
+        +'<button type="button" class="mini-btn" data-watch-check="'+g.id+'">'+L("Check price","Lelee ọnụ ahịa")+'</button></div>';
     }
     return html+'</div></div>';
   }).join("");
@@ -3055,10 +3209,10 @@ function renderTrends(){
   var monthName=now.toLocaleDateString(undefined,{month:"long"});
   var nextName=new Date(now.getFullYear(),month+1,1).toLocaleDateString(undefined,{month:"long"});
   el.innerHTML=
-    '<div class="watch-card"><h4>Goods that usually rise first</h4><p>Imported food, cooking oil, rice &amp; grains, cement and anything carried far by road. When fuel or the exchange rate moves, these follow first.</p><span class="pill warn">Watch weekly</span></div>'
-    +'<div class="watch-card"><h4>Seasonal demand — '+esc(monthName)+'</h4><p>'+esc(SEASONAL[month])+'</p><p>Check your local season and calendar — timing differs by country.</p></div>'
-    +'<div class="watch-card"><h4>Prepare for '+esc(nextName)+'</h4><p>'+esc(SEASONAL[(month+1)%12])+'</p><span class="pill gold">Buy before the rush</span></div>'
-    +'<div class="watch-card"><h4>Supplier comparison idea</h4><p>Compare the landed price: goods + transport + loading. Ask bulk discount, credit days, expiry dates and return of damaged goods — cheapest shelf price is not always cheapest.</p></div>';
+    '<div class="watch-card"><h4>'+L("Goods that usually rise first","Ngwa na-ebuli ụzọ")+'</h4><p>'+L("Imported food, cooking oil, rice &amp; grains, cement and anything carried far by road. When fuel or the exchange rate moves, these follow first.","Nri e bubatara, mmanụ nri, osikapa na ọka, simenti na ihe ọ bụla e buru n'okporo ụzọ dị anya. Mgbe mmanụ ma ọ bụ ọnụego mgbanwe gbanwere, ndị a na-eso ụzọ.")+'</p><span class="pill warn">'+L("Watch weekly","Lelee kwa izu")+'</span></div>'
+    +'<div class="watch-card"><h4>'+L("Seasonal demand — ","Ọchịchọ oge — ")+esc(monthName)+'</h4><p>'+esc(SEASONAL[month])+'</p><p>'+L("Check your local season and calendar — timing differs by country.","Lelee oge na kalenda mpaghara gị — oge dị iche site na obodo.")+'</p></div>'
+    +'<div class="watch-card"><h4>'+L("Prepare for ","Kwado maka ")+esc(nextName)+'</h4><p>'+esc(SEASONAL[(month+1)%12])+'</p><span class="pill gold">'+L("Buy before the rush","Zụta tupu ọsọ ọsọ")+'</span></div>'
+    +'<div class="watch-card"><h4>'+L("Supplier comparison idea","Echiche ntụnyere onye na-ebubata")+'</h4><p>'+L("Compare the landed price: goods + transport + loading. Ask bulk discount, credit days, expiry dates and return of damaged goods — cheapest shelf price is not always cheapest.","Tụnyere ọnụ ahịa ruru: ngwa + njem + ibu. Jụọ mbelata ọnụ ahịa nnukwu, ụbọchị kredit, ụbọchị njedebe na nloghachi ngwa mebiri — ọnụ ahịa shelf kacha ala abụghị mgbe niile nke kacha ala.")+'</p></div>';
 }
 
 /* ---------- AI business health, in the chosen language ---------- */
@@ -3087,7 +3241,7 @@ function healthData(){
     APP_STATE.cash?APP_STATE.cash.counted+"/"+APP_STATE.cash.expected:"nocash",
     APP_STATE.goods.map(function(g){return g.name+":"+g.qty+":"+g.cost+":"+g.price}).join(","),
     APP_STATE.yesterday?APP_STATE.yesterday.sales:0,(APP_STATE.history||[]).length,
-    current.code,currencyCode].join("|");
+    current.code,currencyCode,selectedCountry.code,APP_STATE.countryCode||"",APP_STATE.currencyCode||""].join("|");
   if(HEALTH_CACHE.key===cacheKey&&HEALTH_CACHE.data)return HEALTH_CACHE.data;
   var sales=saleTotal(),profit=saleProfit(),y=APP_STATE.yesterday;
   var hist=(APP_STATE.history||[]).slice(-7);
@@ -3283,7 +3437,7 @@ function aiAnswer(raw){
   return "I can help with **price increases, market trends, seasonal demand, supplier comparison, stock, profit, hotel, debt and your best business plan** — using the goods and sales you entered.\nTry: “Which goods might likely increase?”, “Price-increase watch”, “What should I stock?” or “How is my business doing?”";
 }
 function renderAi(){
-  if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:"Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee. Tip: say “Watch rice price” and I will monitor it and notify you."}];
+  if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:L("Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee. Tip: say “Watch rice price” and I will monitor it and notify you.","Ndewo onye nwe. Jụọ m maka ịrị elu ọnụ ahịa, ngwa nwere ike ịrịọ, ọchịchọ oge, ọnụ ahịa onye na-ebubata — ma ọ bụ pịa bọtịnụ n’elu. M na-eji ngwa, ire na ọnụ ụlọ ị tinyere. Ndụmọdụ, ọ bụghị nkwa. Ndụmọdụ: kwuo “Lelee ọnụ ahịa osikapa” m ga-elele ya ma gwa gị.")}];
   var html=COMM.ai.map(msgHtml).join("");
   ["#aiLog","#aiFabLog"].forEach(function(sel){
     var log=$(sel);if(!log)return;
@@ -3339,7 +3493,7 @@ function showCommView(view){
 function renderCommunity(){
   if(!COMM||!$("#convList"))return;
   if(COMM.country!==selectedCountry.code)buildOwners();
-  $("#commPlace").textContent=flagEmoji(selectedCountry.code)+" Owners in "+countryName(selectedCountry.code)+" · "+currencyCode+" — chat, friends, meetings and AI price help in one place.";
+  $("#commPlace").textContent=flagEmoji(selectedCountry.code)+L(" Owners in "," Ndị nwe na ")+countryName(selectedCountry.code)+" · "+currencyCode+L(" — chat, friends, meetings and AI price help in one place."," — mkparịta ụka, ndị enyi, nzukọ na enyemaka ọnụ ahịa AI n’otu ebe.");
   renderConvList();renderThread();renderSocial();renderOwners();renderMeetings();
   renderHealth();renderTrends();renderPriceWatch();renderAi();
 }
@@ -3565,7 +3719,7 @@ function prettyDate(iso){
 }
 function makeDemoHistory(){
   var prof=profileFor(),out=[],tops=prof.goods.map(function(g){return g.name});
-  function roundNice(n){var step=prof.dailySales>=10000?100:prof.dailySales>=1000?10:1;return Math.round(n/step)*step}
+  function roundNice(n){var step=prof.dailySales>=1000000?10000:prof.dailySales>=100000?1000:prof.dailySales>=10000?100:prof.dailySales>=1000?10:1;return Math.round(n/step)*step}
   for(var i=30;i>=1;i--){
     var d=new Date();d.setDate(d.getDate()-i);
     var dow=d.getDay();
@@ -3640,13 +3794,13 @@ function renderReports(){
     sel.value=val;
   });
   var list=periodEntries();
-  var titles={yesterday:"Yesterday",week:"Last 7 days",month:"Last 30 days",choose:"Chosen day",compare:"Compare two days"};
+  var titles={yesterday:L("Yesterday","Ụnyaahụ"),week:L("Last 7 days","Ụbọchị 7 gara aga"),month:L("Last 30 days","Ụbọchị 30 gara aga"),choose:L("Chosen day","Ụbọchị a họọrọ"),compare:L("Compare two days","Tụnyere ụbọchị abụọ")};
   $("#reportTitle").textContent=titles[REPORT.view]+(list.length===1?" — "+dayLabel(list[0])
     :(REPORT.view==="compare"&&list.length===2?" — "+dayLabel(list[0])+"  vs  "+dayLabel(list[1]):""));
   if(!list.length){
     $("#reportSub").textContent=REPORT.view==="choose"
-      ?"No record for "+prettyDate(REPORT.date)+". Days appear here after you close each day with Start a new day."
-      :"No closed days yet. Sell today, then Start a new day — today becomes yesterday here, and 7 / 30 day reports build up.";
+      ?L("No record for ","Enweghị ndekọ maka ")+prettyDate(REPORT.date)+L(". Days appear here after you close each day with Start a new day.",". Ụbọchị na-apụta ebe a mgbe ị mechiri ụbọchị ọ bụla site na Bido ụbọchị ọhụrụ.")
+      :L("No closed days yet. Sell today, then Start a new day — today becomes yesterday here, and 7 / 30 day reports build up.","Enweghị ụbọchị e mechiri. Ree taa, wee Bido ụbọchị ọhụrụ — taa na-aghọ ụnyaahụ ebe a, akụkọ ụbọchị 7 / 30 na-ewulite.");
     $("#reportSummary").innerHTML="";$("#reportDayLines").innerHTML="";$("#reportChart").innerHTML="";
     $("#reportChartWrap").hidden=true;$("#yesterdayCompare").innerHTML="";$("#yesterdayAlerts").innerHTML="";
     return;
@@ -3662,22 +3816,22 @@ function renderReports(){
     function changeSub(key,money){
       var diff=(b0[key]||0)-(a0[key]||0);
       var f=money?fmt:function(n){return String(n)};
-      return (diff>0?f(diff)+" more than first day":diff<0?f(Math.abs(diff))+" less than first day":"same as first day");
+      return (diff>0?f(diff)+L(" more than first day"," ọzọ karịa ụbọchị mbụ"):diff<0?f(Math.abs(diff))+L(" less than first day"," obere karịa ụbọchị mbụ"):L("same as first day","otu ụbọchị mbụ"));
     }
     $("#reportSummary").innerHTML=
-      summaryCard("#i-cash","Sales — second day",fmt(b0.sales),changeSub("sales",true))
-      +summaryCard("#i-profit","Profit — second day",fmt(b0.profit),changeSub("profit",true))
-      +summaryCard("#i-box","Stock value — second day",fmt(b0.stock||0),changeSub("stock",true))
-      +summaryCard("#i-debt","Debt owed — second day",fmt(b0.debtOwed||0),changeSub("debtOwed",true));
+      summaryCard("#i-cash",L("Sales — second day","Ire — ụbọchị nke abụọ"),fmt(b0.sales),changeSub("sales",true))
+      +summaryCard("#i-profit",L("Profit — second day","Uru — ụbọchị nke abụọ"),fmt(b0.profit),changeSub("profit",true))
+      +summaryCard("#i-box",L("Stock value — second day","Uru ngwa — ụbọchị nke abụọ"),fmt(b0.stock||0),changeSub("stock",true))
+      +summaryCard("#i-debt",L("Debt owed — second day","Ụgwọ a ji — ụbọchị nke abụọ"),fmt(b0.debtOwed||0),changeSub("debtOwed",true));
   }else{
     $("#reportSub").textContent=list.length===1
-      ?"Sales, profit, stock, debt, cash and hotel for this day."
-      :list.length+" closed days · average sales "+fmt(Math.round(sales/list.length))+" a day · best day "+prettyDate(bestDay.date)+" ("+fmt(bestDay.sales)+").";
+      ?L("Sales, profit, stock, debt, cash and hotel for this day.","Ire, uru, ngwa, ụgwọ, ego na họtẹl maka ụbọchị a.")
+      :list.length+L(" closed days · average sales "," ụbọchị e mechiri · nkezi ire ")+fmt(Math.round(sales/list.length))+L(" a day · best day "," kwa ụbọchị · ụbọchị kacha mma ")+prettyDate(bestDay.date)+" ("+fmt(bestDay.sales)+").";
     $("#reportSummary").innerHTML=
-      summaryCard("#i-cash","Sales",fmt(sales),sumOf(list,"salesCount")+" sales")
-      +summaryCard("#i-profit","Profit",fmt(profit),sales?Math.round(profit/sales*100)+"% of sales":"")
-      +summaryCard("#i-box","Stock value",fmt(latest.stock||0),"at cost, latest day")
-      +summaryCard("#i-debt","Debt owed",fmt(latest.debtOwed||0),"debt given "+fmt(sumOf(list,"debt")));
+      summaryCard("#i-cash",L("Sales","Ire"),fmt(sales),sumOf(list,"salesCount")+L(" sales"," ire"))
+      +summaryCard("#i-profit",L("Profit","Uru"),fmt(profit),sales?Math.round(profit/sales*100)+L("% of sales","% nke ire"):"")
+      +summaryCard("#i-box",L("Stock value","Uru ngwa"),fmt(latest.stock||0),L("at cost, latest day","na ọnụ ahịa ịzụta, ụbọchị kacha ọhụrụ"))
+      +summaryCard("#i-debt",L("Debt owed","Ụgwọ a ji"),fmt(latest.debtOwed||0),L("debt given ","ụgwọ e nyere ")+fmt(sumOf(list,"debt")));
   }
   /* chart for periods */
   var showChart=list.length>1&&REPORT.view!=="compare";
@@ -3696,28 +3850,28 @@ function renderReports(){
       var diff=(b[key]||0)-(a[key]||0);
       var pct=a[key]?Math.round(diff/a[key]*100):0;
       var f=money?fmt:function(n){return String(n)};
-      var change=diff>0?f(diff)+" more":diff<0?f(Math.abs(diff))+" less":"no change";
-      return[label+" — second day vs first",f(a[key]||0)+" on first day → "+f(b[key]||0)+" on second day ("+change+(a[key]&&diff!==0?", "+(pct>0?"+":"")+pct+"%":"")+")"];
+      var change=diff>0?f(diff)+L(" more"," ọzọ"):diff<0?f(Math.abs(diff))+L(" less"," obere"):L("no change","enweghị mgbanwe");
+      return[label+L(" — second day vs first"," — ụbọchị nke abụọ tụnyere nke mbụ"),f(a[key]||0)+L(" on first day → "," n'ụbọchị mbụ → ")+f(b[key]||0)+L(" on second day ("," n'ụbọchị nke abụọ (")+change+(a[key]&&diff!==0?", "+(pct>0?"+":"")+pct+"%":"")+")"];
     }
-    lines=[["First day",dayLabel(a)],["Second day",dayLabel(b)],
-      cmp("Sales","sales",true),cmp("Profit","profit",true),cmp("Stock value","stock",true),
-      cmp("Debt owed","debtOwed",true),cmp("Debt given","debt",true),cmp("Damage","damage",true),
-      cmp("Hotel money","hotelMoney",true),["Hotel rooms — second day vs first",a.hotelRooms+" on first day → "+b.hotelRooms+" on second day"]];
+    lines=[[L("First day","Ụbọchị mbụ"),dayLabel(a)],[L("Second day","Ụbọchị nke abụọ"),dayLabel(b)],
+      cmp(L("Sales","Ire"),"sales",true),cmp(L("Profit","Uru"),"profit",true),cmp(L("Stock value","Uru ngwa"),"stock",true),
+      cmp(L("Debt owed","Ụgwọ a ji"),"debtOwed",true),cmp(L("Debt given","Ụgwọ e nyere"),"debt",true),cmp(L("Damage","Mmebi"),"damage",true),
+      cmp(L("Hotel money","Ego họtẹl"),"hotelMoney",true),[L("Hotel rooms — second day vs first","Ụlọ họtẹl — ụbọchị nke abụọ tụnyere nke mbụ"),a.hotelRooms+L(" on first day → "," n'ụbọchị mbụ → ")+b.hotelRooms+" on second day"]];
   }else if(list.length===1){
     var y=list[0];
-    lines=[["Sold",fmt(y.sales)+" ("+y.salesCount+" sales)"],["Best seller",y.top||"—"],["Owner profit",fmt(y.profit)],
-      ["Cash closing",fmt(y.cashCounted)+" counted / "+fmt(y.cashExpected)+" expected"+(y.cashCounted===y.cashExpected?" — perfect match":" — difference "+fmt(Math.abs(y.cashCounted-y.cashExpected)))],
-      ["Transfer sales",fmt(y.transfer)],["Debt given",fmt(y.debt)],["Debt owed (end of day)",fmt(y.debtOwed||0)],
-      ["Stock value at cost",fmt(y.stock||0)],["Damage at cost",fmt(y.damage)],
-      ["Hotel",y.hotelRooms+" rooms · "+fmt(y.hotelMoney)],["Guests",y.recorded+" recorded · "+y.entered+" people entered"]];
+    lines=[[L("Sold","E rere"),fmt(y.sales)+" ("+y.salesCount+" sales)"],[L("Best seller","Ihe kacha ere"),y.top||"—"],[L("Owner profit","Uru onye nwe"),fmt(y.profit)],
+      [L("Cash closing","Mmechi ego"),fmt(y.cashCounted)+L(" counted / "," a gụrụ / ")+fmt(y.cashExpected)+L(" expected"," a tụrụ anya")+(y.cashCounted===y.cashExpected?L(" — perfect match"," — dabara nke ọma"):L(" — difference "," — ọdịiche ")+fmt(Math.abs(y.cashCounted-y.cashExpected)))],
+      [L("Transfer sales","Ire nnyefe"),fmt(y.transfer)],[L("Debt given","Ụgwọ e nyere"),fmt(y.debt)],[L("Debt owed (end of day)","Ụgwọ a ji (ọgwụgwụ ụbọchị)"),fmt(y.debtOwed||0)],
+      [L("Stock value at cost","Uru ngwa na ọnụ ahịa ịzụta"),fmt(y.stock||0)],[L("Damage at cost","Mmebi na ọnụ ahịa ịzụta"),fmt(y.damage)],
+      ["Hotel",y.hotelRooms+L(" rooms · "," ọnụ ụlọ · ")+fmt(y.hotelMoney)],[L("Guests","Ndị ọbịa"),y.recorded+L(" recorded · "," e dekọrọ · ")+y.entered+L(" people entered"," mmadụ batara")]];
   }else{
-    lines=[["Total sales",fmt(sales)],["Average sales a day",fmt(Math.round(sales/list.length))],
-      ["Total profit",fmt(profit)],["Average profit a day",fmt(Math.round(profit/list.length))],
-      ["Best day",prettyDate(bestDay.date)+" · "+fmt(bestDay.sales)],
-      ["Cash expected (total)",fmt(sumOf(list,"cashExpected"))],["Cash counted (total)",fmt(sumOf(list,"cashCounted"))],
-      ["Transfer sales (total)",fmt(sumOf(list,"transfer"))],["Debt given (total)",fmt(sumOf(list,"debt"))],
-      ["Debt owed now (latest)",fmt(latest.debtOwed||0)],["Stock value (latest)",fmt(latest.stock||0)],
-      ["Damage (total)",fmt(sumOf(list,"damage"))],["Hotel money (total)",fmt(hotel)]];
+    lines=[[L("Total sales","Ngụkọta ire"),fmt(sales)],[L("Average sales a day","Nkezi ire kwa ụbọchị"),fmt(Math.round(sales/list.length))],
+      [L("Total profit","Ngụkọta uru"),fmt(profit)],[L("Average profit a day","Nkezi uru kwa ụbọchị"),fmt(Math.round(profit/list.length))],
+      [L("Best day","Ụbọchị kacha mma"),prettyDate(bestDay.date)+" · "+fmt(bestDay.sales)],
+      [L("Cash expected (total)","Ego a tụrụ anya (ngụkọta)"),fmt(sumOf(list,"cashExpected"))],[L("Cash counted (total)","Ego a gụrụ (ngụkọta)"),fmt(sumOf(list,"cashCounted"))],
+      [L("Transfer sales (total)","Ire nnyefe (ngụkọta)"),fmt(sumOf(list,"transfer"))],[L("Debt given (total)","Ụgwọ e nyere (ngụkọta)"),fmt(sumOf(list,"debt"))],
+      [L("Debt owed now (latest)","Ụgwọ a ji ugbu a (kacha ọhụrụ)"),fmt(latest.debtOwed||0)],[L("Stock value (latest)","Uru ngwa (kacha ọhụrụ)"),fmt(latest.stock||0)],
+      [L("Damage (total)","Mmebi (ngụkọta)"),fmt(sumOf(list,"damage"))],[L("Hotel money (total)","Ego họtẹl (ngụkọta)"),fmt(hotel)]];
   }
   $("#reportDayLines").innerHTML=lines.map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   /* compared with today (live, so far) — or, in compare view, first vs second */
@@ -3726,36 +3880,36 @@ function renderReports(){
   function vsLine(label,before,after,beforeName,afterName){
     var diff=after-before;
     var pct=before?Math.round(diff/before*100):0;
-    var change=diff>0?fmt(diff)+" more":diff<0?fmt(Math.abs(diff))+" less":"no change yet";
+    var change=diff>0?fmt(diff)+L(" more"," ọzọ"):diff<0?fmt(Math.abs(diff))+L(" less"," obere"):"no change yet";
     return[label,fmt(before)+" "+beforeName+" → "+fmt(after)+" "+afterName+" ("+change+(before&&diff!==0?", "+(pct>0?"+":"")+pct+"%":"")+")"];
   }
   if(REPORT.view==="compare"&&list.length===2){
-    if(cmpTitle)cmpTitle.textContent="What changed: first day → second day";
+    if(cmpTitle)cmpTitle.textContent=L("What changed: first day → second day","Ihe gbanwere: ụbọchị mbụ → ụbọchị nke abụọ");
     $("#yesterdayCompare").innerHTML=[
-      vsLine("Sales",list[0].sales,list[1].sales,"first day","second day"),
-      vsLine("Profit",list[0].profit,list[1].profit,"first day","second day"),
-      vsLine("Hotel money",list[0].hotelMoney,list[1].hotelMoney,"first day","second day"),
-      vsLine("Debt owed",list[0].debtOwed||0,list[1].debtOwed||0,"first day","second day")]
+      vsLine(L("Sales","Ire"),list[0].sales,list[1].sales,L("first day","ụbọchị mbụ"),L("second day","ụbọchị nke abụọ")),
+      vsLine(L("Profit","Uru"),list[0].profit,list[1].profit,L("first day","ụbọchị mbụ"),L("second day","ụbọchị nke abụọ")),
+      vsLine(L("Hotel money","Ego họtẹl"),list[0].hotelMoney,list[1].hotelMoney,L("first day","ụbọchị mbụ"),L("second day","ụbọchị nke abụọ")),
+      vsLine(L("Debt owed","Ụgwọ a ji"),list[0].debtOwed||0,list[1].debtOwed||0,L("first day","ụbọchị mbụ"),L("second day","ụbọchị nke abụọ"))]
       .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   }else{
-    var baseName=REPORT.view==="yesterday"?"yesterday":list.length===1?"that day":"latest closed day";
-    if(cmpTitle)cmpTitle.textContent="Compared with today so far";
+    var baseName=REPORT.view==="yesterday"?"yesterday":list.length===1?L("that day","ụbọchị ahụ"):L("latest closed day","ụbọchị e mechiri kacha ọhụrụ");
+    if(cmpTitle)cmpTitle.textContent=L("Compared with today so far","Tụnyere taa ruo ugbu a");
     $("#yesterdayCompare").innerHTML=[
-      vsLine("Sales",latest.sales,t.sales,baseName,"today so far"),
-      vsLine("Profit",latest.profit,t.profit,baseName,"today so far"),
-      vsLine("Hotel money",latest.hotelMoney,t.hotelMoney,baseName,"today so far"),
-      vsLine("Debt owed",latest.debtOwed||0,t.debtOwed,baseName,"today so far")]
+      vsLine(L("Sales","Ire"),latest.sales,t.sales,baseName,L("today so far","taa ruo ugbu a")),
+      vsLine(L("Profit","Uru"),latest.profit,t.profit,baseName,L("today so far","taa ruo ugbu a")),
+      vsLine(L("Hotel money","Ego họtẹl"),latest.hotelMoney,t.hotelMoney,baseName,L("today so far","taa ruo ugbu a")),
+      vsLine(L("Debt owed","Ụgwọ a ji"),latest.debtOwed||0,t.debtOwed,baseName,L("today so far","taa ruo ugbu a"))]
       .map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   }
   var alerts=[];
   var shortDays=list.filter(function(e){return e.cashCounted<e.cashExpected});
-  if(shortDays.length)alerts.push(shortDays.length+" day(s) cash was short — total "+fmt(shortDays.reduce(function(s,e){return s+(e.cashExpected-e.cashCounted)},0))+".");
+  if(shortDays.length)alerts.push(shortDays.length+L(" day(s) cash was short — total "," ụbọchị ego dị mkpụmkpụ — ngụkọta ")+fmt(shortDays.reduce(function(s,e){return s+(e.cashExpected-e.cashCounted)},0))+".");
   var guestDays=list.filter(function(e){return e.entered>e.recorded});
-  if(guestDays.length)alerts.push(guestDays.length+" day(s) more people entered than recorded guests.");
-  if(sumOf(list,"debt")>0)alerts.push("Debt given in this period: "+fmt(sumOf(list,"debt"))+".");
-  if(sumOf(list,"damage")>0)alerts.push("Damage in this period: "+fmt(sumOf(list,"damage"))+" at cost.");
+  if(guestDays.length)alerts.push(guestDays.length+L(" day(s) more people entered than recorded guests."," ụbọchị mmadụ batara karịa ndị ọbịa e dekọrọ."));
+  if(sumOf(list,"debt")>0)alerts.push(L("Debt given in this period: ","Ụgwọ e nyere n'oge a: ")+fmt(sumOf(list,"debt"))+".");
+  if(sumOf(list,"damage")>0)alerts.push(L("Damage in this period: ","Mmebi n'oge a: ")+fmt(sumOf(list,"damage"))+L(" at cost."," na ọnụ ahịa ịzụta."));
   $("#yesterdayAlerts").innerHTML=alerts.length?alerts.map(function(a){return '<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(a)+'</span></li>'}).join("")
-    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>Everything matched in this period: cash, guests and records agreed.</span></li>';
+    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>'+L("Everything matched in this period: cash, guests and records agreed.","Ihe niile dabara n'oge a: ego, ndị ọbịa na ndekọ kwenyere.")+'</span></li>';
 }
 function reportText(){
   var list=periodEntries();
@@ -3794,6 +3948,7 @@ function saveState(){
       timezone:timezoneName,pendingTimezone:pendingTimezone,hasEntered:hasEntered,
       bizName:$("#bizName")?$("#bizName").value:"",
       app:APP_STATE,
+      commCountry:COMM.country||selectedCountry.code,
       comm:{friends:COMM.friends,social:COMM.social,joined:COMM.joined,
         threads:COMM.threads,meetings:COMM.meetings,ai:COMM.ai,thread:COMM.thread,watch:COMM.watch},
       demo:{sold:sold,expected:expected,profit:profit,guests:guests,entered:entered}}));
@@ -3825,6 +3980,7 @@ if(SAVED){
     APP_STATE.damages=APP_STATE.damages||[];APP_STATE.activity=APP_STATE.activity||[];
     APP_STATE.hotelPays=APP_STATE.hotelPays||[];APP_STATE.history=APP_STATE.history||[];
     APP_STATE.countryCode=APP_STATE.countryCode||selectedCountry.code;
+    if(!APP_STATE.currencyCode)APP_STATE.currencyCode=currencyCode;
     (function scanIds(o){
       if(!o||typeof o!=="object")return;
       if(typeof o.id==="number"&&o.id>uidSeq)uidSeq=o.id;
@@ -3836,12 +3992,21 @@ if(SAVED){
     guests=SAVED.demo.guests||0;entered=SAVED.demo.entered||0;
   }
   buildOwners();
-  if(SAVED.comm){
+  if(SAVED.comm&&(!SAVED.commCountry||SAVED.commCountry===selectedCountry.code)){
     COMM.friends=SAVED.comm.friends||{};COMM.social=SAVED.comm.social||{};
     COMM.joined=SAVED.comm.joined||{};COMM.meetings=SAVED.comm.meetings||null;
     COMM.ai=SAVED.comm.ai||null;COMM.thread=SAVED.comm.thread||"circle";COMM.watch=SAVED.comm.watch||{};
     if(SAVED.comm.threads&&Object.keys(SAVED.comm.threads).length)COMM.threads=SAVED.comm.threads;
   }
+}
+/* Demo saved before per-currency scaling: reseed at the right magnitude
+   and drop Ask AI / Price Watch amounts from the old scale. */
+if(APP_STATE&&!APP_STATE.userEdited&&APP_STATE.scaleV!==2){
+  APP_STATE=null;COMM.ai=null;COMM.watch={};
+}
+if(APP_STATE&&(APP_STATE.countryCode!==selectedCountry.code||
+   (APP_STATE.currencyCode&&APP_STATE.currencyCode!==currencyCode))){
+  COMM.ai=null;COMM.watch={};
 }
 if(!APP_STATE)seedDemo();
 renderApp();renderCommunity();
@@ -3851,6 +4016,7 @@ renderApp();renderCommunity();
   buildCurrencyList();
   var tl=$("#tzList");
   ALL_TIMEZONES.forEach(function(z){var o=document.createElement("option");o.value=z;tl.appendChild(o)});
+  resetPending();
   renderCountries();
   renderLanguages();
   renderCurrencies();
@@ -3860,6 +4026,7 @@ renderApp();renderCommunity();
     var savedLang=LANGS.filter(function(l){return l.code===SAVED.lang})[0];
     if(savedLang)applyLang(savedLang,true);
     voiceLang=SAVED.voiceLang||null;
+    resetPending();
     refreshPlace();refreshMoney();
   }
   if(hasEntered){closeGate();showAppTab("today")}
