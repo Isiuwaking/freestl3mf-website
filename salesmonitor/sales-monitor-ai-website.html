@@ -517,6 +517,60 @@ html,body{overflow-x:clip}
   .app-tabs button{font-size:10px}
   .app-tabs button span{overflow-wrap:normal;word-break:normal}
 }
+
+/* ---------- floating Ask AI button + quick help popup ---------- */
+body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#aiFabWrap{position:fixed;inset-inline-end:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#aiFabWrap[hidden]{display:none!important}
+#aiFab{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:10px 22px 10px 12px;border:3px solid var(--gold);border-radius:999px;background:var(--brand);color:#fff;font-weight:900;font-size:18px;box-shadow:0 14px 34px rgba(6,63,53,.38);animation:aiFabPop 4.5s ease-in-out infinite}
+[dir=rtl] #aiFab{padding:10px 12px 10px 22px}
+#aiFab .fab-ic{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#241a00;display:grid;place-items:center;flex:none}
+#aiFab .fab-ic .ic{width:26px;height:26px}
+#aiFab .fab-label{white-space:nowrap}
+#aiFabBadge{position:absolute;top:-9px;inset-inline-end:-4px;min-width:30px;height:30px;padding:0 7px;border-radius:999px;background:var(--red);color:#fff;border:3px solid var(--surface);display:grid;place-items:center;font-size:15px;font-weight:900}
+#aiFabBadge[hidden]{display:none!important}
+@keyframes aiFabPop{0%,72%,100%{transform:scale(1)}78%{transform:scale(1.09) translateY(-4px)}84%{transform:scale(.98)}90%{transform:scale(1.05) translateY(-2px)}96%{transform:scale(1)}}
+#aiFab::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid rgba(242,183,5,.75);animation:aiFabRing 4.5s ease-out infinite;pointer-events:none}
+@keyframes aiFabRing{0%,70%{opacity:0;transform:scale(1)}78%{opacity:.9}100%{opacity:0;transform:scale(1.22)}}
+#aiBubble{max-width:min(300px,78vw);background:var(--surface);color:var(--ink);border:2px solid var(--gold);border-radius:18px;border-end-end-radius:4px;box-shadow:var(--shadow);padding:12px 14px;font-weight:800;font-size:15.5px;display:flex;gap:8px;align-items:flex-start;opacity:0;transform:translateY(10px) scale(.94);transform-origin:bottom right;pointer-events:none;transition:opacity .3s,transform .3s}
+#aiBubble.show{opacity:1;transform:none;pointer-events:auto}
+#aiBubble button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface2);color:var(--muted);font-size:18px;font-weight:900;line-height:1}
+#aiBubbleText{cursor:pointer}
+#aiPanel{position:fixed;inset-inline-end:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:75;width:min(430px,calc(100vw - 24px));max-height:min(78vh,720px);display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--gold);border-radius:26px;box-shadow:0 24px 60px rgba(4,41,31,.4);overflow:hidden}
+#aiPanel[hidden]{display:none!important}
+.ai-panel-head{display:flex;align-items:center;gap:12px;background:var(--brand);color:#fff;padding:14px 16px}
+.ai-panel-head .fab-ic{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#241a00;display:grid;place-items:center;flex:none}
+.ai-panel-head .fab-ic .ic{width:28px;height:28px}
+.ai-panel-head h2{margin:0;font-size:21px;line-height:1.15}
+.ai-panel-head p{margin:1px 0 0;color:#cfe8de;font-size:13.5px;font-weight:700}
+#aiPanelClose{margin-inline-start:auto;flex:none;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:26px;font-weight:900;line-height:1}
+.ai-panel-body{overflow:auto;padding:14px 16px 16px}
+#aiPanel .chip-row{margin:0 0 12px}
+#aiPanel .chat-log{max-height:none;overflow:visible;margin-bottom:12px}
+#aiPanel .chat-form{padding:0 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ai-watch-box{background:var(--red-bg);border:2px solid var(--gold);border-radius:17px;padding:12px 14px;margin-bottom:12px}
+.ai-watch-box h3{margin:0 0 6px;font-size:16.5px;display:flex;align-items:center;gap:8px;color:var(--red)}
+.ai-watch-box h3 .ic{width:22px;height:22px}
+.ai-watch-box ul{margin:0;padding-inline-start:20px;font-weight:700;font-size:14.5px}
+.ai-watch-box .mini-btn{margin-top:10px}
+@media(max-width:560px){
+  #aiPanel{inset-inline:12px;width:auto;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:82vh}
+  #aiFab{min-height:60px;font-size:16.5px;padding:8px 18px 8px 10px}
+  [dir=rtl] #aiFab{padding:8px 10px 8px 18px}
+  #aiFabWrap{inset-inline-end:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* price watch controls */
+.watch-ctl{display:grid;gap:9px;margin-top:12px}
+.watch-ctl .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.watch-ctl input[type=number]{flex:1;min-width:110px;min-height:50px;border:2px solid var(--line);border-radius:13px;padding:9px 12px;font:inherit;background:var(--surface);color:var(--ink)}
+.watch-ctl select{min-height:50px;border:2px solid var(--line);border-radius:13px;padding:9px 10px;font:inherit;font-weight:800;background:var(--surface);color:var(--ink)}
+.watch-btn{min-height:52px;padding:10px 16px;border-radius:14px;border:2px solid var(--brand2);background:var(--surface);color:var(--brand2);font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.watch-btn.on{background:var(--brand);border-color:var(--gold);color:#fff}
+.watch-btn .ic{width:22px;height:22px}
+.watch-status{font-weight:800}
+.watch-alert{border-color:var(--red)!important;background:var(--red-bg)}
+@media(prefers-reduced-motion:reduce){#aiFab,#aiFab::after{animation:none}#aiBubble{transition:none}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -1082,9 +1136,11 @@ html,body{overflow-x:clip}
       <div class="app-actions"><button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-scale"/></svg>Compare prices</button></div></form>
       <div class="result" id="supplierResult" role="status"></div>
     </div>
-    <div class="app-card">
-      <h3><svg class="ic"><use href="#i-profit"/></svg>Price watch — your goods</h3>
-      <p class="hint">The AI checks your own stock: thin profit margin, low quantity and goods that usually move when fuel or exchange rates move are most exposed if prices increase.</p>
+    <div class="app-card" id="priceWatchCard">
+      <h3><svg class="ic"><use href="#i-profit"/></svg>Price Watch alerts — AI monitors your goods</h3>
+      <p class="hint">Choose the goods to watch. The AI monitors supplier and market price increases for them and notifies you here and in the Ask AI popup — with advice to buy more before prices climb, or raise your selling price to protect profit. You can also ask in Ask AI: “Watch rice price” or “Price Watch update”.</p>
+      <span class="pill warn">Demo preview — enter a supplier's new price to test an alert now; live alerts use supplier &amp; market price updates</span>
+      <p class="hint" id="watchSummary" style="margin:12px 0 0;font-weight:800"></p>
       <div class="watch-grid" id="priceWatch"></div>
     </div>
     <div class="app-card">
@@ -1380,6 +1436,46 @@ html,body{overflow-x:clip}
 </main>
 <footer><div class="wrap">Sales Monitor AI · <span data-i18n="footerText">Owner Truth for Shops &amp; Hotels</span> · salesmonitor.freestl3mf.com<br><span id="footerPlace"></span></div></footer>
 
+<!-- FLOATING ASK AI: always at the bottom, pops up often, opens quick help from any tab -->
+<div id="aiFabWrap" hidden>
+  <div id="aiBubble" role="status">
+    <span id="aiBubbleText" data-i18n="aiNeedHelp">Need help? Tap Ask AI — prices, profit, stock, hotel.</span>
+    <button type="button" id="aiBubbleClose" aria-label="Close" data-i18n-aria="aiClose">×</button>
+  </div>
+  <button type="button" id="aiFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiPanel">
+    <span class="fab-ic"><svg class="ic"><use href="#i-spark"/></svg></span>
+    <span class="fab-label" data-i18n="commAskAi">Ask AI</span>
+    <span id="aiFabBadge" aria-hidden="true" hidden>0</span>
+  </button>
+</div>
+<div id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiPanelTitle" hidden>
+  <div class="ai-panel-head">
+    <span class="fab-ic"><svg class="ic"><use href="#i-spark"/></svg></span>
+    <div><h2 id="aiPanelTitle" data-i18n="commAskAi">Ask AI</h2><p data-i18n="aiFabSub">Prices, profit, stock, hotel — ask me anything</p></div>
+    <button type="button" id="aiPanelClose" aria-label="Close" data-i18n-aria="aiClose">×</button>
+  </div>
+  <div class="ai-panel-body">
+    <div class="ai-watch-box" id="aiWatchBox" hidden>
+      <h3><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="aiWatchTitle">Price Watch alerts</span></h3>
+      <ul id="aiWatchList"></ul>
+      <button type="button" class="mini-btn" id="aiWatchManage"><span data-i18n="aiWatchManage">Choose goods to watch</span></button>
+    </div>
+    <div class="chip-row">
+      <button type="button" class="chip" data-ai-q="How is my business doing?"><span data-i18n="aiChipHealth">How is my business doing?</span></button>
+      <button type="button" class="chip" data-ai-q="Price Watch update — any price increase alerts?"><span data-i18n="aiChipWatch">Price Watch update</span></button>
+      <button type="button" class="chip" data-ai-q="Which goods might likely increase in price?"><span data-i18n="aiChipPrices">Goods likely to increase</span></button>
+      <button type="button" class="chip" data-ai-q="What is the best plan for my business?"><span data-i18n="aiChipPlan">Best business plan</span></button>
+      <button type="button" class="chip" data-ai-q="Help me use this app"><span data-i18n="aiChipHelp">Help me use this app</span></button>
+    </div>
+    <div class="chat-log" id="aiFabLog" aria-live="polite"></div>
+  </div>
+  <form class="chat-form" id="aiFabForm">
+    <input id="aiFabInput" type="text" autocomplete="off" placeholder="Ask AI for help…" aria-label="Ask AI for help" data-i18n-ph="aiFabPh" data-i18n-aria="aiFabPh">
+    <button class="btn btn-brand" type="submit"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="aiAskBtn">Ask</span></button>
+  </form>
+</div>
+
+
 <script>
 (function(){
 "use strict";
@@ -1421,20 +1517,20 @@ zh:{navBack:"返回",brandSub:"店主真相 · 商店 + 酒店",navHome:"首页"
 };
 /* Inside-app labels. Other languages fall back to the English label. */
 var APP_T={
-en:{healthLink:"See health & next actions",commQuick:"Chat owners, meetings, AI prices",tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
-fr:{tabToday:"Aujourd'hui",tabGoods:"Marchandises",tabAbout:"À propos",tabYesterday:"Hier",tabEnter:"Nouveaux produits",tabStock:"Stock",tabDebts:"Dettes",tabDamage:"Dommages",demoBadge:"Entreprise de démonstration — tout est modifiable",startBusiness:"Commencez à saisir votre entreprise",needsAttention:"Attention requise",todayActivity:"Activité du jour",todayReport:"Rapport du jour",addGoods:"Ajouter les marchandises entrées",stockNow:"Stock actuel",debts:"Dettes — qui doit",checkInGuest:"Enregistrer un client",rooms:"Chambres",aboutH:"À propos — comprendre comment l'application fonctionne",tabReports:"Rapports",tabCommunity:"Communauté",commChats:"Discussions",commFind:"Trouver des propriétaires",commMeetings:"Réunions",commAskAi:"Demander à l'IA",marketTrends:"Tendances du marché",repYesterday:"Hier",repWeek:"7 derniers jours",repMonth:"30 derniers jours",repChoose:"Choisir une date",repCompare:"Comparer les jours",reportsDays:"Rapports / Jours"},
-ar:{tabToday:"اليوم",tabGoods:"البضائع",tabAbout:"من نحن",needsAttention:"يحتاج إلى انتباه",todayReport:"تقرير اليوم",stockNow:"المخزون الآن",rooms:"الغرف",tabReports:"التقارير",tabCommunity:"المجتمع",commChats:"المحادثات",commFind:"ابحث عن مالكين",commMeetings:"الاجتماعات",commAskAi:"اسأل الذكاء الاصطناعي",marketTrends:"اتجاهات السوق",repYesterday:"أمس",repWeek:"آخر 7 أيام",repMonth:"آخر 30 يومًا",repChoose:"اختر تاريخًا",repCompare:"قارن الأيام",reportsDays:"التقارير / الأيام"},
-yo:{tabToday:"Lónìí",tabGoods:"Ọjà",tabAbout:"Nípa wa",needsAttention:"Ó nílò àfiyèsí",todayReport:"Ìròyìn lónìí",stockNow:"Ọjà tó wà báyìí",rooms:"Yàrá",tabReports:"Ìròyìn",tabCommunity:"Àwùjọ",commChats:"Ìjíròrò",commFind:"Wá àwọn olóòtọ́",commMeetings:"Ìpàdé",commAskAi:"Béèrè lọ́wọ́ AI",marketTrends:"Ìtẹ̀síwájú ọjà",repYesterday:"Àná",repWeek:"Ọjọ́ 7 tó kọjá",repMonth:"Ọjọ́ 30 tó kọjá",repChoose:"Yan ọjọ́",repCompare:"Fi ọjọ́ wé ara wọn",reportsDays:"Ìròyìn / Ọjọ́"},
-ha:{tabToday:"Yau",tabGoods:"Kaya",tabAbout:"Game da mu",needsAttention:"Yana bukatar kulawa",todayReport:"Rahoton yau",stockNow:"Kaya yanzu",rooms:"Dakuna",tabReports:"Rahotanni",tabCommunity:"Al'umma",commChats:"Hira",commFind:"Nemo masu kasuwanci",commMeetings:"Taro",commAskAi:"Tambayi AI",marketTrends:"Halin kasuwa",repYesterday:"Jiya",repWeek:"Kwanaki 7 da suka gabata",repMonth:"Kwanaki 30 da suka gabata",repChoose:"Zaɓi rana",repCompare:"Kwatanta ranaku",reportsDays:"Rahotanni / Ranaku"},
-pcm:{tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debt",tabDamage:"Damage",demoBadge:"Demo business — you fit change everything",startBusiness:"Start to enter your business",needsAttention:"Check these ones",todayActivity:"Wetin happen today",todayReport:"Today report",addGoods:"Add goods wey enter",stockNow:"Stock wey remain",debts:"Debt — who owe",checkInGuest:"Check in guest",rooms:"Rooms",aboutH:"About us — understand how di app dey work",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
-ig:{reportSub:"Uru, ụgwọ, mmebi, họtẹl na ego — n'otu ebe.",healthLink:"Hụ ahụike na ihe ọzọ",commQuick:"Kparịta ndị nwe, nzukọ, ọnụ ahịa AI",tabYesterday:"Ụnyaahụ",tabEnter:"Ngwa Ọhụrụ",tabStock:"Ngwa Dị",tabDebts:"Ụgwọ",tabDamage:"Mmebi",navShop:"Ụlọ Ahịa",aboutH:"Maka anyị — ghọta ka ngwa ahụ si arụ ọrụ",aboutP:"Ihe niile gbasara Sales Monitor AI dị ebe a: foto, nkọwa vidiyo, nkọwa ụlọ ahịa na họtẹl, ntụnyere, ntọala na ajụjụ. Taabụ azụmahịa gị bụ Taa, Akụkọ, Ree, Ngwa Ọhụrụ, Ngwa Dị, Mechie Ego, Ụgwọ, Mmebi, Họtẹl na Obodo — ebe ndị nwe na-akparịta, na-agbakwunye ndị enyi, na-ejikọ Facebook na mgbasa ozi ọha ndị ọzọ ịchọta ndị enyi nwere ngwa ahụ, na-ahazi nzukọ, na-enyocha Ọnọdụ Ahịa na Ahụike Azụmahịa AI, ma na-ajụ AI gbasara mmụba ọnụ ahịa na atụmatụ azụmahịa kacha mma.",addDebt:"Tinye ụgwọ",addGoods:"Tinye ngwa batara",addGoodsBtn:"Tinye na ngwa dị",addGoodsSub:"Naanị onye nwe ya: ọnụ ahịa ịzụta na-anọ nzuzo. Ndị ọrụ na-ahụ ọnụ ahịa ire. Enweghị barcode? Hapụ ya — ngwa ahụ na-emepụta otu n'efu.",addRoom:"Tinye ụlọ",addRoomBtn:"Tinye ụlọ",amount:"Ego",amountPaid:"Ego a kwụrụ",barcodeOptional:"Barcode (hapụ ya ka e mepụta ya n'efu)",cashHint2:"Mmechi na-enweghị ịhụ: gụọ ego dị n'aka ma dee ya tupu ị tụnyere. Ngwa ahụ maara mkpokọta ire ego.",cashInHand:"Ego a gụrụ n'aka",checkInBtn:"Debanye onye ọbịa + dekọọ ịkwụ ụgwọ",checkInGuest:"Debanye onye ọbịa",clearDemo:"Hichapụ data ngosi",costPrice:"Ọnụ ahịa ịzụta (naanị onye nwe ya)",customerName:"Aha onye ahịa (dị mkpa maka ụgwọ)",customerName2:"Aha onye ahịa",damageReason:"Ihe kpatara ya",damageSub:"Mmebi chọrọ ihe kpatara ya na foto ngosi, ka ọ ghara izochi ire furu efu.",debts:"Ụgwọ — onye ji ụgwọ",demoBadge:"Azụmahịa ngosi — gbanwee ihe niile",downloadReport:"Budata akụkọ",guestName:"Aha onye ọbịa",guestsSub:"Debanyere + nyere igodo",hotelGuardBadge:"Nche Onye Ọbịa Họtẹl · enweghị CCTV",hotelMoney:"Ego họtẹl taa",hotelToday:"Họtẹl taa",keyGiven:"Nyere igodo?",moneyBreakdown:"Ebe ego taa dị",note:"Ndetu",payCash:"Ego aka",payDebt:"Ụgwọ",payTransfer:"Nyefee ego",pricePerNight:"Ọnụ ahịa kwa abalị",quantity:"Ọnụọgụgụ",quickGoods:"Tinye ngwa, ọnụ ịzụta na ọnụ ire",quickHotel:"Ụlọ, ndị ọbịa, igodo, ịkwụ ụgwọ",quickSell:"Pịa ngwa ire ha",recentSales:"Ire na-adịbeghị anya",recordDamage:"Dekọọ mmebi",restoreDemo:"Weghachi ngosi",room:"Ụlọ",roomNumber:"Nọmba / aha ụlọ",roomType:"Ụdị ụlọ",roomsOccupied:"Ụlọ ndị mmadụ nọ",sellHint2:"Họrọ ka onye ahịa si akwụ ụgwọ, mgbe ahụ pịa ngwa ahụ. Ngwa dị na-ebelata onwe ya, ọnụ ahịa akpọchiri.",sellingPrice:"Ọnụ ahịa ire (akpọchiri)",sensorSub:"Ihe mmetụta ọnụ ụzọ batrị",startBusiness:"Malite itinye azụmahịa gị",startBusinessSub:"Pịa taabụ n'okpuru, ma ọ bụ jiri bọtịnụ ndị a buru ibu. Tinye ngwa, ree, debanye ndị ọbịa — ọnụọgụgụ ndị dị n'elu na-emelite ozugbo.",todayActivity:"Ihe mere taa",undoSale:"Weghachi ire ikpeazụ",yesKey:"Ee, nyere igodo",tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ",tabReports:"Akụkọ",tabCommunity:"Obodo",commChats:"Mkparịta ụka",commFind:"Chọọ ndị nwe azụmahịa",commMeetings:"Nzukọ",commAskAi:"Jụọ AI",marketTrends:"Ọnọdụ ahịa",repYesterday:"Ụnyaahụ",repWeek:"Ụbọchị 7 gara aga",repMonth:"Ụbọchị 30 gara aga",repChoose:"Họrọ ụbọchị",repCompare:"Tụnyere ụbọchị",reportsDays:"Akụkọ / Ụbọchị"},
-edo:{tabToday:"Ẹrẹna",tabGoods:"Eki",tabAbout:"Vbe ima",tabReports:"Ọta",tabCommunity:"Ẹbu",commChats:"Ẹvba",commFind:"Gualọ emwa ẹki",commMeetings:"Ẹvba",commAskAi:"Nọ AI",marketTrends:"Ẹvba ẹki",repYesterday:"Nọkpẹn",repWeek:"Ẹdẹ 7 nọ gberra",repMonth:"Ẹdẹ 30 nọ gberra",repChoose:"Zẹ ẹdẹ",repCompare:"Gba ẹdẹ",reportsDays:"Ọta / Ẹdẹ"},
-es:{tabToday:"Hoy",tabGoods:"Mercancías",tabAbout:"Nosotros",needsAttention:"Necesita atención",todayReport:"Informe de hoy",stockNow:"Stock actual",rooms:"Habitaciones",tabReports:"Informes",tabCommunity:"Comunidad",commChats:"Chats",commFind:"Buscar propietarios",commMeetings:"Reuniones",commAskAi:"Preguntar a la IA",marketTrends:"Tendencias del mercado",repYesterday:"Ayer",repWeek:"Últimos 7 días",repMonth:"Últimos 30 días",repChoose:"Elegir fecha",repCompare:"Comparar días",reportsDays:"Informes / Días"},
-pt:{tabToday:"Hoje",tabGoods:"Mercadorias",tabAbout:"Sobre nós",needsAttention:"Precisa de atenção",todayReport:"Relatório de hoje",stockNow:"Stock atual",rooms:"Quartos",tabReports:"Relatórios",tabCommunity:"Comunidade",commChats:"Conversas",commFind:"Encontrar proprietários",commMeetings:"Reuniões",commAskAi:"Perguntar à IA",marketTrends:"Tendências do mercado",repYesterday:"Ontem",repWeek:"Últimos 7 dias",repMonth:"Últimos 30 dias",repChoose:"Escolher data",repCompare:"Comparar dias",reportsDays:"Relatórios / Dias"},
-sw:{tabToday:"Leo",tabGoods:"Bidhaa",tabAbout:"Kuhusu sisi",needsAttention:"Inahitaji uangalizi",todayReport:"Ripoti ya leo",stockNow:"Bidhaa sasa",rooms:"Vyumba",tabReports:"Ripoti",tabCommunity:"Jamii",commChats:"Mazungumzo",commFind:"Tafuta wamiliki",commMeetings:"Mikutano",commAskAi:"Uliza AI",marketTrends:"Mwenendo wa soko",repYesterday:"Jana",repWeek:"Siku 7 zilizopita",repMonth:"Siku 30 zilizopita",repChoose:"Chagua tarehe",repCompare:"Linganisha siku",reportsDays:"Ripoti / Siku"},
-ur:{tabToday:"آج",tabGoods:"سامان",tabAbout:"ہمارے بارے میں",needsAttention:"توجہ درکار ہے",todayReport:"آج کی رپورٹ",stockNow:"موجودہ اسٹاک",rooms:"کمرے",tabReports:"رپورٹس",tabCommunity:"کمیونٹی",commChats:"چیٹس",commFind:"مالکان تلاش کریں",commMeetings:"ملاقاتیں",commAskAi:"AI سے پوچھیں",marketTrends:"مارکیٹ کے رجحانات",repYesterday:"کل",repWeek:"پچھلے 7 دن",repMonth:"پچھلے 30 دن",repChoose:"تاریخ منتخب کریں",repCompare:"دنوں کا موازنہ",reportsDays:"رپورٹس / دن"},
-hi:{tabToday:"आज",tabGoods:"सामान",tabAbout:"हमारे बारे में",needsAttention:"ध्यान चाहिए",todayReport:"आज की रिपोर्ट",stockNow:"अभी का स्टॉक",rooms:"कमरे",tabReports:"रिपोर्ट",tabCommunity:"समुदाय",commChats:"चैट",commFind:"मालिक खोजें",commMeetings:"बैठकें",commAskAi:"AI से पूछें",marketTrends:"बाज़ार रुझान",repYesterday:"कल",repWeek:"पिछले 7 दिन",repMonth:"पिछले 30 दिन",repChoose:"तारीख चुनें",repCompare:"दिनों की तुलना",reportsDays:"रिपोर्ट / दिन"},
-zh:{tabToday:"今天",tabGoods:"商品",tabAbout:"关于我们",needsAttention:"需要注意",todayReport:"今日报告",stockNow:"当前库存",rooms:"房间",tabReports:"报告",tabCommunity:"社区",commChats:"聊天",commFind:"查找店主",commMeetings:"会议",commAskAi:"问 AI",marketTrends:"市场趋势",repYesterday:"昨天",repWeek:"最近 7 天",repMonth:"最近 30 天",repChoose:"选择日期",repCompare:"比较日期",reportsDays:"报告 / 天数"}
+en:{aiNeedHelp:"Need help? Tap Ask AI — prices, profit, stock, hotel.",aiFabSub:"Prices, profit, stock, hotel — ask me anything",aiFabPh:"Ask AI for help…",aiClose:"Close",aiAskBtn:"Ask",aiChipHealth:"How is my business doing?",aiChipWatch:"Price Watch update",aiChipPrices:"Goods likely to increase",aiChipPlan:"Best business plan",aiChipHelp:"Help me use this app",aiWatchTitle:"Price Watch alerts",aiWatchManage:"Choose goods to watch",healthLink:"See health & next actions",commQuick:"Chat owners, meetings, AI prices",tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debts",tabDamage:"Damage",navShop:"Shop",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
+fr:{aiNeedHelp:"Besoin d'aide ? Touchez Demander à l'IA — prix, profit, stock, hôtel.",aiFabSub:"Prix, profit, stock, hôtel — demandez-moi tout",aiFabPh:"Demandez de l'aide à l'IA…",aiClose:"Fermer",aiAskBtn:"Demander",aiChipHealth:"Comment va mon entreprise ?",aiChipWatch:"Alerte prix",aiChipPrices:"Produits qui peuvent augmenter",aiChipPlan:"Meilleur plan d'affaires",aiChipHelp:"Aidez-moi à utiliser l'application",aiWatchTitle:"Alertes de prix",aiWatchManage:"Choisir les produits à surveiller",tabToday:"Aujourd'hui",tabGoods:"Marchandises",tabAbout:"À propos",tabYesterday:"Hier",tabEnter:"Nouveaux produits",tabStock:"Stock",tabDebts:"Dettes",tabDamage:"Dommages",demoBadge:"Entreprise de démonstration — tout est modifiable",startBusiness:"Commencez à saisir votre entreprise",needsAttention:"Attention requise",todayActivity:"Activité du jour",todayReport:"Rapport du jour",addGoods:"Ajouter les marchandises entrées",stockNow:"Stock actuel",debts:"Dettes — qui doit",checkInGuest:"Enregistrer un client",rooms:"Chambres",aboutH:"À propos — comprendre comment l'application fonctionne",tabReports:"Rapports",tabCommunity:"Communauté",commChats:"Discussions",commFind:"Trouver des propriétaires",commMeetings:"Réunions",commAskAi:"Demander à l'IA",marketTrends:"Tendances du marché",repYesterday:"Hier",repWeek:"7 derniers jours",repMonth:"30 derniers jours",repChoose:"Choisir une date",repCompare:"Comparer les jours",reportsDays:"Rapports / Jours"},
+ar:{aiNeedHelp:"تحتاج مساعدة؟ اضغط اسأل الذكاء الاصطناعي — الأسعار والربح والمخزون والفندق.",aiFabSub:"الأسعار والربح والمخزون والفندق — اسألني أي شيء",aiFabPh:"اطلب مساعدة الذكاء الاصطناعي…",aiClose:"إغلاق",aiAskBtn:"اسأل",aiChipHealth:"كيف حال عملي؟",aiChipWatch:"تنبيهات الأسعار",aiChipPrices:"بضائع قد ترتفع أسعارها",aiChipPlan:"أفضل خطة عمل",aiChipHelp:"ساعدني في استخدام التطبيق",aiWatchTitle:"تنبيهات مراقبة الأسعار",aiWatchManage:"اختر البضائع للمراقبة",tabToday:"اليوم",tabGoods:"البضائع",tabAbout:"من نحن",needsAttention:"يحتاج إلى انتباه",todayReport:"تقرير اليوم",stockNow:"المخزون الآن",rooms:"الغرف",tabReports:"التقارير",tabCommunity:"المجتمع",commChats:"المحادثات",commFind:"ابحث عن مالكين",commMeetings:"الاجتماعات",commAskAi:"اسأل الذكاء الاصطناعي",marketTrends:"اتجاهات السوق",repYesterday:"أمس",repWeek:"آخر 7 أيام",repMonth:"آخر 30 يومًا",repChoose:"اختر تاريخًا",repCompare:"قارن الأيام",reportsDays:"التقارير / الأيام"},
+yo:{aiNeedHelp:"Ṣé o nílò ìrànlọ́wọ́? Tẹ Béèrè lọ́wọ́ AI — owó, èrè, ọjà, hótẹ́ẹ̀lì.",aiFabSub:"Owó, èrè, ọjà, hótẹ́ẹ̀lì — béèrè ohunkóhun lọ́wọ́ mi",aiFabPh:"Béèrè ìrànlọ́wọ́ lọ́wọ́ AI…",aiClose:"Tì",aiAskBtn:"Béèrè",aiChipHealth:"Báwo ni iṣẹ́ mi ṣe ń lọ?",aiChipWatch:"Ìkìlọ̀ owó ọjà",aiChipPrices:"Ọjà tó lè gbówó lórí",aiChipPlan:"Ètò iṣẹ́ tó dára jù",aiChipHelp:"Ràn mí lọ́wọ́ láti lo app yìí",aiWatchTitle:"Ìkìlọ̀ ìṣọ́ owó",aiWatchManage:"Yan ọjà láti ṣọ́",tabToday:"Lónìí",tabGoods:"Ọjà",tabAbout:"Nípa wa",needsAttention:"Ó nílò àfiyèsí",todayReport:"Ìròyìn lónìí",stockNow:"Ọjà tó wà báyìí",rooms:"Yàrá",tabReports:"Ìròyìn",tabCommunity:"Àwùjọ",commChats:"Ìjíròrò",commFind:"Wá àwọn olóòtọ́",commMeetings:"Ìpàdé",commAskAi:"Béèrè lọ́wọ́ AI",marketTrends:"Ìtẹ̀síwájú ọjà",repYesterday:"Àná",repWeek:"Ọjọ́ 7 tó kọjá",repMonth:"Ọjọ́ 30 tó kọjá",repChoose:"Yan ọjọ́",repCompare:"Fi ọjọ́ wé ara wọn",reportsDays:"Ìròyìn / Ọjọ́"},
+ha:{aiNeedHelp:"Kana bukatar taimako? Danna Tambayi AI — farashi, riba, kaya, otal.",aiFabSub:"Farashi, riba, kaya, otal — tambaye ni komai",aiFabPh:"Nemi taimakon AI…",aiClose:"Rufe",aiAskBtn:"Tambaya",aiChipHealth:"Yaya kasuwancina yake?",aiChipWatch:"Sanarwar farashi",aiChipPrices:"Kayan da farashi zai iya tashi",aiChipPlan:"Mafi kyawun tsarin kasuwanci",aiChipHelp:"Taimake ni in yi amfani da app",aiWatchTitle:"Sanarwar sa ido kan farashi",aiWatchManage:"Zaɓi kayan da za a sa ido",tabToday:"Yau",tabGoods:"Kaya",tabAbout:"Game da mu",needsAttention:"Yana bukatar kulawa",todayReport:"Rahoton yau",stockNow:"Kaya yanzu",rooms:"Dakuna",tabReports:"Rahotanni",tabCommunity:"Al'umma",commChats:"Hira",commFind:"Nemo masu kasuwanci",commMeetings:"Taro",commAskAi:"Tambayi AI",marketTrends:"Halin kasuwa",repYesterday:"Jiya",repWeek:"Kwanaki 7 da suka gabata",repMonth:"Kwanaki 30 da suka gabata",repChoose:"Zaɓi rana",repCompare:"Kwatanta ranaku",reportsDays:"Rahotanni / Ranaku"},
+pcm:{aiNeedHelp:"You need help? Tap Ask AI — price, profit, stock, hotel.",aiFabSub:"Price, profit, stock, hotel — ask me anything",aiFabPh:"Ask AI for help…",aiClose:"Close",aiAskBtn:"Ask",aiChipHealth:"How my business dey do?",aiChipWatch:"Price Watch update",aiChipPrices:"Goods wey price fit increase",aiChipPlan:"Best business plan",aiChipHelp:"Help me use dis app",aiWatchTitle:"Price Watch alerts",aiWatchManage:"Choose goods to watch",tabToday:"Today",tabGoods:"Goods",tabAbout:"About us",tabYesterday:"Yesterday",tabEnter:"New Goods",tabStock:"Stock",tabDebts:"Debt",tabDamage:"Damage",demoBadge:"Demo business — you fit change everything",startBusiness:"Start to enter your business",needsAttention:"Check these ones",todayActivity:"Wetin happen today",todayReport:"Today report",addGoods:"Add goods wey enter",stockNow:"Stock wey remain",debts:"Debt — who owe",checkInGuest:"Check in guest",rooms:"Rooms",aboutH:"About us — understand how di app dey work",tabReports:"Reports",tabCommunity:"Community",commChats:"Chats",commFind:"Find owners",commMeetings:"Meetings",commAskAi:"Ask AI",marketTrends:"Market Trends",repYesterday:"Yesterday",repWeek:"Last 7 days",repMonth:"Last 30 days",repChoose:"Choose date",repCompare:"Compare days",reportsDays:"Reports / Days"},
+ig:{aiNeedHelp:"Ị chọrọ enyemaka? Pịa Jụọ AI — ọnụ ahịa, uru, ngwa, họtẹl.",aiFabSub:"Ọnụ ahịa, uru, ngwa, họtẹl — jụọ m ihe ọ bụla",aiFabPh:"Jụọ AI maka enyemaka…",aiClose:"Mechie",aiAskBtn:"Jụọ",aiChipHealth:"Kedu ka azụmahịa m si aga?",aiChipWatch:"Ọkwa ọnụ ahịa",aiChipPrices:"Ngwa ọnụ ahịa nwere ike ịrị elu",aiChipPlan:"Atụmatụ azụmahịa kacha mma",aiChipHelp:"Nyere m aka iji ngwa a",aiWatchTitle:"Ọkwa nleba anya ọnụ ahịa",aiWatchManage:"Họrọ ngwa a ga-ele anya",reportSub:"Uru, ụgwọ, mmebi, họtẹl na ego — n'otu ebe.",healthLink:"Hụ ahụike na ihe ọzọ",commQuick:"Kparịta ndị nwe, nzukọ, ọnụ ahịa AI",tabYesterday:"Ụnyaahụ",tabEnter:"Ngwa Ọhụrụ",tabStock:"Ngwa Dị",tabDebts:"Ụgwọ",tabDamage:"Mmebi",navShop:"Ụlọ Ahịa",aboutH:"Maka anyị — ghọta ka ngwa ahụ si arụ ọrụ",aboutP:"Ihe niile gbasara Sales Monitor AI dị ebe a: foto, nkọwa vidiyo, nkọwa ụlọ ahịa na họtẹl, ntụnyere, ntọala na ajụjụ. Taabụ azụmahịa gị bụ Taa, Akụkọ, Ree, Ngwa Ọhụrụ, Ngwa Dị, Mechie Ego, Ụgwọ, Mmebi, Họtẹl na Obodo — ebe ndị nwe na-akparịta, na-agbakwunye ndị enyi, na-ejikọ Facebook na mgbasa ozi ọha ndị ọzọ ịchọta ndị enyi nwere ngwa ahụ, na-ahazi nzukọ, na-enyocha Ọnọdụ Ahịa na Ahụike Azụmahịa AI, ma na-ajụ AI gbasara mmụba ọnụ ahịa na atụmatụ azụmahịa kacha mma.",addDebt:"Tinye ụgwọ",addGoods:"Tinye ngwa batara",addGoodsBtn:"Tinye na ngwa dị",addGoodsSub:"Naanị onye nwe ya: ọnụ ahịa ịzụta na-anọ nzuzo. Ndị ọrụ na-ahụ ọnụ ahịa ire. Enweghị barcode? Hapụ ya — ngwa ahụ na-emepụta otu n'efu.",addRoom:"Tinye ụlọ",addRoomBtn:"Tinye ụlọ",amount:"Ego",amountPaid:"Ego a kwụrụ",barcodeOptional:"Barcode (hapụ ya ka e mepụta ya n'efu)",cashHint2:"Mmechi na-enweghị ịhụ: gụọ ego dị n'aka ma dee ya tupu ị tụnyere. Ngwa ahụ maara mkpokọta ire ego.",cashInHand:"Ego a gụrụ n'aka",checkInBtn:"Debanye onye ọbịa + dekọọ ịkwụ ụgwọ",checkInGuest:"Debanye onye ọbịa",clearDemo:"Hichapụ data ngosi",costPrice:"Ọnụ ahịa ịzụta (naanị onye nwe ya)",customerName:"Aha onye ahịa (dị mkpa maka ụgwọ)",customerName2:"Aha onye ahịa",damageReason:"Ihe kpatara ya",damageSub:"Mmebi chọrọ ihe kpatara ya na foto ngosi, ka ọ ghara izochi ire furu efu.",debts:"Ụgwọ — onye ji ụgwọ",demoBadge:"Azụmahịa ngosi — gbanwee ihe niile",downloadReport:"Budata akụkọ",guestName:"Aha onye ọbịa",guestsSub:"Debanyere + nyere igodo",hotelGuardBadge:"Nche Onye Ọbịa Họtẹl · enweghị CCTV",hotelMoney:"Ego họtẹl taa",hotelToday:"Họtẹl taa",keyGiven:"Nyere igodo?",moneyBreakdown:"Ebe ego taa dị",note:"Ndetu",payCash:"Ego aka",payDebt:"Ụgwọ",payTransfer:"Nyefee ego",pricePerNight:"Ọnụ ahịa kwa abalị",quantity:"Ọnụọgụgụ",quickGoods:"Tinye ngwa, ọnụ ịzụta na ọnụ ire",quickHotel:"Ụlọ, ndị ọbịa, igodo, ịkwụ ụgwọ",quickSell:"Pịa ngwa ire ha",recentSales:"Ire na-adịbeghị anya",recordDamage:"Dekọọ mmebi",restoreDemo:"Weghachi ngosi",room:"Ụlọ",roomNumber:"Nọmba / aha ụlọ",roomType:"Ụdị ụlọ",roomsOccupied:"Ụlọ ndị mmadụ nọ",sellHint2:"Họrọ ka onye ahịa si akwụ ụgwọ, mgbe ahụ pịa ngwa ahụ. Ngwa dị na-ebelata onwe ya, ọnụ ahịa akpọchiri.",sellingPrice:"Ọnụ ahịa ire (akpọchiri)",sensorSub:"Ihe mmetụta ọnụ ụzọ batrị",startBusiness:"Malite itinye azụmahịa gị",startBusinessSub:"Pịa taabụ n'okpuru, ma ọ bụ jiri bọtịnụ ndị a buru ibu. Tinye ngwa, ree, debanye ndị ọbịa — ọnụọgụgụ ndị dị n'elu na-emelite ozugbo.",todayActivity:"Ihe mere taa",undoSale:"Weghachi ire ikpeazụ",yesKey:"Ee, nyere igodo",tabToday:"Taa",tabGoods:"Ngwa ahịa",tabAbout:"Maka anyị",needsAttention:"Chọrọ nlebara anya",todayReport:"Akụkọ taa",stockNow:"Ngwa dị ugbu a",rooms:"Ụlọ",tabReports:"Akụkọ",tabCommunity:"Obodo",commChats:"Mkparịta ụka",commFind:"Chọọ ndị nwe azụmahịa",commMeetings:"Nzukọ",commAskAi:"Jụọ AI",marketTrends:"Ọnọdụ ahịa",repYesterday:"Ụnyaahụ",repWeek:"Ụbọchị 7 gara aga",repMonth:"Ụbọchị 30 gara aga",repChoose:"Họrọ ụbọchị",repCompare:"Tụnyere ụbọchị",reportsDays:"Akụkọ / Ụbọchị"},
+edo:{aiNeedHelp:"U gha ruẹ ukpọlọ? Tẹ Nọ AI — ẹki, erinmwi, eki, hotẹl.",aiFabSub:"Ẹki, erinmwi, eki, hotẹl — nọ mwẹ emwin hia",aiFabPh:"Nọ AI ukpọlọ…",aiClose:"Khue",aiAskBtn:"Nọ",aiChipHealth:"Vbe ẹki mwẹ ye?",aiChipWatch:"Ẹvba ẹki",aiChipPrices:"Eki nọ gha ghi ẹki",aiChipPlan:"Ẹvba ẹki nọ maan sẹ",aiChipHelp:"Ruẹ mwẹ ukpọlọ ya lo app na",aiWatchTitle:"Ẹvba ọta ẹki",aiWatchManage:"Zẹ eki na gha ghee",tabToday:"Ẹrẹna",tabGoods:"Eki",tabAbout:"Vbe ima",tabReports:"Ọta",tabCommunity:"Ẹbu",commChats:"Ẹvba",commFind:"Gualọ emwa ẹki",commMeetings:"Ẹvba",commAskAi:"Nọ AI",marketTrends:"Ẹvba ẹki",repYesterday:"Nọkpẹn",repWeek:"Ẹdẹ 7 nọ gberra",repMonth:"Ẹdẹ 30 nọ gberra",repChoose:"Zẹ ẹdẹ",repCompare:"Gba ẹdẹ",reportsDays:"Ọta / Ẹdẹ"},
+es:{aiNeedHelp:"¿Necesita ayuda? Toque Preguntar a la IA — precios, ganancia, stock, hotel.",aiFabSub:"Precios, ganancia, stock, hotel — pregúnteme lo que sea",aiFabPh:"Pida ayuda a la IA…",aiClose:"Cerrar",aiAskBtn:"Preguntar",aiChipHealth:"¿Cómo va mi negocio?",aiChipWatch:"Alertas de precios",aiChipPrices:"Productos que pueden subir",aiChipPlan:"Mejor plan de negocio",aiChipHelp:"Ayúdeme a usar la aplicación",aiWatchTitle:"Alertas de vigilancia de precios",aiWatchManage:"Elegir productos a vigilar",tabToday:"Hoy",tabGoods:"Mercancías",tabAbout:"Nosotros",needsAttention:"Necesita atención",todayReport:"Informe de hoy",stockNow:"Stock actual",rooms:"Habitaciones",tabReports:"Informes",tabCommunity:"Comunidad",commChats:"Chats",commFind:"Buscar propietarios",commMeetings:"Reuniones",commAskAi:"Preguntar a la IA",marketTrends:"Tendencias del mercado",repYesterday:"Ayer",repWeek:"Últimos 7 días",repMonth:"Últimos 30 días",repChoose:"Elegir fecha",repCompare:"Comparar días",reportsDays:"Informes / Días"},
+pt:{aiNeedHelp:"Precisa de ajuda? Toque Perguntar à IA — preços, lucro, stock, hotel.",aiFabSub:"Preços, lucro, stock, hotel — pergunte-me qualquer coisa",aiFabPh:"Peça ajuda à IA…",aiClose:"Fechar",aiAskBtn:"Perguntar",aiChipHealth:"Como está o meu negócio?",aiChipWatch:"Alertas de preços",aiChipPrices:"Produtos que podem subir",aiChipPlan:"Melhor plano de negócio",aiChipHelp:"Ajude-me a usar a aplicação",aiWatchTitle:"Alertas de vigilância de preços",aiWatchManage:"Escolher produtos a vigiar",tabToday:"Hoje",tabGoods:"Mercadorias",tabAbout:"Sobre nós",needsAttention:"Precisa de atenção",todayReport:"Relatório de hoje",stockNow:"Stock atual",rooms:"Quartos",tabReports:"Relatórios",tabCommunity:"Comunidade",commChats:"Conversas",commFind:"Encontrar proprietários",commMeetings:"Reuniões",commAskAi:"Perguntar à IA",marketTrends:"Tendências do mercado",repYesterday:"Ontem",repWeek:"Últimos 7 dias",repMonth:"Últimos 30 dias",repChoose:"Escolher data",repCompare:"Comparar dias",reportsDays:"Relatórios / Dias"},
+sw:{aiNeedHelp:"Unahitaji msaada? Gusa Uliza AI — bei, faida, bidhaa, hoteli.",aiFabSub:"Bei, faida, bidhaa, hoteli — niulize chochote",aiFabPh:"Omba msaada wa AI…",aiClose:"Funga",aiAskBtn:"Uliza",aiChipHealth:"Biashara yangu inaendaje?",aiChipWatch:"Taarifa za bei",aiChipPrices:"Bidhaa zinazoweza kupanda bei",aiChipPlan:"Mpango bora wa biashara",aiChipHelp:"Nisaidie kutumia programu hii",aiWatchTitle:"Taarifa za ufuatiliaji wa bei",aiWatchManage:"Chagua bidhaa za kufuatilia",tabToday:"Leo",tabGoods:"Bidhaa",tabAbout:"Kuhusu sisi",needsAttention:"Inahitaji uangalizi",todayReport:"Ripoti ya leo",stockNow:"Bidhaa sasa",rooms:"Vyumba",tabReports:"Ripoti",tabCommunity:"Jamii",commChats:"Mazungumzo",commFind:"Tafuta wamiliki",commMeetings:"Mikutano",commAskAi:"Uliza AI",marketTrends:"Mwenendo wa soko",repYesterday:"Jana",repWeek:"Siku 7 zilizopita",repMonth:"Siku 30 zilizopita",repChoose:"Chagua tarehe",repCompare:"Linganisha siku",reportsDays:"Ripoti / Siku"},
+ur:{aiNeedHelp:"مدد چاہیے؟ AI سے پوچھیں دبائیں — قیمتیں، منافع، اسٹاک، ہوٹل۔",aiFabSub:"قیمتیں، منافع، اسٹاک، ہوٹل — مجھ سے کچھ بھی پوچھیں",aiFabPh:"AI سے مدد مانگیں…",aiClose:"بند کریں",aiAskBtn:"پوچھیں",aiChipHealth:"میرا کاروبار کیسا چل رہا ہے؟",aiChipWatch:"قیمت کی اطلاعات",aiChipPrices:"سامان جن کی قیمت بڑھ سکتی ہے",aiChipPlan:"بہترین کاروباری منصوبہ",aiChipHelp:"ایپ استعمال کرنے میں مدد کریں",aiWatchTitle:"قیمت نگرانی کی اطلاعات",aiWatchManage:"نگرانی کے لیے سامان چنیں",tabToday:"آج",tabGoods:"سامان",tabAbout:"ہمارے بارے میں",needsAttention:"توجہ درکار ہے",todayReport:"آج کی رپورٹ",stockNow:"موجودہ اسٹاک",rooms:"کمرے",tabReports:"رپورٹس",tabCommunity:"کمیونٹی",commChats:"چیٹس",commFind:"مالکان تلاش کریں",commMeetings:"ملاقاتیں",commAskAi:"AI سے پوچھیں",marketTrends:"مارکیٹ کے رجحانات",repYesterday:"کل",repWeek:"پچھلے 7 دن",repMonth:"پچھلے 30 دن",repChoose:"تاریخ منتخب کریں",repCompare:"دنوں کا موازنہ",reportsDays:"رپورٹس / دن"},
+hi:{aiNeedHelp:"मदद चाहिए? AI से पूछें दबाएँ — कीमतें, लाभ, स्टॉक, होटल।",aiFabSub:"कीमतें, लाभ, स्टॉक, होटल — मुझसे कुछ भी पूछें",aiFabPh:"AI से मदद माँगें…",aiClose:"बंद करें",aiAskBtn:"पूछें",aiChipHealth:"मेरा व्यवसाय कैसा चल रहा है?",aiChipWatch:"कीमत अलर्ट",aiChipPrices:"सामान जिनकी कीमत बढ़ सकती है",aiChipPlan:"सर्वोत्तम व्यवसाय योजना",aiChipHelp:"ऐप इस्तेमाल करने में मदद करें",aiWatchTitle:"कीमत निगरानी अलर्ट",aiWatchManage:"निगरानी के लिए सामान चुनें",tabToday:"आज",tabGoods:"सामान",tabAbout:"हमारे बारे में",needsAttention:"ध्यान चाहिए",todayReport:"आज की रिपोर्ट",stockNow:"अभी का स्टॉक",rooms:"कमरे",tabReports:"रिपोर्ट",tabCommunity:"समुदाय",commChats:"चैट",commFind:"मालिक खोजें",commMeetings:"बैठकें",commAskAi:"AI से पूछें",marketTrends:"बाज़ार रुझान",repYesterday:"कल",repWeek:"पिछले 7 दिन",repMonth:"पिछले 30 दिन",repChoose:"तारीख चुनें",repCompare:"दिनों की तुलना",reportsDays:"रिपोर्ट / दिन"},
+zh:{aiNeedHelp:"需要帮助？点“问 AI”——价格、利润、库存、酒店。",aiFabSub:"价格、利润、库存、酒店——什么都可以问我",aiFabPh:"向 AI 求助…",aiClose:"关闭",aiAskBtn:"问",aiChipHealth:"我的生意怎么样？",aiChipWatch:"价格提醒",aiChipPrices:"可能涨价的商品",aiChipPlan:"最佳经营计划",aiChipHelp:"帮我使用这个应用",aiWatchTitle:"价格监控提醒",aiWatchManage:"选择要监控的商品",tabToday:"今天",tabGoods:"商品",tabAbout:"关于我们",needsAttention:"需要注意",todayReport:"今日报告",stockNow:"当前库存",rooms:"房间",tabReports:"报告",tabCommunity:"社区",commChats:"聊天",commFind:"查找店主",commMeetings:"会议",commAskAi:"问 AI",marketTrends:"市场趋势",repYesterday:"昨天",repWeek:"最近 7 天",repMonth:"最近 30 天",repChoose:"选择日期",repCompare:"比较日期",reportsDays:"报告 / 天数"}
 };
 var CUR_T={
 en:{stepCountry:"Country",stepLanguage:"Language",stepCurrency:"Currency",chooseCountry:"Choose your country",chooseCountrySub:"Your country suggests your languages, currency and timezone. You can change each one.",searchCountryPh:"Search country — United States, Canada, United Kingdom, Nigeria…",popularCountries:"Popular countries",allCountries:"All countries of the world (A–Z)",backToApp:"Back to app",searchAllLanguages:"Search all languages",searchLanguagePh:"Search language — Fulani, Edo, Yoruba, French, Arabic, Tiv…",otherWorldLanguages:"Other world languages",nigerianLanguages:"Other Nigerian languages A–Z — search yours",nigerianNote:"Buttons marked “Reads whole app” change every caption. Buttons marked “Voice report” set your voice-report language — captions stay in English until you pick a “Reads whole app” language. This list is A–Z.",changeCountry:"Change country",chooseCurrency:"Confirm your currency",searchCurrency:"Search currency",searchCurrencyPh:"Search currency — CAD, dollar, euro, cedi, shilling…",popularCurrencies:"Popular currencies",allCurrencies:"All world currencies",timezone:"Timezone",searchTimezonePh:"Search timezone — Africa/Lagos, America/Toronto…",changeLanguage:"Change language",gateSub:"First choose your country. Then your language. Then confirm your currency.",gateNote:"Country first, then that country’s languages in front, then currency. Change any of them later in Settings / Help.",countryLanguages:"Languages of {country} — in front",chooseLanguageFor:"Choose your language — {country}",chooseLanguageSub:"{country} languages are the big buttons in front. Other world languages are below, or search.",fullApp:"Reads whole app",voiceReport:"Voice report",suggestedFor:"Suggested for {country}. Tap another currency below to change it.",suggestedCurrency:"Suggested currency",enterWith:"Use {code} — enter app",timezoneSuggested:"suggested for {country}",currentTime:"Time there now: {time} · {zone}",settingsH:"Settings: country, language, currency, timezone",settingsP:"Change each one separately, any time. Your country suggests the others — you decide.",country:"Country",language:"Language",currency:"Currency",changeCurrency:"Change currency",demoCurrencyHint:"All demo money uses this currency",barcodePrice:"Selling price on the label",cmp11w:"Country + currency",cmp11t:"Naira only, fixed for everybody",cmp11u:"Choose country first: Nigeria NGN, Canada CAD, France EUR, Ghana GHS, Kenya KES, Saudi SAR, UAE AED + all world currencies",faq6q:"Must I use naira? Can I choose my country and currency?",faq6a:"No — not naira alone. Choose your country first, then that country’s languages in front, then confirm the suggested currency or search and change it. Change country, language, currency or timezone later in Settings / Help.",voiceOnlyNote:"Voice report language: {lang}. Captions will read in English — pick a big-button language above any time for full captions in that language.",noResults:"Nothing found. Try another spelling.",nextPage:"Next ›",prevPage:"‹ Previous",pageOf:"Page {n} of {total}",langH:"Country first, its languages in front",langP:"Choose your country, then that country’s languages are the big buttons in front — Nigeria: Igbo, Hausa, Yoruba, Fulani, then English and Pidgin; every other Nigerian language, Edo included, follows A–Z. Then confirm your currency and timezone.",st1h:"Choose country, language, currency",st1p:"Country first, its languages in front, then suggested currency — change any of them.",faq4q:"Which countries, languages and currencies can I choose?",faq4a:"Every country, searchable. That country’s languages come first as big buttons, other world languages below or by search, plus 100+ Nigerian languages for voice report. Currency is suggested by country and can be changed.",cmp2w:"Country + language first",cmp2t:"English only, buried in settings",cmp2u:"Country first, its languages in front as big buttons, others below/search",selected:"Selected"},
@@ -2596,7 +2692,7 @@ var OWNER_NAMES={
  EA:[["Mei L.","Mei Grocery","Shop owner"],["Kenji T.","Kenji Guest House","Hotel owner"],["Ji-Woo P.","Ji-Woo Supermarket","Shop owner"],["Linh N.","Linh Convenience Store","Shop owner"],["Budi S.","Budi Wholesale","Supplier"],["Maria C.","Maria Bakery","Shop owner"]],
  LA:[["Lucia F.","Lucia Grocery","Shop owner"],["Diego M.","Diego Wholesale","Supplier"],["Camila R.","Camila Guest House","Hotel owner"],["Rafael S.","Rafael Hardware","Shop owner"],["Valentina G.","Valentina Supermarket","Shop owner"],["Mateo P.","Mateo Drinks Depot","Supplier"]]
 };
-var COMM={view:"chats",thread:"circle",friends:{},owners:[],country:"",threads:{},meetings:null,ai:null,joined:{},replyIdx:0,social:{}};
+var COMM={view:"chats",thread:"circle",friends:{},owners:[],country:"",threads:{},meetings:null,ai:null,joined:{},replyIdx:0,social:{},watch:{}};
 var SOCIALS=[
  {id:"facebook",name:"Facebook",mark:"f",color:"#1877f2",desc:"Find Facebook friends who also use Sales Monitor AI."},
  {id:"whatsapp",name:"WhatsApp",mark:"☎",color:"#128c4a",desc:"Find WhatsApp contacts who also use Sales Monitor AI."},
@@ -2844,15 +2940,114 @@ function exposure(g){
   if(kbFor(g.name.toLowerCase())){score+=1;reasons.push("price-sensitive good")}
   return{score:score,level:score>=4?"High watch":score>=2?"Watch":"Steady",reasons:reasons.join(" · ")||"healthy margin and stock"};
 }
+/* ---------- Price Watch alerts: choose goods, AI monitors price increase ---------- */
+function watchedGoods(){
+  if(!APP_STATE)return[];
+  return APP_STATE.goods.filter(function(g){return COMM.watch&&COMM.watch[g.id]});
+}
+function watchChange(g,w){return (w&&w.supplier!=null&&g.cost>0)?Math.round((w.supplier-g.cost)/g.cost*1000)/10:null}
+function watchIsAlert(g,w){
+  var ch=watchChange(g,w);
+  return !!w&&((ch!=null&&ch>=w.pct)||g.qty<=5||marginPct(g)<15);
+}
+function watchAdvice(g,w){
+  var ch=watchChange(g,w),m=marginPct(g);
+  if(ch==null){
+    if(g.qty<=5)return "Only "+g.qty+" left — buy more soon before a price rise catches you with empty stock.";
+    if(m<15)return "Margin is thin ("+m+"%). A small cost rise will eat your profit — consider raising the selling price a little now.";
+    return "Watching supplier & market prices. I will notify you if the price rises "+w.pct+"% or more.";
+  }
+  if(ch>=w.pct){
+    var sameProfit=g.price+(w.supplier-g.cost);
+    var keepMargin=m>0&&m<90?w.supplier/(1-m/100):sameProfit;
+    var buy=g.qty<=12
+      ?"Buy more now while this supplier price lasts — you have only "+g.qty+" left — if storage is dry and expiry is safe."
+      :"You still have "+g.qty+" in stock, so do not over-buy; sell through and reorder at the best of three supplier prices.";
+    return "Supplier price up "+ch+"% ("+fmt(g.cost)+" → "+fmt(w.supplier)+"). "+buy
+      +" Raise selling price to at least "+fmt(sameProfit)+" to keep the same profit"
+      +(keepMargin>sameProfit?", or "+fmt(keepMargin)+" to keep your "+m+"% margin":"")
+      +". Raise small-small so customers do not run away.";
+  }
+  if(ch>0)return "Supplier price up only "+ch+"% ("+fmt(g.cost)+" → "+fmt(w.supplier)+") — below your "+w.pct+"% alert. Hold your selling price, buy your normal quantity, and I keep watching.";
+  if(ch<0)return "Good news: supplier price down "+Math.abs(ch)+"% ("+fmt(g.cost)+" → "+fmt(w.supplier)+"). Buy more at this price if it sells fast, or keep your selling price and enjoy the extra margin.";
+  return "Supplier price unchanged at "+fmt(w.supplier)+". No action needed — I keep watching.";
+}
+function watchAlerts(){
+  return watchedGoods().filter(function(g){return watchIsAlert(g,COMM.watch[g.id])})
+    .map(function(g){var w=COMM.watch[g.id],ch=watchChange(g,w);
+      return{g:g,change:ch,text:g.name+(ch!=null&&ch>=w.pct?" price up "+ch+"%":" needs attention")+" — "+watchAdvice(g,w)}});
+}
+function watchSummaryText(){
+  var watched=watchedGoods(),alerts=watchAlerts();
+  if(!watched.length){
+    var top=APP_STATE&&APP_STATE.goods.length?exposedGoods()[0]:null;
+    return "**Price Watch:** you have not chosen goods to watch yet. Tap **Community → Ask AI → Price Watch** and tap **Watch this good**, or tell me here: “Watch "+(top?top.name:"rice")+" price”."
+      +(top?"\nMost exposed right now: **"+top.name+"** — "+exposure(top).reasons+".":"")
+      +"\nI monitor supplier & market price increases and notify you in this Ask AI popup, with advice to buy more or raise your selling price.";
+  }
+  var lines=["**Price Watch update:** watching "+watched.length+" goods, "+alerts.length+" alerts."];
+  watched.forEach(function(g){var w=COMM.watch[g.id];
+    lines.push("• **"+g.name+"** — cost "+fmt(g.cost)+", sell "+fmt(g.price)+", "+g.qty+" left, alert at +"+w.pct+"%. "+watchAdvice(g,w))});
+  lines.push("Advice, not a guarantee — confirm with three suppliers before you buy big.");
+  return lines.join("\n");
+}
+function toggleWatch(id){
+  var g=APP_STATE.goods.filter(function(x){return String(x.id)===String(id)})[0];if(!g)return null;
+  if(COMM.watch[g.id]){delete COMM.watch[g.id];return{g:g,on:false}}
+  COMM.watch[g.id]={pct:5,supplier:null};
+  return{g:g,on:true};
+}
+function checkSupplierPrice(id,value){
+  var g=APP_STATE.goods.filter(function(x){return String(x.id)===String(id)})[0];
+  if(!g||!(value>0))return null;
+  if(!COMM.watch[g.id])COMM.watch[g.id]={pct:5,supplier:null};
+  var w=COMM.watch[g.id];w.supplier=value;
+  var ch=watchChange(g,w),alert=ch>=w.pct;
+  renderPriceWatch();renderAi();
+  if(alert){
+    if(!COMM.ai)renderAi();
+    COMM.ai.push({from:"AI Assistant",text:"**Price Watch alert — "+g.name+"**\n"+watchAdvice(g,w)});
+    renderAi();
+    if(typeof notifyPriceAlert==="function")notifyPriceAlert("Price alert: "+g.name+" up "+ch+"%. Tap Ask AI for what to do.");
+  }
+  if(typeof saveState==="function")saveState();
+  return{g:g,change:ch,alert:alert};
+}
 function renderPriceWatch(){
   var el=$("#priceWatch");if(!el||!APP_STATE)return;
-  if(!APP_STATE.goods.length){el.innerHTML='<p class="hint">Add goods in New Goods and the AI will watch their prices here.</p>';return}
-  el.innerHTML=APP_STATE.goods.slice().sort(function(a,b){return exposure(b).score-exposure(a).score}).map(function(g){
-    var e=exposure(g);
-    var pill=e.level==="High watch"?"warn":e.level==="Watch"?"gold":"";
-    return '<div class="watch-card"><h4>'+esc(g.name)+'</h4><p>Cost '+fmt(g.cost)+' · Sell '+fmt(g.price)+' · Margin '+marginPct(g)+'%</p>'
-      +'<p>'+esc(e.reasons)+'</p><span class="pill '+pill+'">'+e.level+'</span></div>';
+  /* prune watches for goods that no longer exist (e.g. after country change) */
+  Object.keys(COMM.watch||{}).forEach(function(id){
+    if(!APP_STATE.goods.some(function(g){return String(g.id)===String(id)}))delete COMM.watch[id];
+  });
+  var sum=$("#watchSummary"),watched=watchedGoods(),alerts=watchAlerts();
+  if(sum)sum.textContent=watched.length
+    ?"Watching "+watched.length+" goods · "+alerts.length+" alerts now. Alerts also pop up in the Ask AI button at the bottom."
+    :"No goods chosen yet — tap Watch this good below, or ask the AI: “Watch rice price”.";
+  if(!APP_STATE.goods.length){el.innerHTML='<p class="hint">Add goods in New Goods, then choose which ones the AI should watch for price increases.</p>';}
+  else el.innerHTML=APP_STATE.goods.slice().sort(function(a,b){
+      var wa=COMM.watch[a.id]?1:0,wb=COMM.watch[b.id]?1:0;
+      return wb-wa||exposure(b).score-exposure(a).score;
+    }).map(function(g){
+    var e=exposure(g),w=COMM.watch[g.id],alert=w&&watchIsAlert(g,w);
+    var pill=alert?"warn":e.level==="High watch"?"warn":e.level==="Watch"?"gold":"";
+    var html='<div class="watch-card'+(alert?" watch-alert":"")+'"><h4>'+esc(g.name)+'</h4>'
+      +'<p>Cost '+fmt(g.cost)+' · Sell '+fmt(g.price)+' · Margin '+marginPct(g)+'% · '+g.qty+' left</p>'
+      +'<p>'+esc(e.reasons)+'</p>'
+      +'<span class="pill '+pill+'">'+(alert?"Price alert":w?"Watching":e.level)+'</span>';
+    if(w)html+='<p class="watch-status">'+esc(watchAdvice(g,w))+'</p>';
+    html+='<div class="watch-ctl">'
+      +'<div class="row"><button type="button" class="watch-btn'+(w?" on":"")+'" data-watch-toggle="'+g.id+'" aria-pressed="'+(w?"true":"false")+'"><svg class="ic"><use href="#i-eye"/></svg>'+(w?"Watching — tap to stop":"Watch this good")+'</button></div>';
+    if(w){
+      html+='<div class="row"><label style="font-weight:800">Alert me at +'
+        +'<select data-watch-pct="'+g.id+'" aria-label="Alert percentage for '+esc(g.name)+'">'
+        +[3,5,10,15].map(function(n){return '<option value="'+n+'"'+(w.pct===n?" selected":"")+'>'+n+'%</option>'}).join("")
+        +'</select></label></div>'
+        +'<div class="row"><input type="number" step="any" inputmode="decimal" min="0" data-watch-input="'+g.id+'" placeholder="Supplier new price ('+esc(currencyCode)+')" aria-label="Supplier new price for '+esc(g.name)+'"'+(w.supplier!=null?' value="'+w.supplier+'"':"")+'>'
+        +'<button type="button" class="mini-btn" data-watch-check="'+g.id+'">Check price</button></div>';
+    }
+    return html+'</div></div>';
   }).join("");
+  if(typeof updateFabAlerts==="function")updateFabAlerts();
 }
 function renderTrends(){
   var el=$("#trendBoard");if(!el)return;
@@ -3004,6 +3199,10 @@ function exposedGoods(){
 function aiAnswer(raw){
   var q=" "+raw.toLowerCase()+" ";
   var goods=APP_STATE.goods;
+  if(/price watch|watch.*alert|price.*alert/.test(q))return watchSummaryText();
+  if(/help me use|how (do|to) i use|how does (this|the) app work|guide me|teach me/.test(q)){
+    return "**How to use Sales Monitor AI:**\n1) **Today** — your truth: what entered, what sold, what money should come, what does not match.\n2) **Sell** — tap goods to sell; prices are locked by the owner.\n3) **New Goods** — add goods with cost & selling price; free barcode if none.\n4) **Stock** — what remains; search and photos.\n5) **Cash Close** — count cash blind, then compare.\n6) **Debts / Damage** — who owes, what was damaged, with photo.\n7) **Hotel** — rooms, guests, keys, payments, entrance guard.\n8) **Community** — chat owners, friends, meetings, Market Trends and Ask AI.\n9) **Reports** — yesterday, last 7/30 days, calendar up to many years.\nAnd this **Ask AI** button stays at the bottom on every tab — tap it any time. Try: “Watch rice price”, “Price Watch update”, “How is my business doing?”";
+  }
   if(/facebook|whatsapp|instagram|tiktok|telegram|social media|connect.*friend|find.*friend/.test(q)){
     return "**Connect your social friends:** go to **Community → Find owners**, then connect Facebook, WhatsApp, Instagram, TikTok, Telegram or X. We show only friends who also have Sales Monitor AI — tap **Add friend** and chat here. Nothing is posted to your social media, your business numbers stay private, and you can disconnect anytime. For friends without the app yet, tap **Copy invite** there and send it to them.";
   }
@@ -3084,18 +3283,51 @@ function aiAnswer(raw){
   return "I can help with **price increases, market trends, seasonal demand, supplier comparison, stock, profit, hotel, debt and your best business plan** — using the goods and sales you entered.\nTry: “Which goods might likely increase?”, “Price-increase watch”, “What should I stock?” or “How is my business doing?”";
 }
 function renderAi(){
-  var log=$("#aiLog");if(!log)return;
-  if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:"Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee."}];
-  log.innerHTML=COMM.ai.map(msgHtml).join("");
-  log.scrollTop=log.scrollHeight;
+  if(!COMM.ai)COMM.ai=[{from:"AI Assistant",text:"Hello owner. Ask me about price increases, goods likely to rise, seasonal demand, supplier prices — or tap a button above. I use your entered goods, sales and rooms. Advice, not a guarantee. Tip: say “Watch rice price” and I will monitor it and notify you."}];
+  var html=COMM.ai.map(msgHtml).join("");
+  ["#aiLog","#aiFabLog"].forEach(function(sel){
+    var log=$(sel);if(!log)return;
+    log.innerHTML=html;
+    log.scrollTop=log.scrollHeight;
+    var body=log.closest?log.closest(".ai-panel-body"):null;
+    if(body)body.scrollTop=body.scrollHeight;
+  });
   if(typeof saveState==="function")saveState();
+}
+function handleWatchCommand(raw){
+  var q=raw.toLowerCase();
+  if(/price watch update|any (price )?(alert|increase)/.test(q))return watchSummaryText();
+  var stop=/stop watching|unwatch|remove.*watch/.test(q);
+  var start=/(watch|monitor|track)/.test(q)&&/(price|increase|good|stock|market)/.test(q);
+  if(!stop&&!start)return null;
+  var g=APP_STATE.goods.filter(function(x){
+    return x.name.toLowerCase().split(/\s+/).some(function(w){return w.length>2&&q.indexOf(w)>-1});
+  })[0];
+  if(!g){
+    var kb=kbFor(q);
+    if(kb)g=APP_STATE.goods.filter(function(x){return kbFor(x.name.toLowerCase())===kb})[0];
+  }
+  if(!g)return "Which good should I watch? Name one from your stock"+(APP_STATE.goods.length?" — for example: “Watch "+APP_STATE.goods[0].name+" price”.":". Add goods in New Goods first.");
+  if(stop){
+    if(COMM.watch[g.id]){delete COMM.watch[g.id];renderPriceWatch();
+      return "Stopped watching **"+g.name+"**. Ask me “Watch "+g.name+" price” any time to start again."}
+    return "I was not watching **"+g.name+"** yet. Say “Watch "+g.name+" price” and I will monitor it.";
+  }
+  if(COMM.watch[g.id])return "Already watching **"+g.name+"** — cost "+fmt(g.cost)+", sell "+fmt(g.price)+", alert at +"+COMM.watch[g.id].pct+"%. "+watchAdvice(g,COMM.watch[g.id]);
+  COMM.watch[g.id]={pct:5,supplier:null};
+  renderPriceWatch();
+  return "**Price Watch on: "+g.name+"**\nCost now "+fmt(g.cost)+", selling "+fmt(g.price)+", "+g.qty+" left. I monitor supplier & market price increases and notify you here and on the Ask AI button if the price rises 5% or more — with advice to buy more before it climbs further, or raise your selling price to protect profit.\nChange the alert % or enter a supplier's new price in **Community → Ask AI → Price Watch**.";
 }
 function askAi(text){
   if(!text.trim())return;
   if(!COMM.ai)renderAi();
   COMM.ai.push({from:"me",text:text});
   renderAi();
-  setTimeout(function(){COMM.ai.push({from:"AI Assistant",text:aiAnswer(text)});renderAi()},450);
+  setTimeout(function(){
+    var ans=handleWatchCommand(text)||aiAnswer(text);
+    COMM.ai.push({from:"AI Assistant",text:ans});renderAi();
+    if(typeof saveState==="function")saveState();
+  },450);
 }
 function showCommView(view){
   COMM.view=view;
@@ -3114,13 +3346,28 @@ function renderCommunity(){
 /* community bindings */
 $$("[data-comm-view]").forEach(function(b){b.addEventListener("click",function(){showCommView(b.getAttribute("data-comm-view"))})});
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-conv],[data-add-friend],[data-msg-friend],[data-social-connect],[data-join-meeting],[data-ics-meeting],[data-copy-meeting],[data-ai-q],[data-health-link],[data-meet-when]"):null;
+  var el=e.target.closest?e.target.closest("[data-conv],[data-add-friend],[data-msg-friend],[data-social-connect],[data-join-meeting],[data-ics-meeting],[data-copy-meeting],[data-ai-q],[data-health-link],[data-meet-when],[data-watch-toggle],[data-watch-check]"):null;
   if(!el)return;
   if(el.hasAttribute("data-meet-when")){
     var when=el.getAttribute("data-meet-when"),d=new Date();
     if(when==="sat"){var add=(6-d.getDay()+7)%7;if(add===0)add=7;d.setDate(d.getDate()+add)}
     else d.setDate(d.getDate()+parseInt(when,10));
     setMeetingDate(d);return;
+  }
+  if(el.hasAttribute("data-watch-toggle")){
+    var res=toggleWatch(el.getAttribute("data-watch-toggle"));
+    renderPriceWatch();
+    if(res&&res.on&&typeof notifyPriceAlert==="function")notifyPriceAlert("Watching "+res.g.name+" — AI will notify you if its price rises.");
+    if(typeof saveState==="function")saveState();
+    return;
+  }
+  if(el.hasAttribute("data-watch-check")){
+    var wid=el.getAttribute("data-watch-check");
+    var inp=document.querySelector('[data-watch-input="'+wid+'"]');
+    var val=inp?parseFloat(inp.value):NaN;
+    if(!(val>0)){if(inp){inp.focus();inp.placeholder="Enter supplier price first"}return}
+    checkSupplierPrice(wid,val);
+    return;
   }
   if(el.hasAttribute("data-health-link")){showAppTab("owners");showCommView("ai");return}
   if(el.hasAttribute("data-ai-q")){askAi(el.getAttribute("data-ai-q"));return}
@@ -3194,6 +3441,101 @@ $("#aiForm").addEventListener("submit",function(e){
   e.preventDefault();
   var input=$("#aiInput");askAi(input.value);input.value="";
 });
+
+/* ---------- floating Ask AI button: always at bottom, pops up often ---------- */
+var aiBubbleSnoozed=false,aiBubbleTimer=null,aiPanelOpen=false;
+function updateFabAlerts(){
+  var badge=$("#aiFabBadge"),box=$("#aiWatchBox"),list=$("#aiWatchList");
+  if(!badge)return;
+  var alerts=(typeof watchAlerts==="function"&&APP_STATE)?watchAlerts():[];
+  badge.hidden=!alerts.length;
+  badge.textContent=alerts.length;
+  if(box&&list){
+    box.hidden=!alerts.length;
+    list.innerHTML=alerts.map(function(a){return "<li>"+esc(a.text)+"</li>"}).join("");
+  }
+}
+function showAiBubble(text,force){
+  var bubble=$("#aiBubble"),wrap=$("#aiFabWrap");
+  if(!bubble||!wrap||wrap.hidden||aiPanelOpen)return;
+  if(aiBubbleSnoozed&&!force)return;
+  var txt=$("#aiBubbleText");
+  if(txt){
+    if(!text&&typeof watchAlerts==="function"&&APP_STATE){
+      var alerts=watchAlerts();
+      if(alerts.length)text="Price alert: "+alerts[0].g.name+" — tap Ask AI. ("+alerts.length+")";
+    }
+    txt.textContent=text||t("aiNeedHelp");
+  }
+  bubble.classList.add("show");
+  clearTimeout(aiBubbleTimer);
+  aiBubbleTimer=setTimeout(function(){bubble.classList.remove("show")},7000);
+}
+function notifyPriceAlert(text){showAiBubble(text,true)}
+function openAiPanel(){
+  var panel=$("#aiPanel"),fab=$("#aiFab");
+  if(!panel)return;
+  aiPanelOpen=true;panel.hidden=false;
+  if(fab)fab.setAttribute("aria-expanded","true");
+  var bubble=$("#aiBubble");if(bubble)bubble.classList.remove("show");
+  renderAi();updateFabAlerts();
+  var body=panel.querySelector(".ai-panel-body");if(body)body.scrollTop=0;
+  if(window.innerWidth>760){var inp=$("#aiFabInput");if(inp)inp.focus()}
+}
+function closeAiPanel(){
+  var panel=$("#aiPanel"),fab=$("#aiFab");
+  if(!panel)return;
+  aiPanelOpen=false;panel.hidden=true;
+  if(fab){fab.setAttribute("aria-expanded","false");
+    var wrap=$("#aiFabWrap");if(wrap&&!wrap.hidden)fab.focus()}
+}
+function syncAiFab(){
+  var wrap=$("#aiFabWrap"),gate=$("#langGate");
+  if(!wrap||!gate)return;
+  var inApp=gate.hidden;
+  var wasHidden=wrap.hidden;
+  wrap.hidden=!inApp;
+  if(!inApp&&aiPanelOpen)closeAiPanel();
+  if(inApp&&wasHidden){
+    updateFabAlerts();
+    setTimeout(function(){showAiBubble()},3500);
+  }
+}
+$("#aiFab").addEventListener("click",function(){aiPanelOpen?closeAiPanel():openAiPanel()});
+$("#aiPanelClose").addEventListener("click",closeAiPanel);
+$("#aiBubbleText").addEventListener("click",openAiPanel);
+$("#aiBubbleClose").addEventListener("click",function(){
+  aiBubbleSnoozed=true;
+  var bubble=$("#aiBubble");if(bubble)bubble.classList.remove("show");
+});
+$("#aiFabForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("#aiFabInput");askAi(input.value);input.value="";
+});
+$("#aiWatchManage").addEventListener("click",function(){
+  closeAiPanel();showAppTab("owners");showCommView("ai");
+  setTimeout(function(){
+    var card=$("#priceWatchCard");
+    if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  },60);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&aiPanelOpen)closeAiPanel();
+});
+document.addEventListener("change",function(e){
+  var sel=e.target.closest?e.target.closest("[data-watch-pct]"):null;
+  if(!sel)return;
+  var w=COMM.watch[sel.getAttribute("data-watch-pct")];
+  if(w){w.pct=parseInt(sel.value,10)||5;renderPriceWatch();
+    if(typeof saveState==="function")saveState()}
+});
+if(window.MutationObserver){
+  new MutationObserver(syncAiFab).observe($("#langGate"),{attributes:true,attributeFilter:["hidden"]});
+}
+syncAiFab();
+/* pop up often so help is easy to find (stops while panel is open or after ×) */
+setInterval(function(){showAiBubble()},30000);
+
 $("#supplierForm").addEventListener("submit",function(e){
   e.preventDefault();
   var good=$("#supGood").value.trim();
@@ -3453,7 +3795,7 @@ function saveState(){
       bizName:$("#bizName")?$("#bizName").value:"",
       app:APP_STATE,
       comm:{friends:COMM.friends,social:COMM.social,joined:COMM.joined,
-        threads:COMM.threads,meetings:COMM.meetings,ai:COMM.ai,thread:COMM.thread},
+        threads:COMM.threads,meetings:COMM.meetings,ai:COMM.ai,thread:COMM.thread,watch:COMM.watch},
       demo:{sold:sold,expected:expected,profit:profit,guests:guests,entered:entered}}));
   }catch(e){/* storage unavailable: app still works for this visit */}
 }
@@ -3497,7 +3839,7 @@ if(SAVED){
   if(SAVED.comm){
     COMM.friends=SAVED.comm.friends||{};COMM.social=SAVED.comm.social||{};
     COMM.joined=SAVED.comm.joined||{};COMM.meetings=SAVED.comm.meetings||null;
-    COMM.ai=SAVED.comm.ai||null;COMM.thread=SAVED.comm.thread||"circle";
+    COMM.ai=SAVED.comm.ai||null;COMM.thread=SAVED.comm.thread||"circle";COMM.watch=SAVED.comm.watch||{};
     if(SAVED.comm.threads&&Object.keys(SAVED.comm.threads).length)COMM.threads=SAVED.comm.threads;
   }
 }
