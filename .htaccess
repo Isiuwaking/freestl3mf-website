@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^salesmonitor\.freestl3mf\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/salesmonitor(/|$) [NC]
+RewriteRule ^(.*)$ /salesmonitor/$1 [L]
+
+
+
+
