@@ -438,6 +438,56 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 .day-bar i{width:100%;max-width:34px;background:var(--brand2);border-radius:6px 6px 0 0;min-height:3px;display:block}
 .day-bar.best i{background:var(--gold)}
 .day-bar small{color:var(--muted);font-weight:800;font-size:10.5px}
+/* ---------- compact entry: countries visible immediately ---------- */
+#langGate{padding:16px 16px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.gate-head{display:flex;align-items:center;justify-content:center;gap:14px;text-align:start;margin-bottom:12px}
+.gate-head .gate-logo{width:54px;height:54px;border-radius:16px;margin:0;flex:none}
+.gate-head .gate-logo svg{width:34px;height:34px}
+.gate-head-text{min-width:0}
+#langGate h1{font-size:clamp(24px,4.5vw,34px);margin:0;line-height:1.1}
+#langGate .sub{font-size:15px;margin:2px 0 0}
+#langGate .gate-sub-alt{font-size:13px;color:#9fc6b8}
+.gate-steps{margin:0 auto 14px}
+.gate-step{padding:6px 12px;font-size:13.5px}
+.gate-step b{width:22px;height:22px;font-size:12px}
+.gate-panel h2{font-size:clamp(23px,4.5vw,32px)}
+.gate-panel .panel-sub{font-size:15px;margin-bottom:6px}
+.gate-sec{margin:14px 0 9px;font-size:16px}
+.gate-search{min-height:54px;margin-bottom:12px}
+.country-photo-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+.choice-btn.photo-card{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;min-height:0}
+.choice-btn.photo-card img{width:100%;height:118px;object-fit:cover;display:block}
+.choice-btn.photo-card .pc-body{display:flex;align-items:center;gap:9px;padding:10px 13px;min-width:0}
+.choice-btn.photo-card .flag{font-size:26px}
+.choice-btn.photo-card b{font-size:16.5px}
+@media(max-width:760px){
+  #langGate{padding:12px 12px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gate-head{gap:10px;margin-bottom:10px}
+  .gate-head .gate-logo{width:44px;height:44px;border-radius:13px}
+  .gate-head .gate-logo svg{width:28px;height:28px}
+  #langGate h1{font-size:23px}
+  #langGate .sub{font-size:13.5px;line-height:1.35}
+  #langGate .gate-sub-alt{display:none}
+  .gate-steps{gap:6px;margin-bottom:10px}
+  .gate-step{padding:5px 9px;font-size:12.5px}
+  .gate-panel h2{font-size:23px}
+  .gate-panel .panel-sub{font-size:14px;line-height:1.4}
+  .gate-sec{margin:11px 0 7px;font-size:15px}
+  .country-photo-grid{gap:8px}
+  .choice-btn.photo-card img{height:66px}
+  .choice-btn.photo-card .pc-body{gap:6px;padding:8px 9px}
+  .choice-btn.photo-card .flag{font-size:20px}
+  .choice-btn.photo-card b{font-size:13.5px;line-height:1.2}
+  .choice-btn.photo-card small{font-size:11px}
+}
+@media(max-height:520px){
+  #langGate .sub,.gate-panel .panel-sub{display:none}
+  .gate-head{margin-bottom:7px}
+  .gate-steps{margin-bottom:7px}
+  .gate-panel h2{font-size:21px}
+  .gate-sec{margin:8px 0 6px}
+  .choice-btn.photo-card img{height:52px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -482,10 +532,14 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
 <!-- 1. COUNTRY, THEN ITS LANGUAGES, THEN CURRENCY -->
 <div id="langGate" role="dialog" aria-label="Choose your country, language and currency">
   <div class="gate-inner">
-    <div class="gate-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 66 L38 46 L53 57 L80 26" stroke="#f2b705" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="80" cy="26" r="8" fill="#fff"/></svg></div>
-    <h1>Sales Monitor AI</h1>
-    <p class="sub" id="gateSub">First choose your country. Then your language. Then confirm your currency.</p>
-    <p class="sub" style="font-size:15px;margin-top:-14px">Choisissez votre pays · اختر بلدك · Yan orílẹ̀-èdè rẹ · Zaɓi ƙasarka · Họrọ obodo gị · Chagua nchi yako</p>
+    <div class="gate-head">
+      <div class="gate-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 66 L38 46 L53 57 L80 26" stroke="#f2b705" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="80" cy="26" r="8" fill="#fff"/></svg></div>
+      <div class="gate-head-text">
+        <h1>Sales Monitor AI</h1>
+        <p class="sub" id="gateSub">First choose your country. Then your language. Then confirm your currency.</p>
+        <p class="sub gate-sub-alt">Choisissez votre pays · اختر بلدك · Yan orílẹ̀-èdè rẹ · Zaɓi ƙasarka · Họrọ obodo gị · Chagua nchi yako</p>
+      </div>
+    </div>
     <div class="gate-steps" id="gateSteps" aria-hidden="true">
       <span class="gate-step on" data-step-pill="1"><b>1</b><span data-i18n="stepCountry">Country</span></span>
       <span class="gate-step" data-step-pill="2"><b>2</b><span data-i18n="stepLanguage">Language</span></span>
@@ -495,10 +549,10 @@ footer{padding:34px 0 20px;color:var(--muted);font-size:14.5px;text-align:center
     <div class="gate-panel" id="gateStep1">
       <h2 data-i18n="chooseCountry">Choose your country</h2>
       <p class="panel-sub" data-i18n="chooseCountrySub">Your country suggests your languages, currency and timezone. You can change each one.</p>
-      <input class="gate-search" id="countrySearch" type="search" autocomplete="off" data-i18n-ph="searchCountryPh" placeholder="Search country — United States, Canada, United Kingdom, Nigeria…">
       <div class="gate-sec" data-i18n="popularCountries">Popular countries</div>
-      <div class="choice-grid big" id="popularCountries"></div>
+      <div class="choice-grid country-photo-grid" id="popularCountries"></div>
       <div class="gate-sec" data-i18n="allCountries">All countries of the world (A–Z)</div>
+      <input class="gate-search" id="countrySearch" type="search" autocomplete="off" data-i18n-ph="searchCountryPh" placeholder="Search country — United States, Canada, United Kingdom, Nigeria…">
       <div class="choice-grid" id="countryGrid"></div><div class="pager" id="countryPager"></div>
       <div class="gate-actions"><button class="gate-back" id="gateReturn1" type="button" hidden data-i18n="backToApp">Back to app</button></div>
     </div>
@@ -1521,11 +1575,12 @@ function renderPaged(key,container,pager,items,pageSize,makeBtn){
     },{passive:true});
   }
 }
-function countryBtn(c,big){
+function countryBtn(c,big,photo){
   var b=document.createElement("button");b.type="button";
-  b.className="choice-btn"+(big?" big":"")+(selectedCountry.code===c.code?" sel":"");
+  b.className="choice-btn"+(big?" big":"")+(photo?" photo-card":"")+(selectedCountry.code===c.code?" sel":"");
   var locName=countryName(c.code),enName=countryName(c.code,"en");
-  b.innerHTML='<span class="flag" aria-hidden="true">'+flagEmoji(c.code)+'</span><span><b>'+locName+'</b><small>'+(locName===enName?c.code+" · "+c.cur:enName+" · "+c.cur)+'</small></span>';
+  var label='<span class="flag" aria-hidden="true">'+flagEmoji(c.code)+'</span><span><b>'+locName+'</b><small>'+(locName===enName?c.code+" · "+c.cur:enName+" · "+c.cur)+'</small></span>';
+  b.innerHTML=photo?'<img src="'+photoSetFor(c).hero+'" alt="" loading="eager"><span class="pc-body">'+label+"</span>":label;
   b.setAttribute("aria-label",locName);
   b.addEventListener("click",function(){selectCountry(c)});
   return b;
@@ -1535,7 +1590,7 @@ function renderCountries(){
   var pop=$("#popularCountries");pop.innerHTML="";
   POPULAR_COUNTRIES.forEach(function(code){
     var c=COUNTRIES.filter(function(x){return x.code===code})[0];
-    if(c&&(!q||norm(countryName(c.code)+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur).indexOf(q)>-1))pop.appendChild(countryBtn(c,true));
+    if(c&&(!q||norm(countryName(c.code)+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur).indexOf(q)>-1))pop.appendChild(countryBtn(c,true,true));
   });
   var items=COUNTRIES.filter(function(c){
     return !q||norm(countryName(c.code)+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur+" "+currencyName(c.cur,"en")).indexOf(q)>-1;
