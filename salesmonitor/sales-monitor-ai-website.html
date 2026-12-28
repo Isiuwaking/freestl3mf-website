@@ -585,6 +585,30 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 #aiBubble{font-size:16.5px;line-height:1.45}
 @media(prefers-color-scheme:dark){.ai-watch-box h3{color:#ffb4a2}.attn-list li .ic{color:#ffb4a2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- country pages: big sticky Previous / Next bar ----------
+   The country pager used to sit below the country grid, off-screen on
+   the first screen. It now sticks to the bottom of the country screen
+   so Previous, "Page 1 of 21" and Next are visible immediately,
+   without scrolling or searching. */
+.pager:empty{display:none!important}
+.pager .page-info{width:auto;align-self:center}
+.pager .page-dots{flex-basis:100%}
+#countryPager{position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px;margin-top:16px;padding:10px;background:rgba(4,41,31,.97);border:2px solid var(--gold);border-radius:20px;box-shadow:0 16px 38px rgba(0,0,0,.42)}
+#countryPager .pager-prev,#countryPager .pager-next{min-height:64px;padding:10px 14px;border-radius:15px;font-size:19px;font-weight:900;line-height:1.15}
+#countryPager .pager-prev{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.6);color:#fff}
+#countryPager .pager-next{background:var(--gold);border:2px solid var(--gold);color:#241a00}
+#countryPager .pager-prev:not(:disabled):hover,#countryPager .pager-next:not(:disabled):hover{filter:brightness(1.12)}
+#countryPager button:disabled{opacity:.38}
+#countryPager .page-info{width:auto;align-self:center;text-align:center;white-space:nowrap;color:#fff;font-size:18px;font-weight:900}
+#countryPager .page-dots{grid-column:1/-1;max-width:none}
+#allCountriesSec{scroll-margin-top:12px}
+@media(max-width:760px){
+  #countryPager{gap:8px;padding:8px;border-radius:18px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #countryPager .pager-prev,#countryPager .pager-next{min-height:62px;padding:8px 6px;font-size:17.5px}
+  #countryPager .page-info{font-size:16.5px}
+  #countryPager .page-dots{display:none}
+}
 </style>
 </head>
 <body>
@@ -647,9 +671,9 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
       <p class="panel-sub" data-i18n="chooseCountrySub">Your country suggests your languages, currency and timezone. You can change each one.</p>
       <div class="gate-sec" data-i18n="popularCountries">Popular countries</div>
       <div class="choice-grid country-photo-grid" id="popularCountries"></div>
-      <div class="gate-sec" data-i18n="allCountries">All countries of the world (A–Z)</div>
+      <div class="gate-sec" id="allCountriesSec" data-i18n="allCountries">All countries of the world (A–Z)</div>
       <input class="gate-search" id="countrySearch" type="search" autocomplete="off" data-i18n-ph="searchCountryPh" placeholder="Search country — United States, Canada, United Kingdom, Nigeria…">
-      <div class="choice-grid" id="countryGrid"></div><div class="pager" id="countryPager"></div>
+      <div class="choice-grid" id="countryGrid"></div><div class="pager" id="countryPager" role="navigation" aria-label="Country pages"></div>
       <div class="gate-actions"><button class="gate-back" id="gateReturn1" type="button" hidden data-i18n="backToApp">Back to app</button></div>
     </div>
 
@@ -1753,7 +1777,7 @@ function refreshPlace(){
   refreshMoneyText();
   if(typeof renderCommunity==="function")renderCommunity();
 }
-function renderPaged(key,container,pager,items,pageSize,makeBtn){
+function renderPaged(key,container,pager,items,pageSize,makeBtn,onPage){
   var total=Math.max(1,Math.ceil(items.length/pageSize));
   if(pages[key]>=total)pages[key]=total-1;
   if(pages[key]<0)pages[key]=0;
@@ -1761,30 +1785,37 @@ function renderPaged(key,container,pager,items,pageSize,makeBtn){
   if(!items.length){container.innerHTML='<div class="no-results">'+gt("noResults")+"</div>"}
   items.slice(pages[key]*pageSize,(pages[key]+1)*pageSize).forEach(function(it){container.appendChild(makeBtn(it))});
   pager.innerHTML="";
+  pager.hidden=total<=1;
   if(total<=1)return;
-  var prev=document.createElement("button");prev.type="button";prev.textContent=gt("prevPage");prev.disabled=pages[key]===0;
-  prev.addEventListener("click",function(){pages[key]--;renderPaged(key,container,pager,items,pageSize,makeBtn)});
-  var next=document.createElement("button");next.type="button";next.textContent=gt("nextPage");next.disabled=pages[key]>=total-1;
-  next.addEventListener("click",function(){pages[key]++;renderPaged(key,container,pager,items,pageSize,makeBtn)});
+  function go(n){
+    pages[key]=n;
+    renderPaged(key,container,pager,items,pageSize,makeBtn,onPage);
+    if(onPage)onPage();
+  }
+  var prev=document.createElement("button");prev.type="button";prev.className="pager-prev";prev.textContent=gt("prevPage");prev.disabled=pages[key]===0;
+  prev.addEventListener("click",function(){go(pages[key]-1)});
+  var next=document.createElement("button");next.type="button";next.className="pager-next";next.textContent=gt("nextPage");next.disabled=pages[key]>=total-1;
+  next.addEventListener("click",function(){go(pages[key]+1)});
   var dots=document.createElement("div");dots.className="page-dots";
   var start=Math.max(0,Math.min(pages[key]-3,total-7)),end=Math.min(total,start+7);
   for(var i=start;i<end;i++){(function(n){
     var d=document.createElement("button");d.type="button";d.className="page-dot"+(n===pages[key]?" on":"");d.textContent=n+1;
     d.setAttribute("aria-label",gtpl("pageOf",{n:n+1,total:total}));
-    d.addEventListener("click",function(){pages[key]=n;renderPaged(key,container,pager,items,pageSize,makeBtn)});
+    d.addEventListener("click",function(){go(n)});
     dots.appendChild(d);
   })(i)}
-  var info=document.createElement("div");info.className="page-info";info.textContent=gtpl("pageOf",{n:pages[key]+1,total:total});
-  pager.appendChild(prev);pager.appendChild(dots);pager.appendChild(next);pager.appendChild(info);
+  var info=document.createElement("div");info.className="page-info";info.setAttribute("aria-live","polite");
+  info.textContent=gtpl("pageOf",{n:pages[key]+1,total:total});
+  /* Previous | Page 1 of 21 | Next, page numbers underneath. */
+  pager.appendChild(prev);pager.appendChild(info);pager.appendChild(next);pager.appendChild(dots);
   if(!container._swipe){
     container._swipe=true;var x0=null;
     container.addEventListener("touchstart",function(e){x0=e.changedTouches[0].clientX},{passive:true});
     container.addEventListener("touchend",function(e){
       if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
       if(Math.abs(dx)<55)return;
-      var btns=pager.querySelectorAll("button");
-      if(dx<0&&btns.length)btns[btns.length-1].click();
-      if(dx>0&&btns.length)btns[0].click();
+      var btn=pager.querySelector(dx<0?".pager-next":".pager-prev");
+      if(btn&&!btn.disabled)btn.click();
     },{passive:true});
   }
 }
@@ -1808,7 +1839,13 @@ function renderCountries(){
   var items=COUNTRIES.filter(function(c){
     return !q||norm(countryName(c.code,gateLocale())+" "+countryName(c.code,"en")+" "+c.code+" "+c.cur+" "+currencyName(c.cur,"en")).indexOf(q)>-1;
   }).sort(function(a,b){return countryName(a.code,gateLocale()).localeCompare(countryName(b.code,gateLocale()))});
-  renderPaged("country",$("#countryGrid"),$("#countryPager"),items,12,function(c){return countryBtn(c,false)});
+  renderPaged("country",$("#countryGrid"),$("#countryPager"),items,12,function(c){return countryBtn(c,false)},function(){
+    /* Flipping from the sticky bar on the first screen: bring the new
+       page of countries into view so the change is seen, not just the
+       page number. */
+    var sec=$("#allCountriesSec");
+    if(sec)sec.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  });
 }
 function langBtn(lang,big,flag){
   var b=document.createElement("button");b.type="button";
