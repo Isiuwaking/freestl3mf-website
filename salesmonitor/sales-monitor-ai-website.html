@@ -609,6 +609,47 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
   #countryPager .page-info{font-size:16.5px}
   #countryPager .page-dots{display:none}
 }
+
+/* ---------- many shops / hotel branches ---------- */
+.app-tabs{grid-template-columns:repeat(12,1fr)}
+@media(max-width:900px){.app-tabs{grid-template-columns:repeat(6,1fr)}}
+.branch-bar{position:sticky;top:calc(71px + 92px);z-index:48;background:var(--brand);color:#fff;border-bottom:3px solid var(--gold)}
+.branch-in{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.branch-now{display:flex;align-items:center;gap:11px;min-width:0}
+.branch-now .b-ic{width:50px;height:50px;border-radius:15px;background:var(--gold);color:#241a00;display:grid;place-items:center;flex:none}
+.branch-now .b-ic .ic{width:29px;height:29px}
+.branch-now small{display:block;color:#bcd9ce;font-weight:900;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.branch-now b{display:block;font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.branch-now span{display:block;color:#d9ece4;font-weight:700;font-size:13.5px}
+.branch-chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.branch-chip{min-height:52px;padding:8px 15px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.branch-chip .ic{width:22px;height:22px}
+.branch-chip.on{background:#fff;color:var(--brand);border-color:var(--gold)}
+.branch-chip small{font-weight:800;opacity:.8;white-space:nowrap}
+.branch-add{min-height:56px;padding:10px 20px;border-radius:999px;border:3px solid var(--gold);background:var(--gold);color:#241a00;font-weight:900;font-size:17px;display:inline-flex;align-items:center;gap:9px}
+.branch-add .ic{width:26px;height:26px}
+.branch-all{min-height:56px;padding:10px 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.branch-all .ic{width:24px;height:24px}
+@media(max-width:900px){.branch-bar{top:calc(67px + 148px)}}
+@media(max-width:760px){.branch-bar{position:static}.branch-in{padding:9px 12px;gap:9px}.branch-now{flex:1 1 100%}.branch-now b{font-size:17px}.branch-now span{display:none}.branch-chips{flex:1 1 100%}.branch-chip{flex:1 1 140px;min-width:0;justify-content:center;text-align:center;overflow-wrap:anywhere;font-size:15px;padding:8px 10px}.branch-add,.branch-all{flex:1;justify-content:center}}
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.branch-card{border:3px solid var(--line);border-radius:21px;padding:17px;background:var(--surface2)}
+.branch-card.on{border-color:var(--gold);background:var(--green-bg)}
+.branch-card h4{margin:0 0 2px;font-size:20px;display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+.branch-card h4 .ic{color:var(--brand2);flex:none}
+.branch-card .meta{color:var(--muted);font-weight:700;margin:0 0 10px}
+.branch-lines{display:grid;gap:6px;font-weight:700}
+.branch-lines div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.branch-lines b{text-align:end}
+.branch-bar-mini{height:12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.branch-bar-mini i{display:block;height:100%;background:var(--brand2);border-radius:999px}
+.branch-card.best .branch-bar-mini i{background:var(--gold)}
+.staff-row{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:16px;padding:12px 14px;flex-wrap:wrap}
+.staff-row .grow{flex:1;min-width:160px}
+.staff-row b{display:block;font-size:17px}
+.staff-row small{color:var(--muted);font-weight:700}
+.check-row{display:flex;gap:11px;align-items:flex-start;font-weight:800;background:var(--surface2);border-radius:15px;padding:13px 15px}
+.check-row input{width:26px;height:26px;flex:none;margin-top:1px}
 </style>
 </head>
 <body>
@@ -646,6 +687,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></symbol>
+<symbol id="i-addshop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v10h13V10"/><path d="M2 6l1.4-3h12.2L17 6c0 1.8-1.4 3-3.1 3-1.6 0-2.8-1-4.4-1s-2.8 1-4.4 1C3.4 9 2 7.8 2 6Z"/><path d="M7 20v-4h4v4"/><circle cx="18.5" cy="17.5" r="4.5" fill="currentColor" stroke="none"/><path d="M18.5 15.2v4.6M16.2 17.5h4.6" stroke="#f2b705" stroke-width="2"/></symbol>
 <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M4 20c.6-3.4 3-5.2 6-5.2 1.6 0 3 .5 4 1.5M18.5 14v6M15.5 17h6"/></symbol>
 </defs></svg>
 
@@ -752,10 +794,23 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <button type="button" data-app-tab="debts" class=""><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="tabDebts">Debts</span></button>
 <button type="button" data-app-tab="damage" class=""><svg class="ic"><use href="#i-damage"/></svg><span data-i18n="tabDamage">Damage</span></button>
 <button type="button" data-app-tab="hotel" class=""><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="navHotel">Hotel</span></button>
+<button type="button" data-app-tab="shops" class=""><svg class="ic"><use href="#i-addshop"/></svg><span data-i18n="tabShops">My Shops</span></button>
 <button type="button" data-app-tab="owners" class=""><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="tabCommunity">Community</span></button>
 <button type="button" data-app-tab="more" class=""><svg class="ic"><use href="#i-help"/></svg><span data-i18n="tabAbout">About us</span></button>
 </nav>
 
+<!-- MANY SHOPS: switch branch, All Shops combined, Add Shop -->
+<div class="branch-bar" id="branchBar">
+  <div class="wrap branch-in">
+    <div class="branch-now">
+      <span class="b-ic"><svg class="ic"><use href="#i-shop"/></svg></span>
+      <div><small data-i18n="branchNowShowing">Now showing</small><b id="branchNowName">My Shop</b><span id="branchNowMeta"></span></div>
+    </div>
+    <div class="branch-chips" id="branchChips" role="group" aria-label="Switch shop or hotel branch"></div>
+    <button class="branch-all" id="branchAllBtn" type="button"><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="branchAllShops">All Shops</span></button>
+    <button class="branch-add" id="branchAddBtn" type="button"><svg class="ic"><use href="#i-addshop"/></svg><span data-i18n="branchAddShop">Add Shop</span></button>
+  </div>
+</div>
 
 <main id="top">
 <!-- INSIDE THE APP: business first. Explanation lives in About Us. -->
@@ -833,6 +888,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
     <h2><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="reportsDays">Reports / Days</span></h2>
     <p class="hint" data-i18n="reportsIntro">Yesterday, last 7 days, last 30 days, any date you choose — and compare two days. Sales, profit, stock and debt for every day you close.</p>
     <span class="demo-badge" style="display:inline-block;margin-bottom:14px" data-i18n="demoBadge">Demo business — edit everything</span>
+    <p class="hint" id="reportBranchLine" style="font-weight:800"></p>
     <div class="seg" role="group" aria-label="Report period">
       <button type="button" data-report-view="yesterday" class="on"><span data-i18n="repYesterday">Yesterday</span></button>
       <button type="button" data-report-view="week"><span data-i18n="repWeek">Last 7 days</span></button>
@@ -876,6 +932,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
       <button type="button" data-pay="transfer"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="payTransfer">Transfer</span></button>
       <button type="button" data-pay="debt"><svg class="ic"><use href="#i-debt"/></svg><span data-i18n="payDebt">Debt</span></button>
     </div>
+    <div class="field" style="margin-bottom:12px"><label for="sellStaff" data-i18n="staffSelling">Staff selling now (recorded with every sale)</label><select id="sellStaff"></select></div>
     <div class="field" style="margin-bottom:16px"><label for="customerName" data-i18n="customerName">Customer name (needed for debt)</label><input id="customerName" type="text" placeholder="e.g. Mama Ngozi"></div>
     <div class="sell-grid" id="appSellGrid"></div>
     <div class="totals">
@@ -1016,6 +1073,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
         <div class="field"><label for="guestName" data-i18n="guestName">Guest name</label><input id="guestName" type="text" required placeholder="e.g. Mr Ade"></div>
         <div class="field"><label for="guestRoom" data-i18n="room">Room</label><select id="guestRoom"></select></div>
         <div class="field"><label for="guestPaid"><span data-i18n="amountPaid">Amount paid</span> (<span class="curCode">NGN</span>)</label><input id="guestPaid" type="number" step="any" inputmode="decimal" min="0" placeholder="0"></div>
+        <div class="field"><label for="hotelStaff" data-i18n="staffReception">Reception staff on duty</label><select id="hotelStaff"></select></div>
         <div class="field"><label data-i18n="keyGiven">Key given?</label><button class="toggle-btn on" id="keyToggle" type="button" aria-pressed="true">🔑 <span data-i18n="yesKey">Yes, key given</span></button></div>
       </div><div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-key"/></svg><span data-i18n="checkInBtn">Check in + record payment</span></button></div></form>
       <div class="app-actions">
@@ -1038,6 +1096,82 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
   </div>
 </div>
 
+
+
+<!-- MY SHOPS / HOTEL BRANCHES: add, switch, staff, transfer, All Shops -->
+<div class="app-panel" id="panel-shops">
+  <div class="app-card">
+    <h2><svg class="ic"><use href="#i-addshop"/></svg><span data-i18n="myShopsH">My Shops &amp; Hotel Branches</span></h2>
+    <p class="hint" data-i18n="myShopsSub">Owner with more than one shop or hotel? Add each one here. Every shop keeps its own goods, stock, sales, cash, debts, damage, staff and reports — switch above and everything for that shop appears. All Shops shows every branch together so you can compare them.</p>
+    <div class="app-actions" style="margin-top:0">
+      <button class="btn btn-gold" type="button" id="addShopBtn2"><svg class="ic"><use href="#i-addshop"/></svg><span data-i18n="branchAddShop">Add Shop</span></button>
+      <button class="btn btn-brand" type="button" id="addHotelBtn"><svg class="ic"><use href="#i-hotel"/></svg><span data-i18n="branchAddHotel">Add Hotel Branch</span></button>
+    </div>
+  </div>
+
+  <div class="app-card" id="allShopsCard">
+    <h3><svg class="ic"><use href="#i-scale"/></svg><span data-i18n="allShopsH">All Shops together — owner combined view</span></h3>
+    <p class="hint" data-i18n="allShopsSub">Today across every shop and hotel branch. Tap Open on a branch to see its full Today, Sell, Stock, Cash, Debts, Damage, Hotel and Reports.</p>
+    <div class="truth-grid" id="allShopsTotals"></div>
+    <div class="branch-grid" id="branchCards"></div>
+    <h3 style="font-size:18px;margin-top:20px"><svg class="ic"><use href="#i-profit"/></svg><span data-i18n="allShopsWeek">All shops — last 7 days together</span></h3>
+    <div class="report-lines" id="branchWeek"></div>
+    <h3 style="font-size:18px;margin-top:20px"><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="allShopsAttention">Needs attention in any branch</span></h3>
+    <ul class="attn-list" id="branchAlerts"></ul>
+  </div>
+
+  <div class="app-grid">
+    <div class="app-card" id="branchFormCard">
+      <h3><svg class="ic"><use href="#i-addshop"/></svg><span id="branchFormTitle">Add another shop</span></h3>
+      <p class="hint" data-i18n="branchFormSub">Name it the way you call it — for example “Branch 2 — Market Road”. Its goods, sales, cash, debts, damage, staff and reports start separate from your other shops.</p>
+      <form id="branchForm"><div class="form-grid">
+        <div class="field full"><label for="brName" data-i18n="branchName">Shop / hotel name</label><input id="brName" type="text" required placeholder="e.g. Branch 2 — Market Road"></div>
+        <div class="field"><label for="brType" data-i18n="branchType">Type</label><select id="brType">
+          <option value="shop">Shop</option><option value="hotel">Hotel</option><option value="both">Shop + Hotel</option></select></div>
+        <div class="field"><label for="brLocation" data-i18n="branchLocation">Location / address</label><input id="brLocation" type="text" placeholder="e.g. Market Road"></div>
+        <div class="field"><label for="brManager" data-i18n="branchManager">Manager name</label><input id="brManager" type="text" placeholder="e.g. Adaeze"></div>
+        <div class="field"><label for="brPhone" data-i18n="branchPhone">Manager phone</label><input id="brPhone" type="text" inputmode="tel" placeholder="e.g. 0803 000 0000"></div>
+        <div class="field full"><label class="check-row"><input id="brCopy" type="checkbox"><span data-i18n="branchCopy">Copy goods, prices &amp; room types from the shop I am in now (stock starts at 0, rooms empty)</span></label></div>
+      </div>
+      <div class="app-actions">
+        <button class="btn btn-gold" type="submit" id="branchSubmit"><svg class="ic"><use href="#i-addshop"/></svg><span>Add this shop</span></button>
+        <button class="mini-btn" type="button" id="branchCancelEdit" hidden>Cancel edit</button>
+      </div></form>
+      <p class="comm-status" id="branchStatus" role="status"></p>
+    </div>
+
+    <div class="app-card" id="staffCard">
+      <h3><svg class="ic"><use href="#i-people"/></svg><span data-i18n="staffH">Staff in this shop</span> — <span id="staffBranchName"></span></h3>
+      <p class="hint" data-i18n="staffSub">Record every staff member in this shop. Mark who is on duty — their name is recorded with every sale and hotel check-in, so cash truth shows who was working.</p>
+      <form id="staffForm"><div class="form-grid">
+        <div class="field"><label for="stName" data-i18n="staffName">Staff name</label><input id="stName" type="text" required placeholder="e.g. Adaeze O."></div>
+        <div class="field"><label for="stRole" data-i18n="staffRole">Work / role</label><select id="stRole">
+          <option>Sales</option><option>Cashier</option><option>Manager</option><option>Storekeeper</option><option>Reception</option><option>Housekeeping</option></select></div>
+        <div class="field"><label for="stPhone" data-i18n="staffPhone">Phone</label><input id="stPhone" type="text" inputmode="tel" placeholder="e.g. 0803 000 0000"></div>
+        <div class="field"><label for="stShift" data-i18n="staffShift">Shift</label><select id="stShift">
+          <option>Morning</option><option>Afternoon</option><option>Night</option><option>Full day</option></select></div>
+      </div>
+      <div class="app-actions"><button class="btn btn-brand" type="submit" id="staffSubmit"><svg class="ic"><use href="#i-userplus"/></svg><span>Add staff</span></button>
+      <button class="mini-btn" type="button" id="staffCancelEdit" hidden>Cancel edit</button></div></form>
+      <p class="comm-status" id="staffStatus" role="status"></p>
+      <div class="conv-list" id="staffList" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div class="app-card" id="transferCard">
+    <h3><svg class="ic"><use href="#i-box"/></svg><span data-i18n="transferH">Transfer stock between shops</span></h3>
+    <p class="hint" data-i18n="transferSub">Move goods from one of your shops to another. Stock reduces in the sending shop and increases in the receiving shop, and both shops record it in Today's activity.</p>
+    <form id="transferForm"><div class="form-grid">
+      <div class="field"><label for="trFrom" data-i18n="transferFrom">From shop</label><select id="trFrom"></select></div>
+      <div class="field"><label for="trTo" data-i18n="transferTo">To shop</label><select id="trTo"></select></div>
+      <div class="field"><label for="trProduct" data-i18n="transferProduct">Product</label><select id="trProduct"></select></div>
+      <div class="field"><label for="trQty" data-i18n="transferQty">Quantity to move</label><input id="trQty" type="number" step="any" inputmode="numeric" min="1" value="1" required></div>
+    </div>
+    <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="transferBtn">Transfer stock</span></button></div></form>
+    <p class="comm-status" id="transferStatus" role="status"></p>
+    <ul class="activity-list" id="transferList" style="margin-top:14px"></ul>
+  </div>
+</div>
 
 <!-- OWNERS COMMUNITY: chat, friends, meetings, AI price help -->
 <div class="app-panel" id="panel-owners">
@@ -1193,6 +1327,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
         <button type="button" class="chip" data-ai-q="Best plan for my hotel" data-i18n="chipHotelPlan">Hotel plan</button>
         <button type="button" class="chip" data-ai-q="What is the seasonal demand now and what should I prepare?" data-i18n="chipSeasonal">Seasonal demand</button>
         <button type="button" class="chip" data-ai-q="How do I compare supplier prices well?" data-i18n="compareSupplierH">Compare supplier prices</button>
+        <button type="button" class="chip" data-ai-q="Compare my shops — which branch is doing best?" data-i18n="chipCompareShops">Compare my shops</button>
         <button type="button" class="chip" data-ai-q="Market trend — what should I watch this month?" data-i18n="chipMarketTrend">Market trend this month</button>
       </div>
       <div class="chat-log" id="aiLog" aria-live="polite"></div>
@@ -1211,7 +1346,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <div class="wrap" style="padding-top:26px">
   <div class="sec-head" style="margin-bottom:0">
     <h2 data-i18n="aboutH">About us — understand how the app works</h2>
-    <p data-i18n="aboutP">Everything about Sales Monitor AI is here: photos, video explanation, shop and hotel details, comparison, settings and questions. Your business tabs are Today, Reports / Days, Sell, New Goods, Stock, Cash Close, Debts, Damage, Hotel and Community — where owners chat, add friends, connect Facebook and other social media to find friends who also have the app, organise meetings, check Market Trends and AI Business Health, and ask the AI about price increases and the best business plan.</p>
+    <p data-i18n="aboutP">Everything about Sales Monitor AI is here: photos, video explanation, shop and hotel details, comparison, settings and questions. Owners with more than one shop or hotel tap Add Shop to include every branch — each with its own goods, sales, cash, debts, damage, staff and reports, plus an All Shops view to compare branches and transfer stock between them. Your business tabs are Today, Reports / Days, Sell, New Goods, Stock, Cash Close, Debts, Damage, Hotel, My Shops and Community — where owners chat, add friends, connect Facebook and other social media to find friends who also have the app, organise meetings, check Market Trends and AI Business Health, and ask the AI about price increases and the best business plan.</p>
   </div>
 </div>
 
@@ -2432,6 +2567,9 @@ $("#voiceStop").addEventListener("click",function(){if("speechSynthesis" in wind
 
 /* ---------- inside-app business (Today / Sell / Goods / Hotel) ---------- */
 var APP_STATE=null, appTab="today", payMethod="cash", keyGiven=true, uidSeq=100, navHistory=[];
+/* Many shops: BRANCHES holds every shop/hotel branch state; APP_STATE is
+   the branch now showing, so every tab works on that branch alone. */
+var BRANCHES=[], activeBranchId=null, BRANCH_TRANSFERS=[];
 function uid(){return ++uidSeq}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function demoState(){
@@ -2440,11 +2578,12 @@ function demoState(){
   var types=["Standard","Deluxe","Standard","Deluxe","Family","Standard"];
   var rooms=prof.rooms.map(function(r,i){return{id:uid(),no:String(101+i),type:types[i],price:r[0],guest:r[1],paid:r[1]?r[0]:0,key:!!r[1]}});
   var st={goods:goods,sales:[],debts:[],damages:[],activity:[],cash:null,rooms:rooms,
-    hotelPays:[],recordedGuests:2,peopleEntered:3,countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:false,yesterday:null,history:[]};
+    hotelPays:[],recordedGuests:2,peopleEntered:3,countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:false,yesterday:null,history:[],
+    branchId:"b"+uid(),branchName:"My Shop & Hotel",branchType:"both",location:"",manager:"",managerPhone:"",staff:[],onDutyStaffId:null};
   st.history=makeDemoHistory();st.yesterday=st.history[st.history.length-1];
   return st;
 }
-function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[],countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:true}}
+function emptyState(){return{goods:[],sales:[],debts:[],damages:[],activity:[],cash:null,rooms:[],hotelPays:[],recordedGuests:0,peopleEntered:0,yesterday:null,history:[],countryCode:selectedCountry.code,currencyCode:currencyCode,scaleV:2,userEdited:true,branchId:"b"+uid(),branchName:"My Business",branchType:"both",location:"",manager:"",managerPhone:"",staff:[],onDutyStaffId:null}}
 function logAct(icon,text,amount){APP_STATE.activity.unshift({icon:icon,text:text,amount:amount||null});APP_STATE.activity=APP_STATE.activity.slice(0,14)}
 function saleTotal(){return APP_STATE.sales.reduce(function(a,s){return a+s.price},0)}
 function saleProfit(){return APP_STATE.sales.reduce(function(a,s){return a+(s.price-s.cost)},0)}
@@ -2470,17 +2609,17 @@ function showAppTab(name,fromBack){
   if(!fromBack&&appTab&&appTab!==name){navHistory.push(appTab);if(navHistory.length>30)navHistory.shift()}
   appTab=name;
   if(name==="owners"&&typeof showCommView==="function")showCommView("chats");
-  ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
+  ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","shops","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
   $$("[data-app-tab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-app-tab")===name)});
   window.scrollTo({top:0});
 }
 function recordSale(g,pay,customer,quiet){
   if(g.qty<=0)return false;
   g.qty--;
-  var s={id:uid(),goodsId:g.id,name:g.name,price:g.price,cost:g.cost,pay:pay,customer:customer||""};
+  var s={id:uid(),goodsId:g.id,name:g.name,price:g.price,cost:g.cost,pay:pay,customer:customer||"",staff:(typeof onDutyStaffName==="function"?onDutyStaffName():"")};
   if(pay==="debt"){var d={id:uid(),customer:customer||"Customer",amount:g.price,note:g.name,paid:false};APP_STATE.debts.unshift(d);s.debtId=d.id}
   APP_STATE.sales.unshift(s);
-  if(!quiet)logAct("#i-cash","Sold "+g.name+" ("+pay+(customer?" · "+customer:"")+")",g.price);
+  if(!quiet)logAct("#i-cash","Sold "+g.name+" ("+pay+(customer?" · "+customer:"")+(s.staff?" · staff "+s.staff:"")+")",g.price);
   return true;
 }
 function renderApp(){
@@ -2529,7 +2668,7 @@ function renderApp(){
   $("#appMoneyExpected").textContent=fmt(saleTotal());
   $("#appProfit").textContent=fmt(saleProfit());
   $("#salesList").innerHTML=APP_STATE.sales.length?APP_STATE.sales.slice(0,10).map(function(s){
-    return'<li><svg class="ic"><use href="#i-cash"/></svg><span>'+esc(s.name)+" · "+esc(s.pay)+(s.customer?" · "+esc(s.customer):"")+"</span><b>"+fmt(s.price)+"</b></li>"}).join("")
+    return'<li><svg class="ic"><use href="#i-cash"/></svg><span>'+esc(s.name)+" · "+esc(s.pay)+(s.customer?" · "+esc(s.customer):"")+(s.staff?" · staff "+esc(s.staff):"")+"</span><b>"+fmt(s.price)+"</b></li>"}).join("")
     :'<li><svg class="ic"><use href="#i-shop"/></svg><span>'+L("No sales yet today.","Enweghị ire taa.")+'</span></li>';
   var cr=$("#appCashResult");
   if(APP_STATE.cash){var c=APP_STATE.cash;
@@ -2563,7 +2702,7 @@ function renderApp(){
     (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">'+L("Remind","Chetaara")+'</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">'+L("Mark paid","Kaa a kwụrụ")+'</button></span>')+"</li>"}).join("")
     :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("Nobody owes you. Good.","Ọ dịghị onye ji gị ụgwọ. Ọ dị mma.")+'</span></li>';
   /* Hotel */
-  $("#hotelSummaryLine").textContent=flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+L(" rooms occupied · "," ọnụ ụlọ nwere mmadụ · ")+fmt(hotelMoney())+L(" today"," taa");
+  $("#hotelSummaryLine").textContent=(APP_STATE.branchName?APP_STATE.branchName+" · ":"")+flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+L(" rooms occupied · "," ọnụ ụlọ nwere mmadụ · ")+fmt(hotelMoney())+L(" today"," taa");
   $("#hRooms").textContent=occupied()+" / "+APP_STATE.rooms.length;
   $("#hRoomsSub").textContent=(APP_STATE.rooms.length-occupied())+L(" rooms empty"," ọnụ ụlọ tọgbọ chakoo");
   $("#hGuests").textContent=APP_STATE.recordedGuests;
@@ -2584,6 +2723,7 @@ function renderApp(){
     '<div class="app-actions">'+(r.guest?'<button class="mini-btn" type="button" data-checkout="'+r.id+'">'+L("Check out","Pụọ")+'</button>':"")+
     '<button class="mini-btn danger" type="button" data-del-room="'+r.id+'">'+L("Delete","Hichapụ")+'</button></div></div>'}).join("")
     :'<p class="hint">'+L("No rooms yet — add your first room above.","Enweghị ọnụ ụlọ ọ bụla — tinye ọnụ ụlọ mbụ gị n'elu.")+'</p>';
+  if(typeof renderBranches==="function")renderBranches();
   if(typeof renderHealth==="function")renderHealth();
   if(typeof renderPriceWatch==="function")renderPriceWatch();
   if(typeof updateAboutNumbers==="function")updateAboutNumbers();
@@ -2593,16 +2733,30 @@ function renderApp(){
 function appReportText(){
   var biz=$("#bizName").value||"My business";
   return biz+" — "+countryName(selectedCountry.code)+" ("+currencyCode+")\n"+
+    "Branch: "+(APP_STATE.branchName||biz)+" ("+branchTypeLabel(APP_STATE.branchType)+")"+(APP_STATE.location?", "+APP_STATE.location:"")+"\n"+
+    "Staff on duty: "+(onDutyStaffName()||"not recorded")+" · Staff recorded in this branch: "+(APP_STATE.staff||[]).length+"\n"+
     "Goods entered (cost): "+fmt(enteredValue())+"\nStock now (cost): "+fmt(stockValue())+"\n"+
     "Sold today: "+fmt(saleTotal())+" in "+APP_STATE.sales.length+" sales\nOwner profit: "+fmt(saleProfit())+"\n"+
     "Cash expected: "+fmt(cashExpected())+(APP_STATE.cash?", counted: "+fmt(APP_STATE.cash.counted):", not closed yet")+"\n"+
     "Debt owed: "+fmt(debtOwed())+"\nDamage at cost: "+fmt(damageValue())+"\n"+
     "Hotel: "+occupied()+"/"+APP_STATE.rooms.length+" rooms, "+fmt(hotelMoney())+" received, "+APP_STATE.recordedGuests+" recorded guests, "+APP_STATE.peopleEntered+" people entered\n"+
-    "Needs attention: "+(appAlerts().join(" ")||"Nothing — everything matches.");
+    "Needs attention: "+(appAlerts().join(" ")||"Nothing — everything matches.")+
+    (BRANCHES.length>1?"\n\nALL SHOPS TODAY:\n"+BRANCHES.map(function(b){var bt=branchTotals(b);return "• "+b.branchName+": sales "+fmt(bt.sales)+", profit "+fmt(bt.profit)+", hotel "+fmt(bt.hotelMoney)+", debt owed "+fmt(bt.debt)+", "+bt.alerts+" to check"}).join("\n"):"");
+}
+function demoStaffNames(){
+  var names=[];
+  try{var rows=OWNER_NAMES[regionKey()]||OWNER_NAMES.NG;names=rows.map(function(r){return r[0]})}catch(e){}
+  while(names.length<6)names.push("Staff "+(names.length+1));
+  return names;
 }
 function seedDemo(){
   APP_STATE=demoState();
-  var prof=profileFor(),g=APP_STATE.goods;
+  var prof=profileFor(),g=APP_STATE.goods,names=demoStaffNames();
+  APP_STATE.branchName="My Shop & Hotel";APP_STATE.branchType="both";APP_STATE.location=L("Main branch","Alaka isi");
+  APP_STATE.staff=[{id:uid(),name:names[0],role:"Sales",phone:"",shift:"Morning"},
+    {id:uid(),name:names[3],role:"Cashier",phone:"",shift:"Full day"},
+    {id:uid(),name:names[2],role:"Reception",phone:"",shift:"Night"}];
+  APP_STATE.onDutyStaffId=APP_STATE.staff[0].id;
   recordSale(g[0],"cash","",true);recordSale(g[0],"cash","",true);
   recordSale(g[2],"transfer","",true);
   recordSale(g[5],"debt",prof.debtCustomer,true);
@@ -2612,6 +2766,36 @@ function seedDemo(){
   logAct("#i-cash","Sold "+g[5].name+" (debt · "+prof.debtCustomer+")",g[5].price);
   logAct("#i-cash","Sold "+g[2].name+" (transfer)",g[2].price);
   logAct("#i-cash","Sold "+g[0].name+" × 2 (cash)",g[0].price*2);
+  var main=APP_STATE;
+  /* Second demo branch: a shop with its own goods, sales, cash and staff,
+     so All Shops comparison works at once. Add your real shops with
+     the Add Shop button; Clear demo removes every demo branch. */
+  var b2=demoState();
+  b2.branchName=L("Branch 2 Shop","Ụlọ Ahịa Alaka 2");b2.branchType="shop";b2.location=L("Market Road","Ụzọ Ahịa");
+  b2.rooms=[];b2.recordedGuests=0;b2.peopleEntered=0;
+  b2.goods.forEach(function(x){x.qty=Math.max(2,Math.round(x.qty*0.6));x.enteredQty=x.qty});
+  b2.staff=[{id:uid(),name:names[4],role:"Sales",phone:"",shift:"Morning"},
+    {id:uid(),name:names[1],role:"Manager",phone:"",shift:"Full day"}];
+  b2.onDutyStaffId=b2.staff[0].id;b2.manager=names[1];
+  APP_STATE=b2;
+  recordSale(b2.goods[1],"cash","",true);recordSale(b2.goods[1],"cash","",true);recordSale(b2.goods[0],"cash","",true);
+  recordSale(b2.goods[3],"transfer","",true);
+  b2.cash={counted:Math.max(0,cashExpected()-prof.short),expected:cashExpected()};
+  logAct("#i-cash","Cash closing counted — "+b2.branchName,b2.cash.counted);
+  logAct("#i-cash","Sold "+b2.goods[0].name+" (cash)",b2.goods[0].price);
+  /* Third demo branch: a hotel branch with its own rooms, guests, staff. */
+  var b3=demoState();
+  b3.branchName=L("Branch Hotel","Họtẹl Alaka");b3.branchType="hotel";b3.location=L("Station Road","Ụzọ ọdụ ụgbọ");
+  b3.goods=[];b3.sales=[];b3.debts=[];b3.damages=[];
+  b3.staff=[{id:uid(),name:names[5],role:"Reception",phone:"",shift:"Night"},
+    {id:uid(),name:names[2],role:"Housekeeping",phone:"",shift:"Morning"}];
+  b3.onDutyStaffId=b3.staff[0].id;
+  APP_STATE=b3;
+  logAct("#i-hotel","Room 102 checked in — "+b3.rooms[1].guest,b3.rooms[1].paid);
+  logAct("#i-hotel","Room 101 checked in — "+b3.rooms[0].guest,b3.rooms[0].paid);
+  APP_STATE=main;
+  BRANCHES=[main,b2,b3];activeBranchId=main.branchId;BRANCH_TRANSFERS=[];
+  var bn=$("#bizName");if(bn)bn.value=main.branchName;
 }
 function resetAiAndWatch(){
   /* Ask AI chat and Price Watch never carry amounts, supplier prices or
@@ -2643,11 +2827,426 @@ function maybeReseedForCountry(){
     resetCommunityForCountry();
     sold=0;expected=0;profit=0;guests=0;entered=0;lastCash=null;
     if(!APP_STATE.userEdited){seedDemo()}
-    else{APP_STATE.countryCode=selectedCountry.code;APP_STATE.currencyCode=currencyCode;APP_STATE.scaleV=2}
+    else{BRANCHES.forEach(function(b){b.countryCode=selectedCountry.code;b.currencyCode=currencyCode;b.scaleV=2});APP_STATE.countryCode=selectedCountry.code;APP_STATE.currencyCode=currencyCode;APP_STATE.scaleV=2}
   }
   renderApp();
   if(typeof renderCommunity==="function")renderCommunity();
 }
+
+/* ---------- many shops / hotel branches ----------
+   Each branch is a full business state (goods, stock, sales, cash,
+   debts, damage, rooms, staff, history). APP_STATE points at the
+   branch now showing, so Today/Sell/Stock/Cash/Debts/Damage/Hotel/
+   Reports always show that branch alone. All Shops combines them. */
+var editingBranchId=null, editingStaffId=null;
+function branchTypeLabel(type){
+  return type==="hotel"?L("Hotel","Họtẹl"):type==="shop"?L("Shop","Ụlọ ahịa"):L("Shop + Hotel","Ụlọ ahịa + Họtẹl");
+}
+function branchIcon(type){return type==="hotel"?"#i-hotel":"#i-shop"}
+function ensureBranchFields(st){
+  if(!st)return st;
+  st.goods=st.goods||[];st.sales=st.sales||[];st.debts=st.debts||[];st.damages=st.damages||[];
+  st.activity=st.activity||[];st.rooms=st.rooms||[];st.hotelPays=st.hotelPays||[];st.history=st.history||[];
+  st.staff=st.staff||[];
+  if(!st.branchId)st.branchId="b"+uid();
+  if(!st.branchName)st.branchName="My Business";
+  if(!st.branchType)st.branchType=st.rooms.length&&!st.goods.length?"hotel":"both";
+  if(st.location==null)st.location="";
+  if(st.manager==null)st.manager="";
+  if(st.managerPhone==null)st.managerPhone="";
+  if(st.onDutyStaffId==null&&st.staff.length)st.onDutyStaffId=st.staff[0].id;
+  return st;
+}
+function branchById(id){return BRANCHES.filter(function(b){return String(b.branchId)===String(id)})[0]||null}
+function onDutyStaff(st){
+  st=st||APP_STATE;if(!st||!st.staff)return null;
+  return st.staff.filter(function(x){return String(x.id)===String(st.onDutyStaffId)})[0]||st.staff[0]||null;
+}
+function onDutyStaffName(st){var x=onDutyStaff(st);return x?x.name:""}
+function logActTo(st,icon,text,amount){
+  st.activity=st.activity||[];
+  st.activity.unshift({icon:icon,text:text,amount:amount||null});
+  st.activity=st.activity.slice(0,14);
+}
+function branchTotals(st){
+  ensureBranchFields(st);
+  var sales=st.sales.reduce(function(a,x){return a+x.price},0);
+  var profit=st.sales.reduce(function(a,x){return a+(x.price-x.cost)},0);
+  var cashExp=st.sales.filter(function(x){return x.pay==="cash"}).reduce(function(a,x){return a+x.price},0);
+  var debt=st.debts.filter(function(d){return !d.paid}).reduce(function(a,d){return a+d.amount},0);
+  var damage=st.damages.reduce(function(a,d){return a+d.qty*d.cost},0);
+  var stock=st.goods.reduce(function(a,g){return a+g.qty*g.cost},0);
+  var entered=st.goods.reduce(function(a,g){return a+(g.enteredQty||0)*g.cost},0);
+  var hotel=st.hotelPays.reduce(function(a,n){return a+n},0)+st.rooms.reduce(function(a,r){return a+(r.guest?r.paid:0)},0);
+  var occ=st.rooms.filter(function(r){return r.guest}).length;
+  var low=st.goods.filter(function(g){return g.qty<=2}).length;
+  return{sales:sales,profit:profit,cashExp:cashExp,debt:debt,damage:damage,stock:stock,entered:entered,
+    hotelMoney:hotel,occupied:occ,rooms:st.rooms.length,low:low,money:sales+hotel,
+    salesCount:st.sales.length,staffCount:st.staff.length,alerts:branchAlerts(st).length};
+}
+function branchAlerts(st){
+  ensureBranchFields(st);
+  var out=[];
+  if(st.peopleEntered>st.recordedGuests)out.push((st.peopleEntered-st.recordedGuests)+L(" possible unrecorded hotel guest(s) — "," ọbịa họtẹl a na-edekọghị nwere ike ịdị — ")+st.peopleEntered+L(" entered, "," batara, ")+st.recordedGuests+L(" recorded."," e dekọrọ."));
+  if(st.cash&&st.cash.counted<st.cash.expected)out.push(L("Cash short by ","Ego dị mkpụmkpụ site na ")+fmt(st.cash.expected-st.cash.counted)+L(" — counted "," — a gụrụ ")+fmt(st.cash.counted)+L(", expected ",", a tụrụ anya ")+fmt(st.cash.expected)+".");
+  if(st.cash&&st.cash.counted>st.cash.expected)out.push(L("Extra cash of ","Ego ọzọ nke ")+fmt(st.cash.counted-st.cash.expected)+L(" — check for unrecorded sales."," — lelee ire e dekọghị."));
+  st.rooms.forEach(function(r){
+    if(r.guest&&r.paid<r.price)out.push(L("Room ","Ụlọ ")+r.no+" ("+r.guest+") "+L("paid ","kwụrụ ")+fmt(r.paid)+L(" of "," nke ")+fmt(r.price)+".");
+    if(r.guest&&!r.key)out.push(L("Room ","Ụlọ ")+r.no+" ("+r.guest+L(") has no key recorded.",") enweghị igodo e dekọrọ."));
+  });
+  st.goods.forEach(function(g){if(g.qty<=2)out.push(g.name+L(" is low — only "," dị ala — naanị ")+g.qty+L(" left."," fọdụrụ."))});
+  var debt=st.debts.filter(function(d){return !d.paid}).reduce(function(a,d){return a+d.amount},0);
+  if(debt>0)out.push(L("Debt owed to you: ","Ụgwọ a ji gị: ")+fmt(debt)+".");
+  var dmg=st.damages.reduce(function(a,d){return a+d.qty*d.cost},0);
+  if(dmg>0)out.push(L("Damage today: ","Mmebi taa: ")+fmt(dmg)+L(" at cost."," na ọnụ ahịa ịzụta."));
+  if(!st.staff.length)out.push(L("No staff recorded in this branch yet — add them in My Shops.","Enwebeghị ndị ọrụ e dekọrọ na alaka a — tinye ha na Ụlọ Ahịa M."));
+  return out;
+}
+function switchBranch(id,gotoTab){
+  var b=branchById(id);if(!b)return;
+  APP_STATE=ensureBranchFields(b);activeBranchId=b.branchId;
+  var bn=$("#bizName");if(bn)bn.value=b.branchName;
+  var cc=$("#appCashCounted");if(cc)cc.value="";
+  var ss=$("#stockSearch");if(ss)ss.value="";
+  var bl=$("#appBarcodeLabel");if(bl)bl.hidden=true;
+  if(typeof STOCK_CHECK!=="undefined"&&STOCK_CHECK){STOCK_CHECK.items=[];STOCK_CHECK.photo=null;var box=$("#stockCheckBox");if(box)box.hidden=true}
+  pendingDamagePhoto=null;
+  renderApp();
+  if(gotoTab)showAppTab(gotoTab);
+  if(typeof saveState==="function")saveState();
+}
+function staffOptionsHtml(st){
+  if(!st.staff.length)return '<option value="">'+L("No staff recorded — add staff in My Shops","Enweghị ndị ọrụ e dekọrọ — tinye ndị ọrụ na Ụlọ Ahịa M")+'</option>';
+  var duty=onDutyStaff(st);
+  return st.staff.map(function(x){
+    return '<option value="'+x.id+'"'+(duty&&String(x.id)===String(duty.id)?" selected":"")+'>'+esc(x.name)+" — "+esc(x.role||"Staff")+(x.shift?" · "+esc(x.shift):"")+"</option>";
+  }).join("");
+}
+function renderBranches(){
+  if(!APP_STATE||!$("#branchChips"))return;
+  ensureBranchFields(APP_STATE);
+  if(!BRANCHES.length)BRANCHES=[APP_STATE];
+  BRANCHES.forEach(ensureBranchFields);
+  if(BRANCHES.indexOf(APP_STATE)===-1)BRANCHES.push(APP_STATE);
+  activeBranchId=APP_STATE.branchId;
+  var totals=BRANCHES.map(branchTotals);
+  var all={sales:0,profit:0,money:0,debt:0,damage:0,stock:0,hotelMoney:0,alerts:0,staff:0};
+  totals.forEach(function(bt,i){all.sales+=bt.sales;all.profit+=bt.profit;all.money+=bt.money;all.debt+=bt.debt;
+    all.damage+=bt.damage;all.stock+=bt.stock;all.hotelMoney+=bt.hotelMoney;all.alerts+=bt.alerts;all.staff+=bt.staffCount});
+  /* branch bar */
+  $("#branchNowName").textContent=APP_STATE.branchName;
+  $("#branchNowMeta").textContent=branchTypeLabel(APP_STATE.branchType)
+    +(APP_STATE.location?" · "+APP_STATE.location:"")
+    +" · "+BRANCHES.length+" "+L(BRANCHES.length===1?"branch":"branches",BRANCHES.length===1?"alaka":"alaka")
+    +" · "+L("sales today ","ire taa ")+fmt(branchTotals(APP_STATE).sales)
+    +(onDutyStaffName()?" · "+L("staff on duty: ","onye ọrụ nọ: ")+onDutyStaffName():"");
+  $("#branchChips").innerHTML=BRANCHES.map(function(b,i){
+    var on=b===APP_STATE;
+    return '<button type="button" class="branch-chip'+(on?" on":"")+'" data-switch-branch="'+b.branchId+'" aria-pressed="'+on+'">'
+      +'<svg class="ic"><use href="'+branchIcon(b.branchType)+'"/></svg>'+esc(b.branchName)
+      +' <small>'+fmt(totals[i].money)+'</small></button>';
+  }).join("");
+  var rbl=$("#reportBranchLine");
+  if(rbl)rbl.textContent=L("Reports for: ","Akụkọ maka: ")+APP_STATE.branchName+" ("+branchTypeLabel(APP_STATE.branchType)+"). "
+    +L("Switch shop in the green bar above, or open My Shops → All Shops to compare every branch.","Gbanwee ụlọ ahịa na ahịrị ndụ ndụ dị n'elu, ma ọ bụ mepee Ụlọ Ahịa M → Ụlọ Ahịa Niile iji tụnyere alaka ọ bụla.");
+  /* All Shops totals + compare cards */
+  var tg=$("#allShopsTotals");
+  if(tg)tg.innerHTML=
+    summaryCard("#i-cash",L("All shops sales today","Ire ụlọ ahịa niile taa"),fmt(all.sales),BRANCHES.length+" "+L("branches","alaka")+" · "+L("hotel ","họtẹl ")+fmt(all.hotelMoney))
+    +summaryCard("#i-profit",L("All shops profit today","Uru ụlọ ahịa niile taa"),fmt(all.profit),L("Money that should come: ","Ego kwesịrị ịbịa: ")+fmt(all.money))
+    +summaryCard("#i-box",L("Stock in all shops","Ngwa n'ụlọ ahịa niile"),fmt(all.stock),L("Debt owed: ","Ụgwọ a ji: ")+fmt(all.debt)+" · "+L("damage ","mmebi ")+fmt(all.damage))
+    +summaryCard("#i-alert",L("Needs attention","Chọrọ nlebara anya"),all.alerts?all.alerts+L(" to check"," ịlele"):L("All matching","Ihe niile dabara"),all.staff+" "+L("staff recorded in all branches","ndị ọrụ e dekọrọ n'alaka niile"));
+  var maxMoney=Math.max.apply(null,totals.map(function(x){return x.money}).concat([1]));
+  var bestIdx=0;totals.forEach(function(x,i){if(x.money>totals[bestIdx].money)bestIdx=i});
+  var cards=$("#branchCards");
+  if(cards)cards.innerHTML=BRANCHES.map(function(b,i){
+    var bt=totals[i],on=b===APP_STATE;
+    var cashLine=b.cash?fmt(b.cash.counted)+L(" counted / "," a gụrụ / ")+fmt(b.cash.expected)+L(" expected"," a tụrụ anya")
+      :L("Not closed yet — expected ","Emechibeghị — a tụrụ anya ")+fmt(bt.cashExp);
+    var lines=[[L("Sales today","Ire taa"),fmt(bt.sales)+" ("+bt.salesCount+")"],
+      [L("Owner profit","Uru onye nwe"),fmt(bt.profit)],
+      [L("Cash closing","Mmechi ego"),cashLine],
+      [L("Debt owed","Ụgwọ a ji"),fmt(bt.debt)],
+      [L("Damage at cost","Mmebi na ọnụ ahịa ịzụta"),fmt(bt.damage)],
+      [L("Stock value","Uru ngwa"),fmt(bt.stock)+(bt.low?" · "+bt.low+L(" low"," dị ala"):"")]];
+    if(bt.rooms)lines.push([L("Hotel","Họtẹl"),bt.occupied+"/"+bt.rooms+L(" rooms · "," ọnụ ụlọ · ")+fmt(bt.hotelMoney)]);
+    lines.push([L("Staff","Ndị ọrụ"),bt.staffCount+(onDutyStaffName(b)?" · "+L("on duty: ","nọ: ")+onDutyStaffName(b):"")]);
+    lines.push([L("Needs attention","Chọrọ nlebara anya"),bt.alerts?bt.alerts+L(" item(s)"," ihe"):L("All matching","Ihe niile dabara")]);
+    return '<div class="branch-card'+(on?" on":"")+(i===bestIdx&&BRANCHES.length>1?" best":"")+'">'
+      +'<h4><svg class="ic"><use href="'+branchIcon(b.branchType)+'"/></svg>'+esc(b.branchName)
+      +(on?' <span class="pill gold">'+L("Now showing","Na-egosi ugbu a")+'</span>':"")
+      +(i===bestIdx&&BRANCHES.length>1?' <span class="pill">'+L("Best money today","Ego kacha mma taa")+'</span>':"")+"</h4>"
+      +'<p class="meta">'+esc(branchTypeLabel(b.branchType))+(b.location?" · "+esc(b.location):"")
+      +(b.manager?" · "+L("Manager: ","Onye njikwa: ")+esc(b.manager):"")+"</p>"
+      +'<div class="branch-bar-mini" aria-hidden="true"><i style="width:'+Math.max(3,Math.round(bt.money/maxMoney*100))+'%"></i></div>'
+      +'<p class="meta" style="margin-bottom:8px">'+L("Money today (shop + hotel): ","Ego taa (ụlọ ahịa + họtẹl): ")+"<b>"+fmt(bt.money)+"</b></p>"
+      +'<div class="branch-lines">'+lines.map(function(l){return "<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("")+"</div>"
+      +'<div class="app-actions"><button class="mini-btn" type="button" data-open-branch="'+b.branchId+'">'+L("Open this branch","Mepee alaka a")+'</button>'
+      +'<button class="mini-btn" type="button" data-edit-branch="'+b.branchId+'">'+L("Edit","Dezie")+'</button>'
+      +(BRANCHES.length>1?'<button class="mini-btn danger" type="button" data-del-branch="'+b.branchId+'">'+L("Delete","Hichapụ")+'</button>':"")
+      +"</div></div>";
+  }).join("");
+  /* combined last 7 days */
+  var byDate={};
+  BRANCHES.forEach(function(b){
+    (b.history||[]).forEach(function(e){
+      if(!byDate[e.date])byDate[e.date]={date:e.date,sales:0,profit:0,hotelMoney:0};
+      byDate[e.date].sales+=e.sales||0;byDate[e.date].profit+=e.profit||0;byDate[e.date].hotelMoney+=e.hotelMoney||0;
+    });
+  });
+  var dates=Object.keys(byDate).sort().slice(-7);
+  var wk=$("#branchWeek");
+  if(wk)wk.innerHTML=dates.length?dates.map(function(d){
+      var e=byDate[d];
+      return "<div><span>"+esc(prettyDate(d))+"</span><b>"+L("Sales ","Ire ")+fmt(e.sales)+" · "+L("profit ","uru ")+fmt(e.profit)+" · "+L("hotel ","họtẹl ")+fmt(e.hotelMoney)+"</b></div>";
+    }).join("")+'<div><span>'+L("Today so far (all branches)","Taa ruo ugbu a (alaka niile)")+"</span><b>"+L("Sales ","Ire ")+fmt(all.sales)+" · "+L("profit ","uru ")+fmt(all.profit)+" · "+L("hotel ","họtẹl ")+fmt(all.hotelMoney)+"</b></div>"
+    :"<div><span>"+L("Today so far (all branches)","Taa ruo ugbu a (alaka niile)")+"</span><b>"+fmt(all.money)+"</b></div>";
+  /* combined attention */
+  var alerts=[];
+  BRANCHES.forEach(function(b){branchAlerts(b).forEach(function(a){alerts.push(b.branchName+": "+a)})});
+  var ba=$("#branchAlerts");
+  if(ba)ba.innerHTML=alerts.length?alerts.map(function(a){return '<li><svg class="ic"><use href="#i-alert"/></svg><span>'+esc(a)+"</span></li>"}).join("")
+    :'<li class="ok"><svg class="ic"><use href="#i-check"/></svg><span>'+L("Every branch matches. Honest staff protected.","Alaka ọ bụla dabara. E chekwara ndị ọrụ eziokwu.")+"</span></li>";
+  /* staff of active branch */
+  var sbn=$("#staffBranchName");if(sbn)sbn.textContent=APP_STATE.branchName;
+  var sl=$("#staffList");
+  if(sl){
+    var duty=onDutyStaff(APP_STATE);
+    sl.innerHTML=APP_STATE.staff.length?APP_STATE.staff.map(function(x){
+      var isDuty=duty&&String(x.id)===String(duty.id);
+      var soldBy=APP_STATE.sales.filter(function(sale){return sale.staff===x.name}).length;
+      return '<div class="staff-row"><span class="avatar'+(isDuty?" gold":" soft")+'">'+esc(initials(x.name))+'</span>'
+        +'<div class="grow"><b>'+esc(x.name)+(isDuty?' <span class="pill gold">'+L("On duty now","Nọ ugbu a")+"</span>":"")+"</b>"
+        +"<small>"+esc(x.role||"Staff")+(x.shift?" · "+esc(x.shift):"")+(x.phone?" · "+esc(x.phone):"")
+        +" · "+soldBy+" "+L("sale(s) recorded today","ire e dekọrọ taa")+"</small></div>"
+        +'<button class="mini-btn" type="button" data-duty-staff="'+x.id+'">'+(isDuty?L("On duty ✓","Nọ ✓"):L("Mark on duty","Kaa na ọ nọ"))+"</button>"
+        +'<button class="mini-btn" type="button" data-edit-staff="'+x.id+'">'+L("Edit","Dezie")+"</button>"
+        +'<button class="mini-btn danger" type="button" data-del-staff="'+x.id+'">'+L("Delete","Hichapụ")+"</button></div>";
+    }).join(""):'<p class="hint">'+L("No staff recorded in ","Enweghị ndị ọrụ e dekọrọ na ")+esc(APP_STATE.branchName)+L(" yet. Add the first staff member above — sales and check-ins will carry their name.",". Tinye onye ọrụ mbụ n'elu — ire na ndebanye ọbịa ga-ebu aha ha.")+"</p>";
+  }
+  ["#sellStaff","#hotelStaff"].forEach(function(sel){
+    var el=$(sel);if(el)el.innerHTML=staffOptionsHtml(APP_STATE);
+  });
+  /* transfer selects */
+  var from=$("#trFrom"),to=$("#trTo"),prod=$("#trProduct");
+  if(from&&to&&prod){
+    var fromVal=from.value||APP_STATE.branchId,toVal=to.value;
+    if(!branchById(fromVal))fromVal=APP_STATE.branchId;
+    if(!branchById(toVal)||String(toVal)===String(fromVal)){
+      var other=BRANCHES.filter(function(b){return String(b.branchId)!==String(fromVal)})[0];
+      toVal=other?other.branchId:fromVal;
+    }
+    var opts=function(sel){return BRANCHES.map(function(b){
+      return '<option value="'+b.branchId+'"'+(String(b.branchId)===String(sel)?" selected":"")+">"+esc(b.branchName)+"</option>"}).join("")};
+    from.innerHTML=opts(fromVal);to.innerHTML=opts(toVal);
+    var src=branchById(fromVal),prodVal=prod.value;
+    prod.innerHTML=src&&src.goods.length?src.goods.map(function(g){
+        return '<option value="'+g.id+'"'+(String(g.id)===String(prodVal)?" selected":"")+">"+esc(g.name)+" ("+g.qty+L(" in stock"," dị)")+"</option>"}).join("")
+      :'<option value="">'+L("No goods in that shop — add goods first","Enweghị ngwa n'ụlọ ahịa ahụ — tinye ngwa ụzọ")+"</option>";
+  }
+  var tl=$("#transferList");
+  if(tl)tl.innerHTML=BRANCH_TRANSFERS.length?BRANCH_TRANSFERS.slice(0,8).map(function(tr){
+      return '<li><svg class="ic"><use href="#i-box"/></svg><span>'+esc(tr.product)+" × "+tr.qty+" — "+esc(tr.fromName)+" → "+esc(tr.toName)
+        +(tr.date?" · "+esc(prettyDate(tr.date)):"")+"</span><b>"+fmt(tr.value)+"</b></li>"}).join("")
+    :'<li><svg class="ic"><use href="#i-box"/></svg><span>'+L("No stock transferred yet. When one shop is low and another has plenty, move goods here instead of buying again.","Enwebeghị ngwa e bufere. Mgbe otu ụlọ ahịa dị ala ma nke ọzọ nwere ọtụtụ, bufee ngwa ebe a kama ịzụ ọzọ.")+"</span></li>";
+}
+function branchAiText(){
+  var rows=BRANCHES.map(function(b){return{b:b,bt:branchTotals(b)}});
+  rows.sort(function(a,c){return c.bt.money-a.bt.money});
+  var lines=["**"+L("Your shops compared — today","Ụlọ ahịa gị e tụnyere — taa")+"** ("+BRANCHES.length+" "+L("branches","alaka")+"):"];
+  rows.forEach(function(r,i){
+    lines.push((i+1)+") **"+r.b.branchName+"** ("+branchTypeLabel(r.b.branchType)+") — "
+      +L("money today ","ego taa ")+fmt(r.bt.money)+", "+L("sales ","ire ")+fmt(r.bt.sales)
+      +", "+L("profit ","uru ")+fmt(r.bt.profit)
+      +(r.bt.rooms?", "+L("hotel ","họtẹl ")+r.bt.occupied+"/"+r.bt.rooms+" "+L("rooms","ọnụ ụlọ")+" "+fmt(r.bt.hotelMoney):"")
+      +", "+L("debt owed ","ụgwọ a ji ")+fmt(r.bt.debt)
+      +", "+r.bt.staffCount+" "+L("staff","ndị ọrụ")
+      +", "+(r.bt.alerts?r.bt.alerts+L(" thing(s) to check"," ihe ịlele"):L("all matching","ihe niile dabara"))+".");
+  });
+  if(rows.length>1){
+    lines.push("**"+rows[0].b.branchName+"** "+L("is bringing the most money today. Check the last branch first for cash, debt and low stock — and transfer stock from a full shop to a low shop in **My Shops → Transfer stock** instead of buying again.","na-eweta ego kacha taa. Lelee alaka ikpeazụ ụzọ maka ego, ụgwọ na ngwa dị ala — ma bufee ngwa site n'ụlọ ahịa jupụtara gaa na nke dị ala na **Ụlọ Ahịa M → Bufee ngwa** kama ịzụ ọzọ."));
+  }else{
+    lines.push(L("You have one branch now. Tap **Add Shop** in the green bar to include another shop or hotel — each keeps its own goods, sales, cash, staff and reports, and I will compare them here.","Ị nwere otu alaka ugbu a. Pịa **Tinye Ụlọ Ahịa** na ahịrị ndụ ndụ iji tinye ụlọ ahịa ma ọ bụ họtẹl ọzọ — nke ọ bụla na-edebe ngwa, ire, ego, ndị ọrụ na akụkọ nke ya, m ga-atụnyere ha ebe a."));
+  }
+  return lines.join("\n");
+}
+function openBranchForm(type){
+  editingBranchId=null;
+  var f=$("#branchForm");if(f)f.reset();
+  if(type)$("#brType").value=type;
+  $("#branchFormTitle").textContent=type==="hotel"?L("Add another hotel branch","Tinye alaka họtẹl ọzọ"):L("Add another shop","Tinye ụlọ ahịa ọzọ");
+  $("#branchSubmit").querySelector("span").textContent=type==="hotel"?L("Add this hotel","Tinye họtẹl a"):L("Add this shop","Tinye ụlọ ahịa a");
+  $("#branchCancelEdit").hidden=true;
+  $("#branchStatus").textContent="";
+  showAppTab("shops");
+  var card=$("#branchFormCard");if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){$("#brName").focus()},350);
+}
+/* branch bar + panel bindings */
+$("#branchAddBtn").addEventListener("click",function(){openBranchForm("shop")});
+$("#addShopBtn2").addEventListener("click",function(){openBranchForm("shop")});
+$("#addHotelBtn").addEventListener("click",function(){openBranchForm("hotel")});
+$("#branchAllBtn").addEventListener("click",function(){
+  showAppTab("shops");
+  var card=$("#allShopsCard");if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("#branchCancelEdit").addEventListener("click",function(){openBranchForm("shop")});
+$("#branchForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#brName").value.trim();if(!name)return;
+  var type=$("#brType").value,loc=$("#brLocation").value.trim(),
+      mgr=$("#brManager").value.trim(),phone=$("#brPhone").value.trim();
+  if(editingBranchId){
+    var b=branchById(editingBranchId);
+    if(b){b.branchName=name;b.branchType=type;b.location=loc;b.manager=mgr;b.managerPhone=phone;
+      if(b===APP_STATE)$("#bizName").value=name;
+      logActTo(b,"#i-shop","Branch details updated — "+name,null);
+      $("#branchStatus").textContent=name+L(" updated. Everything recorded in it stays as it was."," emelitere. Ihe niile e dekọrọ na ya dị ka ọ dị.");
+    }
+    editingBranchId=null;$("#branchCancelEdit").hidden=true;
+    $("#branchFormTitle").textContent=L("Add another shop","Tinye ụlọ ahịa ọzọ");
+    $("#branchSubmit").querySelector("span").textContent=L("Add this shop","Tinye ụlọ ahịa a");
+    e.target.reset();renderApp();return;
+  }
+  var nb=emptyState();
+  nb.branchName=name;nb.branchType=type;nb.location=loc;nb.manager=mgr;nb.managerPhone=phone;
+  nb.userEdited=true;
+  if($("#brCopy").checked){
+    nb.goods=APP_STATE.goods.map(function(g){
+      return{id:uid(),name:g.name,qty:0,enteredQty:0,cost:g.cost,price:g.price,icon:g.icon||"#i-box",barcode:g.barcode};
+    });
+    if(type!=="shop")nb.rooms=APP_STATE.rooms.map(function(r){
+      return{id:uid(),no:r.no,type:r.type,price:r.price,guest:"",paid:0,key:false};
+    });
+  }
+  BRANCHES.push(nb);
+  logActTo(nb,branchIcon(type),name+L(" added — record its goods, staff and sales here"," agbakwunyere — dekọọ ngwa, ndị ọrụ na ire ya ebe a"),null);
+  e.target.reset();
+  switchBranch(nb.branchId,"shops");
+  $("#branchStatus").textContent=name+L(" added and now showing. Add its staff below, then its goods in New Goods"," agbakwunyere ma na-egosi ugbu a. Tinye ndị ọrụ ya n'okpuru, wee ngwa ya na Ngwa Ọhụrụ")
+    +(type!=="shop"?L(" and rooms in Hotel."," na ọnụ ụlọ na Họtẹl."):".")
+    +L(" Switch back any time in the green bar above."," Laghachi n'oge ọ bụla na ahịrị ndụ ndụ dị n'elu.");
+  var sc=$("#staffCard");if(sc)sc.scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("#staffCancelEdit").addEventListener("click",function(){
+  editingStaffId=null;$("#staffForm").reset();this.hidden=true;
+  $("#staffSubmit").querySelector("span").textContent=L("Add staff","Tinye onye ọrụ");
+});
+$("#staffForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#stName").value.trim();if(!name)return;
+  var role=$("#stRole").value,phone=$("#stPhone").value.trim(),shift=$("#stShift").value;
+  if(editingStaffId){
+    var x=APP_STATE.staff.filter(function(y){return String(y.id)===String(editingStaffId)})[0];
+    if(x){x.name=name;x.role=role;x.phone=phone;x.shift=shift;
+      $("#staffStatus").textContent=name+L(" updated in "," emelitere na ")+APP_STATE.branchName+".";}
+    editingStaffId=null;$("#staffCancelEdit").hidden=true;
+    $("#staffSubmit").querySelector("span").textContent=L("Add staff","Tinye onye ọrụ");
+  }else{
+    var ns={id:uid(),name:name,role:role,phone:phone,shift:shift};
+    APP_STATE.staff.push(ns);
+    if(APP_STATE.staff.length===1)APP_STATE.onDutyStaffId=ns.id;
+    APP_STATE.userEdited=true;
+    logAct("#i-people","Staff recorded: "+name+" ("+role+") — "+APP_STATE.branchName,null);
+    $("#staffStatus").textContent=name+L(" recorded in "," e dekọrọ na ")+APP_STATE.branchName
+      +L(". Mark them on duty and their name follows every sale and check-in.",". Kaa na ha nọ, aha ha ga-eso ire na ndebanye ọbịa ọ bụla.");
+  }
+  e.target.reset();renderApp();
+});
+["#sellStaff","#hotelStaff"].forEach(function(sel){
+  var el=$(sel);if(!el)return;
+  el.addEventListener("change",function(){
+    if(this.value)APP_STATE.onDutyStaffId=isNaN(+this.value)?this.value:+this.value;
+    renderApp();
+  });
+});
+$("#trFrom").addEventListener("change",function(){renderBranches()});
+$("#transferForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var from=branchById($("#trFrom").value),to=branchById($("#trTo").value);
+  var qty=Math.max(1,parseInt($("#trQty").value,10)||1);
+  var st=$("#transferStatus");
+  if(!from||!to){st.textContent=L("Add another shop first with Add Shop, then transfer stock between them.","Tinye ụlọ ahịa ọzọ ụzọ site na Tinye Ụlọ Ahịa, wee bufee ngwa n'etiti ha.");return}
+  if(from===to){st.textContent=L("Choose two different shops — stock cannot transfer to itself.","Họrọ ụlọ ahịa abụọ dị iche — ngwa enweghị ike ibufe onwe ya.");return}
+  var g=from.goods.filter(function(x){return String(x.id)===$("#trProduct").value})[0];
+  if(!g){st.textContent=L("That shop has no such product. Add goods there first.","Ụlọ ahịa ahụ enweghị ngwaahịa ahụ. Tinye ngwa ebe ahụ ụzọ.");return}
+  if(qty>g.qty){st.textContent=from.branchName+L(" has only "," nwere naanị ")+g.qty+" × "+g.name+L(" — move "+g.qty+" or less."," — bufee "+g.qty+" ma ọ bụ ihe dị ala.");return}
+  g.qty-=qty;g.enteredQty=Math.max(0,(g.enteredQty||0)-qty);
+  var dest=to.goods.filter(function(x){return x.name.toLowerCase()===g.name.toLowerCase()})[0];
+  if(dest){dest.qty+=qty;dest.enteredQty=(dest.enteredQty||0)+qty}
+  else to.goods.push({id:uid(),name:g.name,qty:qty,enteredQty:qty,cost:g.cost,price:g.price,icon:g.icon||"#i-box",barcode:g.barcode});
+  from.userEdited=true;to.userEdited=true;
+  var value=qty*g.cost;
+  logActTo(from,"#i-box","Stock transferred out: "+g.name+" × "+qty+" → "+to.branchName,value);
+  logActTo(to,"#i-box","Stock transferred in: "+g.name+" × "+qty+" ← "+from.branchName,value);
+  BRANCH_TRANSFERS.unshift({product:g.name,qty:qty,fromName:from.branchName,toName:to.branchName,value:value,date:isoDate(new Date())});
+  BRANCH_TRANSFERS=BRANCH_TRANSFERS.slice(0,30);
+  st.textContent=g.name+" × "+qty+L(" moved from "," e bufere site na ")+from.branchName+L(" to "," gaa na ")+to.branchName
+    +". "+from.branchName+L(" now has "," nwere ugbu a ")+g.qty+L(" left."," fọdụrụ.");
+  renderApp();
+});
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-switch-branch],[data-open-branch],[data-edit-branch],[data-del-branch],[data-duty-staff],[data-edit-staff],[data-del-staff]"):null;
+  if(!el||!APP_STATE)return;
+  if(el.hasAttribute("data-switch-branch")){switchBranch(el.getAttribute("data-switch-branch"))}
+  else if(el.hasAttribute("data-open-branch")){switchBranch(el.getAttribute("data-open-branch"),"today")}
+  else if(el.hasAttribute("data-edit-branch")){
+    var b=branchById(el.getAttribute("data-edit-branch"));if(!b)return;
+    editingBranchId=b.branchId;
+    $("#brName").value=b.branchName;$("#brType").value=b.branchType;
+    $("#brLocation").value=b.location||"";$("#brManager").value=b.manager||"";$("#brPhone").value=b.managerPhone||"";
+    $("#brCopy").checked=false;
+    $("#branchFormTitle").textContent=L("Edit branch — ","Dezie alaka — ")+b.branchName;
+    $("#branchSubmit").querySelector("span").textContent=L("Save branch","Chekwaa alaka");
+    $("#branchCancelEdit").hidden=false;
+    showAppTab("shops");
+    var card=$("#branchFormCard");if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  else if(el.hasAttribute("data-del-branch")){
+    var db=branchById(el.getAttribute("data-del-branch"));if(!db||BRANCHES.length<2)return;
+    if(el.getAttribute("data-armed")!=="1"){
+      el.setAttribute("data-armed","1");
+      el.textContent=L("Tap again to delete ","Pịa ọzọ iji hichapụ ")+db.branchName;
+      setTimeout(function(){if(el.isConnected){el.removeAttribute("data-armed");renderBranches()}},4000);
+      return;
+    }
+    var wasActive=db===APP_STATE;
+    BRANCHES=BRANCHES.filter(function(x){return x!==db});
+    if(wasActive){APP_STATE=BRANCHES[0];$("#bizName").value=APP_STATE.branchName}
+    $("#branchStatus").textContent=db.branchName+L(" deleted. Your other branches are untouched."," ehichapụrụ. Alaka gị ndị ọzọ emetụghị aka.");
+    renderApp();if(typeof saveState==="function")saveState();
+  }
+  else if(el.hasAttribute("data-duty-staff")){
+    APP_STATE.onDutyStaffId=+el.getAttribute("data-duty-staff")||el.getAttribute("data-duty-staff");
+    $("#staffStatus").textContent=onDutyStaffName()+L(" is on duty in "," nọ na ")+APP_STATE.branchName
+      +L(" — sales and check-ins now carry their name."," — ire na ndebanye ọbịa ga-ebu aha ha ugbu a.");
+    renderApp();
+  }
+  else if(el.hasAttribute("data-edit-staff")){
+    var x=APP_STATE.staff.filter(function(y){return String(y.id)===el.getAttribute("data-edit-staff")})[0];if(!x)return;
+    editingStaffId=x.id;
+    $("#stName").value=x.name;$("#stRole").value=x.role||"Sales";
+    $("#stPhone").value=x.phone||"";$("#stShift").value=x.shift||"Morning";
+    $("#staffSubmit").querySelector("span").textContent=L("Save staff","Chekwaa onye ọrụ");
+    $("#staffCancelEdit").hidden=false;
+    $("#stName").focus();
+  }
+  else if(el.hasAttribute("data-del-staff")){
+    var dx=APP_STATE.staff.filter(function(y){return String(y.id)===el.getAttribute("data-del-staff")})[0];if(!dx)return;
+    if(el.getAttribute("data-armed")!=="1"){
+      el.setAttribute("data-armed","1");el.textContent=L("Tap again to delete","Pịa ọzọ iji hichapụ");
+      setTimeout(function(){if(el.isConnected){el.removeAttribute("data-armed");renderBranches()}},4000);
+      return;
+    }
+    APP_STATE.staff=APP_STATE.staff.filter(function(y){return y!==dx});
+    if(String(APP_STATE.onDutyStaffId)===String(dx.id))
+      APP_STATE.onDutyStaffId=APP_STATE.staff.length?APP_STATE.staff[0].id:null;
+    logAct("#i-people","Staff removed: "+dx.name+" — "+APP_STATE.branchName,null);
+    $("#staffStatus").textContent=dx.name+L(" removed from "," e wepụrụ na ")+APP_STATE.branchName+".";
+    renderApp();
+  }
+});
+
 /* stock search + photo stock check */
 $("#stockSearch").addEventListener("input",function(){renderApp()});
 var STOCK_CHECK={items:[],photo:null};
@@ -2680,7 +3279,7 @@ $("#stockCheckConfirm").addEventListener("click",function(){
   $("#stockCheckBox").hidden=true;STOCK_CHECK.items=[];STOCK_CHECK.photo=null;
   renderApp();
 });
-$("#bizName").addEventListener("input",function(){if(typeof saveState==="function")saveState()});
+$("#bizName").addEventListener("input",function(){if(APP_STATE){APP_STATE.branchName=this.value;if(typeof renderBranches==="function")renderBranches()}if(typeof saveState==="function")saveState()});
 /* tab navigation */
 $$("[data-app-tab]").forEach(function(b){b.addEventListener("click",function(){showAppTab(b.getAttribute("data-app-tab"))})});
 $$("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showAppTab(b.getAttribute("data-goto"))})});
@@ -2809,8 +3408,9 @@ $("#checkinForm").addEventListener("submit",function(e){
   var guest=$("#guestName").value.trim();if(!r||!guest)return;
   APP_STATE.userEdited=true;
   r.guest=guest;r.paid=parseFloat($("#guestPaid").value)||0;r.key=keyGiven;
+  r.staff=onDutyStaffName();
   APP_STATE.recordedGuests++;
-  logAct("#i-key","Room "+r.no+" checked in — "+guest,r.paid);
+  logAct("#i-key","Room "+r.no+" checked in — "+guest+(r.staff?" · staff "+r.staff:""),r.paid);
   e.target.reset();renderApp();
 });
 $("#addRoomForm").addEventListener("submit",function(e){
@@ -2829,10 +3429,11 @@ $("#resetToday").addEventListener("click",function(){
   APP_STATE.sales=[];APP_STATE.damages=[];APP_STATE.cash=null;APP_STATE.hotelPays=[];
   APP_STATE.rooms.forEach(function(r){if(r.guest)r.paid=0});
   APP_STATE.peopleEntered=occupied();APP_STATE.recordedGuests=occupied();
-  APP_STATE.activity=[];logAct("#i-home","New day started",null);renderApp();
+  APP_STATE.activity=[];logAct("#i-home","New day started — "+(APP_STATE.branchName||"this branch"),null);renderApp();
 });
 $("#clearDemo").addEventListener("click",function(){
-  APP_STATE=emptyState();$("#bizName").value="My Business";
+  APP_STATE=emptyState();BRANCHES=[APP_STATE];activeBranchId=APP_STATE.branchId;BRANCH_TRANSFERS=[];
+  $("#bizName").value="My Business";APP_STATE.branchName="My Business";
   sold=0;expected=0;profit=0;guests=0;entered=0;lastCash=null;
   $("#itemsSold").textContent="0";$("#moneyExpected").textContent=fmt(0);$("#profitMade").textContent=fmt(0);
   if(typeof hotelUpdate==="function")hotelUpdate();
@@ -2841,7 +3442,7 @@ $("#clearDemo").addEventListener("click",function(){
   if(typeof renderCommunity==="function")renderCommunity();
   if(typeof saveState==="function")saveState();
 });
-$("#restoreDemo").addEventListener("click",function(){resetAiAndWatch();seedDemo();$("#bizName").value="My Shop & Hotel";renderApp();if(typeof renderCommunity==="function")renderCommunity()});
+$("#restoreDemo").addEventListener("click",function(){resetAiAndWatch();seedDemo();renderApp();if(typeof renderCommunity==="function")renderCommunity()});
 function speakText(text,statusEl){
   if(statusEl)statusEl.textContent=text;
   if(!("speechSynthesis" in window)){
@@ -3208,7 +3809,9 @@ function renderPriceWatch(){
   var el=$("#priceWatch");if(!el||!APP_STATE)return;
   /* prune watches for goods that no longer exist (e.g. after country change) */
   Object.keys(COMM.watch||{}).forEach(function(id){
-    if(!APP_STATE.goods.some(function(g){return String(g.id)===String(id)}))delete COMM.watch[id];
+    var inAnyBranch=(typeof BRANCHES!=="undefined"&&BRANCHES.length?BRANCHES:[APP_STATE]).some(function(b){
+      return (b.goods||[]).some(function(g){return String(g.id)===String(id)})});
+    if(!inAnyBranch)delete COMM.watch[id];
   });
   var sum=$("#watchSummary"),watched=watchedGoods(),alerts=watchAlerts();
   if(sum)sum.textContent=watched.length
@@ -3390,9 +3993,10 @@ function exposedGoods(){
 function aiAnswer(raw){
   var q=" "+raw.toLowerCase()+" ";
   var goods=APP_STATE.goods;
+  if(/all shops|which shop|which branch|compare.*(shop|branch)|branch(es)?|other shop|more than one shop|add (a |another )?(shop|hotel)|transfer stock/.test(q))return branchAiText();
   if(/price watch|watch.*alert|price.*alert/.test(q))return watchSummaryText();
   if(/help me use|how (do|to) i use|how does (this|the) app work|guide me|teach me/.test(q)){
-    return "**How to use Sales Monitor AI:**\n1) **Today** — your truth: what entered, what sold, what money should come, what does not match.\n2) **Sell** — tap goods to sell; prices are locked by the owner.\n3) **New Goods** — add goods with cost & selling price; free barcode if none.\n4) **Stock** — what remains; search and photos.\n5) **Cash Close** — count cash blind, then compare.\n6) **Debts / Damage** — who owes, what was damaged, with photo.\n7) **Hotel** — rooms, guests, keys, payments, entrance guard.\n8) **Community** — chat owners, friends, meetings, Market Trends and Ask AI.\n9) **Reports** — yesterday, last 7/30 days, calendar up to many years.\nAnd this **Ask AI** button stays at the bottom on every tab — tap it any time. Try: “Watch rice price”, “Price Watch update”, “How is my business doing?”";
+    return "**How to use Sales Monitor AI:**\n1) **Today** — your truth: what entered, what sold, what money should come, what does not match.\n2) **Sell** — tap goods to sell; prices are locked by the owner.\n3) **New Goods** — add goods with cost & selling price; free barcode if none.\n4) **Stock** — what remains; search and photos.\n5) **Cash Close** — count cash blind, then compare.\n6) **Debts / Damage** — who owes, what was damaged, with photo.\n7) **Hotel** — rooms, guests, keys, payments, entrance guard.\n8) **My Shops** — Add Shop for every branch you own; each keeps its own goods, sales, cash, staff and reports, All Shops compares them, and stock transfers between them.\n9) **Community** — chat owners, friends, meetings, Market Trends and Ask AI.\n10) **Reports** — yesterday, last 7/30 days, calendar up to many years.\nAnd this **Ask AI** button stays at the bottom on every tab — tap it any time. Try: “Watch rice price”, “Price Watch update”, “How is my business doing?”";
   }
   if(/facebook|whatsapp|instagram|tiktok|telegram|social media|connect.*friend|find.*friend/.test(q)){
     return "**Connect your social friends:** go to **Community → Find owners**, then connect Facebook, WhatsApp, Instagram, TikTok, Telegram or X. We show only friends who also have Sales Monitor AI — tap **Add friend** and chat here. Nothing is posted to your social media, your business numbers stay private, and you can disconnect anytime. For friends without the app yet, tap **Copy invite** there and send it to them.";
@@ -3984,7 +4588,7 @@ function saveState(){
       currency:currencyCode,pendingCurrency:pendingCurrency,
       timezone:timezoneName,pendingTimezone:pendingTimezone,hasEntered:hasEntered,
       bizName:$("#bizName")?$("#bizName").value:"",
-      app:APP_STATE,
+      app:APP_STATE,branches:BRANCHES,activeBranchId:activeBranchId,transfers:BRANCH_TRANSFERS,
       commCountry:COMM.country||selectedCountry.code,
       comm:{friends:COMM.friends,social:COMM.social,joined:COMM.joined,
         threads:COMM.threads,meetings:COMM.meetings,ai:COMM.ai,thread:COMM.thread,watch:COMM.watch},
@@ -4011,11 +4615,25 @@ if(SAVED){
   else pendingTimezone=timezoneName;
   hasEntered=!!SAVED.hasEntered;
   if(SAVED.bizName)$("#bizName").value=SAVED.bizName;
-  if(SAVED.app&&Array.isArray(SAVED.app.goods)&&Array.isArray(SAVED.app.rooms)){
-    APP_STATE=SAVED.app;
+  if(Array.isArray(SAVED.branches)&&SAVED.branches.length&&SAVED.branches.every(function(b){return b&&Array.isArray(b.goods)&&Array.isArray(b.rooms)})){
+    BRANCHES=SAVED.branches.map(ensureBranchFields);
+    BRANCH_TRANSFERS=Array.isArray(SAVED.transfers)?SAVED.transfers:[];
+    APP_STATE=BRANCHES.filter(function(b){return String(b.branchId)===String(SAVED.activeBranchId)})[0]||BRANCHES[0];
+    activeBranchId=APP_STATE.branchId;
+    if(APP_STATE.branchName)$("#bizName").value=APP_STATE.branchName;
+    (function scanIds2(o){
+      if(!o||typeof o!=="object")return;
+      if(typeof o.id==="number"&&o.id>uidSeq)uidSeq=o.id;
+      Object.keys(o).forEach(function(k){scanIds2(o[k])});
+    })(BRANCHES);
+  }
+  else if(SAVED.app&&Array.isArray(SAVED.app.goods)&&Array.isArray(SAVED.app.rooms)){
+    APP_STATE=ensureBranchFields(SAVED.app);
+    if(SAVED.bizName)APP_STATE.branchName=SAVED.bizName;
+    BRANCHES=[APP_STATE];activeBranchId=APP_STATE.branchId;
     APP_STATE.sales=APP_STATE.sales||[];APP_STATE.debts=APP_STATE.debts||[];
     APP_STATE.damages=APP_STATE.damages||[];APP_STATE.activity=APP_STATE.activity||[];
-    APP_STATE.hotelPays=APP_STATE.hotelPays||[];APP_STATE.history=APP_STATE.history||[];
+    APP_STATE.hotelPays=APP_STATE.hotelPays||[];APP_STATE.history=APP_STATE.history||[];APP_STATE.staff=APP_STATE.staff||[];
     APP_STATE.countryCode=APP_STATE.countryCode||selectedCountry.code;
     if(!APP_STATE.currencyCode)APP_STATE.currencyCode=currencyCode;
     (function scanIds(o){
@@ -4039,13 +4657,14 @@ if(SAVED){
 /* Demo saved before per-currency scaling: reseed at the right magnitude
    and drop Ask AI / Price Watch amounts from the old scale. */
 if(APP_STATE&&!APP_STATE.userEdited&&APP_STATE.scaleV!==2){
-  APP_STATE=null;COMM.ai=null;COMM.watch={};
+  APP_STATE=null;BRANCHES=[];BRANCH_TRANSFERS=[];COMM.ai=null;COMM.watch={};
 }
 if(APP_STATE&&(APP_STATE.countryCode!==selectedCountry.code||
    (APP_STATE.currencyCode&&APP_STATE.currencyCode!==currencyCode))){
   COMM.ai=null;COMM.watch={};
 }
 if(!APP_STATE)seedDemo();
+if(!BRANCHES.length)BRANCHES=[APP_STATE];
 renderApp();renderCommunity();
 
 /* init country/language/currency place */
