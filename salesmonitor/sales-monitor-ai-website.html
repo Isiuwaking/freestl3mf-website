@@ -638,6 +638,7 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 .branch-chip .ic{width:22px;height:22px}
 .branch-chip.on{background:#fff;color:var(--brand);border-color:var(--gold)}
 .branch-chip small{font-weight:800;opacity:.8;white-space:nowrap}
+body.blind-cash-view .branch-chip small{display:none!important}
 .branch-add{min-height:56px;padding:10px 20px;border-radius:999px;border:3px solid var(--gold);background:var(--gold);color:#241a00;font-weight:900;font-size:17px;display:inline-flex;align-items:center;gap:9px;flex:none}
 .branch-add .ic{width:26px;height:26px}
 .branch-all{min-height:56px;padding:10px 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:900;display:inline-flex;align-items:center;gap:8px;flex:none}
@@ -761,6 +762,8 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6c0 2-1.6 3.4-3.5 3.4S14 8 12 8 8.4 9.4 6.5 9.4 3 8 3 6Z"/><path d="M9.5 20v-5h5v5"/></symbol>
 <symbol id="i-hotel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M15 10h3a1 1 0 0 1 1 1v10"/><path d="M3 21h18"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><path d="M5 8h14a2 2 0 0 1 2 2v6h-4"/><path d="M3 16v-6a2 2 0 0 1 2-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
 <symbol id="i-barcode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M17.5 5v14M20.5 5v14"/></symbol>
 <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
@@ -1102,7 +1105,8 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
     </div>
     <div class="app-actions"><button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="addGoodsBtn">Add to stock</span></button>
     <button class="btn btn-brand" type="button" id="createBarcodeBtn"><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="createBarcodeBtn">Create barcode</span></button>
-    <button class="btn btn-ghost" type="button" id="printLabelBtn"><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="printLabelBtn">Download label</span></button></div>
+    <button class="btn btn-ghost" type="button" id="printLabelBtn"><svg class="ic"><use href="#i-print"/></svg><span data-i18n="printLabelBtn">Print label</span></button>
+    <button class="btn btn-ghost" type="button" id="downloadLabelBtn"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="downloadLabelBtn">Download label (PNG)</span></button></div>
     <p class="comm-status" id="barcodeStatus" role="status"></p></form>
     <div class="barcode-label" id="appBarcodeLabel" hidden>
       <b id="appBcName"></b><div class="bars" id="appBcBars" aria-hidden="true"></div>
@@ -1978,6 +1982,20 @@ Object.assign(APP_T.sw,{"createBarcodeBtn": "Tengeneza barcode", "printLabelBtn"
 Object.assign(APP_T.ur,{"createBarcodeBtn": "بارکوڈ بنائیں", "printLabelBtn": "لیبل چھاپیں", "ownerOnlyTotals": "صرف مالک کے مجموعے — نقد گنتی تک چھپے، تاکہ اندھی بندش اندھی رہے۔", "changeCountryLang": "ملک / زبان بدلیں", "barcodeReady": "بارکوڈ تیار ہے — لیبل چھاپ کر پروڈکٹ پر چپکائیں۔"});
 Object.assign(APP_T.hi,{"createBarcodeBtn": "बारकोड बनाएँ", "printLabelBtn": "लेबल छापें", "ownerOnlyTotals": "केवल मालिक के कुल — नकद गिनती तक छिपे, ताकि अंधा बंद अंधा रहे।", "changeCountryLang": "देश / भाषा बदलें", "barcodeReady": "बारकोड तैयार है — लेबल छापकर उत्पाद पर चिपकाएँ।"});
 Object.assign(APP_T.zh,{"createBarcodeBtn": "生成条形码", "printLabelBtn": "打印标签", "ownerOnlyTotals": "仅店主可见的总额——清点现金前隐藏，使盲结算保持盲结算。", "changeCountryLang": "更改国家 / 语言", "barcodeReady": "条形码已就绪——打印标签并贴在产品上。"});
+Object.assign(APP_T.en,{downloadLabelBtn:"Download label (PNG)",barcodeDownloadReady:"Label downloaded as PNG — print or share it."});
+Object.assign(APP_T.ig,{downloadLabelBtn:"Budata akara (PNG)",barcodeDownloadReady:"E budatala akara dị ka PNG — bipụta ya ma ọ bụ kesaa ya."});
+Object.assign(APP_T.ar,{downloadLabelBtn:"تنزيل الملصق (PNG)",barcodeDownloadReady:"تم تنزيل الملصق كصورة PNG — اطبعه أو شاركه."});
+Object.assign(APP_T.fr,{downloadLabelBtn:"Télécharger l’étiquette (PNG)",barcodeDownloadReady:"Étiquette téléchargée en PNG — imprimez-la ou partagez-la."});
+Object.assign(APP_T.yo,{downloadLabelBtn:"Ṣe ìgbàsílẹ̀ àmì (PNG)",barcodeDownloadReady:"A ti gba àmì náà sílẹ̀ gẹ́gẹ́ bí PNG — tẹ ẹ́ jáde tàbí pín in."});
+Object.assign(APP_T.ha,{downloadLabelBtn:"Sauke lakabi (PNG)",barcodeDownloadReady:"An sauke lakabin a matsayin PNG — buga shi ko raba shi."});
+Object.assign(APP_T.pcm,{downloadLabelBtn:"Download label (PNG)",barcodeDownloadReady:"Label don download as PNG — print am or share am."});
+Object.assign(APP_T.edo,{downloadLabelBtn:"Download label (PNG)",barcodeDownloadReady:"Label download as PNG — print am or share am."});
+Object.assign(APP_T.es,{downloadLabelBtn:"Descargar etiqueta (PNG)",barcodeDownloadReady:"Etiqueta descargada como PNG: imprímala o compártala."});
+Object.assign(APP_T.pt,{downloadLabelBtn:"Baixar etiqueta (PNG)",barcodeDownloadReady:"Etiqueta baixada como PNG — imprima ou compartilhe."});
+Object.assign(APP_T.sw,{downloadLabelBtn:"Pakua lebo (PNG)",barcodeDownloadReady:"Lebo imepakuliwa kama PNG — ichapishe au ishirikishe."});
+Object.assign(APP_T.ur,{downloadLabelBtn:"لیبل ڈاؤن لوڈ کریں (PNG)",barcodeDownloadReady:"لیبل PNG کے طور پر ڈاؤن لوڈ ہو گیا — اسے چھاپیں یا شیئر کریں۔"});
+Object.assign(APP_T.hi,{downloadLabelBtn:"लेबल डाउनलोड करें (PNG)",barcodeDownloadReady:"लेबल PNG के रूप में डाउनलोड हो गया — इसे छापें या साझा करें।"});
+Object.assign(APP_T.zh,{downloadLabelBtn:"下载标签 (PNG)",barcodeDownloadReady:"标签已下载为 PNG——可打印或分享。"});
 Object.assign(CUR_T.en,{"fullApp": "Reads app captions", "voiceReport": "Coming · native check welcome", "nigerianLanguages": "Other Nigerian languages A–Z — search yours", "nigerianNote": "Buttons marked “Reads app captions” change the app captions. Some AI answers are still basic. Buttons marked “Coming · native check welcome” are language names we are adding properly in stages — captions stay in English for now. This list is A–Z.", "faq4a": "Every country, searchable. That country's languages come first as big buttons, other languages below or by search. Nigerian languages are being added properly in stages with native-speaker checking. Currency is suggested by country and can be changed."});
 Object.assign(CUR_T.ig,{"fullApp": "Ọ na-agụ ederede app", "voiceReport": "Na-abịa · nnabata nlele onye asụsụ", "nigerianLanguages": "Asụsụ Naijiria ndị ọzọ A–Z — chọọ nke gị", "nigerianNote": "Bọtịnụ ndị e dere “Ọ na-agụ ederede app” na-agbanwe ederede app. Ụfọdụ azịza AI ka bụ nke bụ isi. Bọtịnụ ndị e dere “Na-abịa” bụ aha asụsụ anyị na-agbakwunye nke ọma na ọkwa — ederede na-anọ na English ugbu a. Ndepụta a bụ A–Z.", "faq4a": "Obodo niile, enwere ike ịchọ. Asụsụ obodo ahụ na-abịa mbụ dị ka bọtịnụ ukwu, asụsụ ndị ọzọ n'okpuru ma ọ bụ site n'ịchọ. A na-agbakwunye asụsụ Naijiria nke ọma na ọkwa na nlele onye asụsụ. Obodo na-atụ aro ego, enwere ike ịgbanwe ya."});
 Object.assign(CUR_T.ar,{"fullApp": "يقرأ نصوص التطبيق", "voiceReport": "قادم · نرحب بفحص ناطق أصلي", "nigerianLanguages": "لغات نيجيرية أخرى A–Z — ابحث عن لغتك", "nigerianNote": "الأزرار المعلّمة «يقرأ نصوص التطبيق» تغيّر نصوص التطبيق. بعض إجابات الذكاء الاصطناعي ما تزال أساسية. الأزرار المعلّمة «قادم» أسماء لغات نضيفها بشكل صحيح على مراحل — تبقى النصوص بالإنجليزية الآن. هذه القائمة A–Z.", "faq4a": "كل بلد، مع البحث. لغات البلد تأتي أولًا أزرارًا كبيرة، واللغات الأخرى أسفل أو بالبحث. تُضاف اللغات النيجيرية بشكل صحيح على مراحل مع فحص ناطقين أصليين. العملة يقترحها البلد وتستطيع تغييرها."});
@@ -2181,19 +2199,19 @@ function refreshPlace(){
   refreshMoneyText();
   if(typeof renderCommunity==="function")renderCommunity();
 }
-function renderPaged(key,container,pager,items,pageSize,makeBtn,onPage){
+function renderPaged(key,container,pager,items,pageSize,makeBtn,onPage,suppressEmpty){
   var total=Math.max(1,Math.ceil(items.length/pageSize));
   if(pages[key]>=total)pages[key]=total-1;
   if(pages[key]<0)pages[key]=0;
   container.innerHTML="";
-  if(!items.length){container.innerHTML='<div class="no-results">'+gt("noResults")+"</div>"}
+  if(!items.length&&!suppressEmpty){container.innerHTML='<div class="no-results">'+gt("noResults")+"</div>"}
   items.slice(pages[key]*pageSize,(pages[key]+1)*pageSize).forEach(function(it){container.appendChild(makeBtn(it))});
   pager.innerHTML="";
   pager.hidden=total<=1;
   if(total<=1)return;
   function go(n){
     pages[key]=n;
-    renderPaged(key,container,pager,items,pageSize,makeBtn,onPage);
+    renderPaged(key,container,pager,items,pageSize,makeBtn,onPage,suppressEmpty);
     if(onPage)onPage();
   }
   var prev=document.createElement("button");prev.type="button";prev.className="pager-prev";prev.textContent=gt("prevPage");prev.disabled=pages[key]===0;
@@ -2285,16 +2303,17 @@ function renderLanguages(){
   $("#countryLangSec").textContent=flagEmoji(pc.code)+" "+lt("countryLanguages");
   var front=$("#countryLangGrid");front.innerHTML="";
   var frontFlag=flagEmoji(pc.code);
+  var frontSearchText=[];
   pc.langs.forEach(function(code){
     /* Nigeria front, in order: Igbo, Hausa, Yoruba, Fulani, then English, Pidgin.
        Edo is not in front: it sits in the A-Z Nigerian list below.
        Ghana front: English, Twi, Ga, Ewe. India front: Hindi, Bengali,
        Tamil, Telugu, Marathi, English, Urdu. */
-    if(pc.code==="NG"&&code==="en")front.appendChild(voiceLangBtn("Fulfulde","Fulani","Fulfulde",true,frontFlag));
+    if(pc.code==="NG"&&code==="en"){frontSearchText.push("Fulani Fulfulde");front.appendChild(voiceLangBtn("Fulfulde","Fulani","Fulfulde",true,frontFlag))}
     var lang=LANGS.filter(function(l){return l.code===code})[0];
-    if(lang){front.appendChild(langBtn(lang,true,frontFlag));return}
+    if(lang){frontSearchText.push(lang.name+" "+lang.native+" "+lang.code);front.appendChild(langBtn(lang,true,frontFlag));return}
     var extra=EXTRA_LANGS[code];
-    if(extra)front.appendChild(voiceLangBtn(extra.name,extra.native,extra.name,true,frontFlag));
+    if(extra){frontSearchText.push(extra.name+" "+extra.native+" "+extra.code);front.appendChild(voiceLangBtn(extra.name,extra.native,extra.name,true,frontFlag))}
   });
   var q=norm($("#langSearch").value);
   /* Searching must find front languages too: in Nigeria, searching
@@ -2312,14 +2331,11 @@ function renderLanguages(){
     if(q&&norm(extra.name+" "+extra.native+" "+extra.code).indexOf(q)<0)return;
     others.push({extra:extra});
   });
-  renderPaged("world",$("#worldLangGrid"),$("#worldLangPager"),others,12,function(it){
-    if(it.fulani)return voiceLangBtn("Fulfulde","Fulani","Fulfulde",false,"🇳🇬");
-    return it.lang?langBtn(it.lang,false,pc.langs.indexOf(it.lang.code)>-1?frontFlag:null)
-      :voiceLangBtn(it.extra.name,it.extra.native,it.extra.name,false,flagEmoji(it.extra.home));
-  });
   /* Rest of the Nigerian languages, strictly A-Z. For Nigeria, Fulfulde is
      already in front and Edo (full captions) joins this list in its
-     alphabetical place. */
+     alphabetical place. Compute BOTH sections before rendering either:
+     Edo lives in the Nigerian section, so searching "Edo" must not leave a
+     false "Nothing found" under Other world languages. */
   var nigItems=NIGERIAN_LANGS
     .filter(function(n){return !(pc.code==="NG"&&n==="Fulfulde")})
     .map(function(n){return{sort:n,name:n}});
@@ -2332,10 +2348,17 @@ function renderLanguages(){
       var hay=it.lang?norm(it.lang.name+" "+it.lang.native+" "+it.lang.code):norm(it.name+(it.name==="Fulfulde"?" Fulani":""));
       return hay.indexOf(q)>-1;
     }).sort(function(a,b){return norm(a.sort).localeCompare(norm(b.sort))});
+  var frontMatches=!!q&&frontSearchText.some(function(txt){return norm(txt).indexOf(q)>-1});
+  var foundAny=frontMatches||others.length+nigItems.length>0;
+  renderPaged("world",$("#worldLangGrid"),$("#worldLangPager"),others,12,function(it){
+    if(it.fulani)return voiceLangBtn("Fulfulde","Fulani","Fulfulde",false,"🇳🇬");
+    return it.lang?langBtn(it.lang,false,pc.langs.indexOf(it.lang.code)>-1?frontFlag:null)
+      :voiceLangBtn(it.extra.name,it.extra.native,it.extra.name,false,flagEmoji(it.extra.home));
+  },null,!!q&&foundAny);
   $("#nigerianWrap").style.display=((pc.code==="NG"&&!q)||nigItems.length)?"":"none";
   renderPaged("nigerian",$("#nigerianLangGrid"),$("#nigerianPager"),nigItems,18,function(it){
     return it.lang?langBtn(it.lang,false,"🇳🇬"):voiceLangBtn(it.name,it.name,null,false,"🇳🇬");
-  });
+  },null,!!q);
 }
 function currencyBtn(code){
   var b=document.createElement("button");b.type="button";
@@ -2892,9 +2915,15 @@ function appAlerts(){
   if(damageValue()>0)out.push(L("Damage today: ","Mmebi taa: ")+fmt(damageValue())+L(" at cost."," na ọnụ ahịa ịzụta."));
   return out;
 }
+function syncBlindCashView(){
+  document.body.classList.toggle("blind-cash-view",
+    typeof appTab!=="undefined"&&appTab==="cash"&&
+    !(window.__ownerTotals||(typeof APP_STATE!=="undefined"&&APP_STATE&&APP_STATE.cash)));
+}
 function showAppTab(name,fromBack){
   if(!fromBack&&appTab&&appTab!==name){navHistory.push(appTab);if(navHistory.length>30)navHistory.shift()}
   appTab=name;
+  syncBlindCashView();
   if(name==="owners"&&typeof showCommView==="function")showCommView("chats");
   ["today","yesterday","sell","enter","stock","cash","debts","damage","hotel","shops","owners","more"].forEach(function(n){var el=$("#panel-"+n);if(el)el.classList.toggle("on",n===name)});
   $$("[data-app-tab]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-app-tab")===name)});
@@ -2911,6 +2940,7 @@ function recordSale(g,pay,customer,quiet){
 }
 function renderApp(){
   if(!APP_STATE)return;
+  syncBlindCashView();
   var alerts=appAlerts();
   /* Today */
   $("#appDate").textContent=tzTimeText(timezoneName)+" · "+timezoneName;
@@ -2940,12 +2970,13 @@ function renderApp(){
   /* Blind closing: expected cash stays hidden until the count is
      typed and compared. Only then does the breakdown show it. */
   var cashClosed=!!APP_STATE.cash;
+  var showCashTotals=cashClosed||!!window.__ownerTotals;
   var hiddenTxt=t("hiddenUntilCount");
-  $("#cashLines").innerHTML=[[t("cashSalesHand"),cashClosed?fmt(cashExpected()):hiddenTxt],
-    [t("transferSales"),cashClosed?fmt(APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0)):hiddenTxt],
-    [t("debtSalesUnpaid"),cashClosed?fmt(APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0)):hiddenTxt],
-    [t("hotelMoneyLabel"),fmt(hotelMoney())],
-    [t("foodBarLaundryLabel"),fmt(extraTotal(APP_STATE,null,true))+" "+t("paidWord")+" · "+fmt(extraTotal(APP_STATE)-extraTotal(APP_STATE,null,true))+" "+t("onRoomBills")],
+  $("#cashLines").innerHTML=[[t("cashSalesHand"),showCashTotals?fmt(cashExpected()):hiddenTxt],
+    [t("transferSales"),showCashTotals?fmt(APP_STATE.sales.filter(function(x){return x.pay==="transfer"}).reduce(function(a,x){return a+x.price},0)):hiddenTxt],
+    [t("debtSalesUnpaid"),showCashTotals?fmt(APP_STATE.sales.filter(function(x){return x.pay==="debt"}).reduce(function(a,x){return a+x.price},0)):hiddenTxt],
+    [t("hotelMoneyLabel"),showCashTotals?fmt(hotelMoney()):hiddenTxt],
+    [t("foodBarLaundryLabel"),showCashTotals?fmt(extraTotal(APP_STATE,null,true))+" "+t("paidWord")+" · "+fmt(extraTotal(APP_STATE)-extraTotal(APP_STATE,null,true))+" "+t("onRoomBills"):hiddenTxt],
     [t("cashCountedLabel"),APP_STATE.cash?fmt(APP_STATE.cash.counted):t("notClosedCountFirst")]]
     .map(function(l){return"<div><span>"+esc(l[0])+"</span><b>"+esc(l[1])+"</b></div>"}).join("");
   /* Sell */
@@ -3707,6 +3738,47 @@ $("#printLabelBtn").addEventListener("click",function(){
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="barcode-label-"+code+".html";document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   $("#barcodeStatus").textContent=t("barcodeReady");
+});
+$("#downloadLabelBtn").addEventListener("click",function(){
+  var name=$("#gName").value.trim()||$("#appBcName").textContent||t("prodExample");
+  var code=$("#gBarcode").value.trim()||$("#appBcCode").textContent;
+  if(!code){$("#createBarcodeBtn").click();code=$("#gBarcode").value.trim();name=$("#gName").value.trim()||name}
+  showAppBarcode(name,code,parseFloat($("#gPrice").value)||0);
+  var price=$("#appBcPrice").textContent;
+  var canvas=document.createElement("canvas");canvas.width=900;canvas.height=560;
+  var ctx=canvas.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,900,560);
+  ctx.strokeStyle="#8aa39a";ctx.lineWidth=4;ctx.setLineDash([14,10]);ctx.strokeRect(24,24,852,512);ctx.setLineDash([]);
+  ctx.fillStyle="#12312a";ctx.textAlign="center";
+  ctx.font="700 44px Arial, sans-serif";
+  var labelName=name.length>34?name.slice(0,33)+"…":name;
+  ctx.fillText(labelName,450,92,800);
+  var seed=hashCode(code),x=130;
+  ctx.fillStyle="#111111";
+  for(var i=0;i<64&&x<760;i++){
+    seed=(seed*1103515245+12345)%2147483648;
+    var w=2+(seed%7);
+    if(i%2===0)ctx.fillRect(x,135,w,170);
+    x+=w+2+(seed%5);
+  }
+  ctx.font="700 40px Arial, sans-serif";
+  ctx.fillText(code.split("").join(" "),450,365,800);
+  if(price){ctx.font="900 46px Arial, sans-serif";ctx.fillText(price,450,440,800)}
+  ctx.fillStyle="#4c625c";ctx.font="400 27px Arial, sans-serif";
+  ctx.fillText("Sales Monitor AI",450,500,800);
+  var fileName="barcode-label-"+code.replace(/[^a-z0-9_-]+/gi,"-")+".png";
+  function savePng(href){
+    var a=document.createElement("a");a.href=href;a.download=fileName;
+    document.body.appendChild(a);a.click();a.remove();
+    $("#barcodeStatus").textContent=t("barcodeDownloadReady");
+  }
+  if(canvas.toBlob){
+    canvas.toBlob(function(blob){
+      if(!blob){savePng(canvas.toDataURL("image/png"));return}
+      var url=URL.createObjectURL(blob);savePng(url);
+      setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    },"image/png");
+  }else savePng(canvas.toDataURL("image/png"));
 });
 var pendingDamagePhoto=null;
 function readPhotoDownscaled(file,done){
