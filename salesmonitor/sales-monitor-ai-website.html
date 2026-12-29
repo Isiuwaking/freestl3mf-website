@@ -679,6 +679,44 @@ body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--botto
 .extra-total b{font-size:20px}
 #voiceStatus,#voiceAboutStatus{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.55}
 .cash-hidden{font-weight:900;color:var(--brand2)}
+
+/* ---------- compact phone header + branch switcher ----------
+   Phone retest (Nigeria/Canada): the header pills wrapped into a tall
+   stack, and a branch chip in a half-width column squeezed the shop
+   name beside the money total until it broke letter by letter.
+   Header now stays one row; the chip puts the money under the name,
+   and names wrap by words, never by letters. */
+.branch-chip .branch-chip-name{overflow-wrap:break-word;word-break:normal}
+.branch-now b{overflow-wrap:break-word;word-break:normal}
+@media(max-width:760px){
+  header.nav .wrap{padding:0 10px}
+  .nav-in{gap:6px;padding:7px 0;flex-wrap:nowrap}
+  .brand{min-height:48px;margin-inline-end:0;flex:none}
+  .brand .mark{width:42px;height:42px;border-radius:12px;flex:none}
+  #backBtn span{display:none}
+  .lang-pill{min-height:48px;padding:6px 10px;gap:5px;font-size:14.5px;min-width:0}
+  .lang-pill .ic{width:21px;height:21px;flex:none}
+  #openLang{margin-inline-start:auto;max-width:40vw}
+  #curLang,#curCurrency{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-tabs{top:63px}
+  .branch-in{gap:8px;padding:9px 12px}
+  .branch-now{gap:9px}
+  .branch-now .b-ic{width:42px;height:42px;border-radius:13px}
+  .branch-now .b-ic .ic{width:24px;height:24px}
+  .branch-now>div{min-width:0}
+  .branch-now b{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .branch-chips{grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:8px}
+  .branch-chip{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:1px;align-content:center;min-height:66px;padding:9px 12px}
+  .branch-chip .ic{grid-row:1/3;align-self:center}
+  .branch-chip .branch-chip-name{min-width:0}
+  .branch-chip small{white-space:nowrap}
+  .branch-add,.branch-all{min-height:50px;padding:8px 10px;font-size:15.5px}
+  .branch-add .ic,.branch-all .ic{width:22px;height:22px;flex:none}
+  html[lang="fr"] .app-tabs button{font-size:9px;letter-spacing:-.3px;padding-inline:0}
+  #debtList li{flex-wrap:wrap}
+  #debtList li>span:has(>.mini-btn){flex:1 1 100%;margin-inline-start:0!important}
+  #debtList .mini-btn{flex:1;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -2319,7 +2357,7 @@ function resetPending(){
   pendingCountry=selectedCountry;pendingCurrency=currencyCode;pendingTimezone=timezoneName;
   pendingLang=(typeof current!=="undefined"&&current)?current:LANGS[0];pendingVoiceLang=voiceLang;
 }
-function L(en,ig){return (typeof current!=="undefined"&&current&&current.code==="ig")?ig:en}
+function L(en,ig,fr){if(typeof current!=="undefined"&&current){if(current.code==="ig")return ig;if(current.code==="fr"&&fr)return fr}return en}
 function applyLang(lang,keepGate){
   current=lang;
   document.documentElement.lang=lang.code;
@@ -2842,9 +2880,9 @@ function renderApp(){
     return'<li><svg class="ic"><use href="#i-damage"/></svg><span>'+esc(d.name)+" × "+d.qty+" — "+esc(d.reason)+"<br>"+proof+"</span><b style='margin-inline-start:auto'>"+fmt(d.qty*d.cost)+"</b></li>"}).join("")
     :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("No damage recorded today.","Enweghị mmebi e dekọrọ taa.")+'</span></li>';
   $("#debtList").innerHTML=APP_STATE.debts.length?APP_STATE.debts.map(function(d){
-    return'<li><svg class="ic"><use href="#i-debt"/></svg><span><b>'+esc(d.customer)+"</b> — "+fmt(d.amount)+(d.note?" · "+esc(d.note):"")+(d.paid?L(" · PAID"," · A KWỤRỤ"):"")+"</span>"+
-    (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">'+L("Remind","Chetaara")+'</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">'+L("Mark paid","Kaa a kwụrụ")+'</button></span>')+"</li>"}).join("")
-    :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("Nobody owes you. Good.","Ọ dịghị onye ji gị ụgwọ. Ọ dị mma.")+'</span></li>';
+    return'<li><svg class="ic"><use href="#i-debt"/></svg><span><b>'+esc(d.customer)+"</b> — "+fmt(d.amount)+(d.note?" · "+esc(d.note):"")+(d.paid?L(" · PAID"," · A KWỤRỤ"," · PAYÉ"):"")+"</span>"+
+    (d.paid?"":'<span style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" type="button" data-remind-debt="'+d.id+'">'+L("Remind","Chetaara","Rappeler")+'</button><button class="mini-btn" type="button" data-pay-debt="'+d.id+'">'+L("Mark paid","Kaa a kwụrụ","Marquer payé")+'</button></span>')+"</li>"}).join("")
+    :'<li><svg class="ic"><use href="#i-check"/></svg><span>'+L("Nobody owes you. Good.","Ọ dịghị onye ji gị ụgwọ. Ọ dị mma.","Personne ne vous doit d’argent. Bien.")+'</span></li>';
   /* Hotel */
   $("#hotelSummaryLine").textContent=(APP_STATE.branchName?APP_STATE.branchName+" · ":"")+flagEmoji(selectedCountry.code)+" "+countryName(selectedCountry.code)+" · "+occupied()+"/"+APP_STATE.rooms.length+L(" rooms occupied · "," ọnụ ụlọ nwere mmadụ · ")+fmt(hotelMoney())+L(" today"," taa");
   $("#hRooms").textContent=occupied()+" / "+APP_STATE.rooms.length;
@@ -3584,13 +3622,17 @@ document.addEventListener("click",function(e){
   else if(el.hasAttribute("data-remind-debt")){
     var rd=APP_STATE.debts.filter(function(x){return String(x.id)===el.getAttribute("data-remind-debt")})[0];
     if(rd){
-      var biz=($("#bizName").value||"our shop").trim();
-      var msg="Hello "+rd.customer+", friendly reminder from "+biz+": you owe "+fmt(rd.amount)+(rd.note?" for "+rd.note:"")+". Please pay when you can, or tell us the day you will pay. Thank you.";
-      logAct("#i-debt","Reminder prepared for "+rd.customer,rd.amount);
+      var biz=($("#bizName").value||L("our shop","ụlọ ahịa anyị","notre boutique")).trim();
+      var msg=L("Hello "+rd.customer+", friendly reminder from "+biz+": you owe "+fmt(rd.amount)+(rd.note?" for "+rd.note:"")+". Please pay when you can, or tell us the day you will pay. Thank you.",
+        "Ndewo "+rd.customer+", ncheta enyi site na "+biz+": ị ji "+fmt(rd.amount)+(rd.note?" maka "+rd.note:"")+" ụgwọ. Biko kwụọ mgbe ị nwere ike, ma ọ bụ gwa anyị ụbọchị ị ga-akwụ. Daalụ.",
+        "Bonjour "+rd.customer+", petit rappel amical de "+biz+" : vous devez "+fmt(rd.amount)+(rd.note?" pour "+rd.note:"")+". Veuillez payer quand vous le pouvez, ou dites-nous le jour où vous paierez. Merci.");
+      logAct("#i-debt",L("Reminder prepared for ","Ncheta akwadoro maka ","Rappel préparé pour ")+rd.customer,rd.amount);
       renderApp();
       copyText(msg,function(ok){
-        $("#debtStatus").textContent=ok?("Reminder for "+rd.customer+" copied — paste it into WhatsApp, SMS or any chat to send it.")
-          :("Reminder: "+msg);
+        $("#debtStatus").textContent=ok?L("Reminder for "+rd.customer+" copied — paste it into WhatsApp, SMS or any chat to send it.",
+            "Ncheta maka "+rd.customer+" e depụtaghachiri — mado ya na WhatsApp, SMS ma ọ bụ nkata ọ bụla iji ziga ya.",
+            "Rappel pour "+rd.customer+" copié — collez-le dans WhatsApp, un SMS ou une discussion pour l’envoyer.")
+          :L("Reminder: ","Ncheta: ","Rappel : ")+msg;
       });
     }
   }
